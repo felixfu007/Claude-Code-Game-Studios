@@ -119,6 +119,8 @@ static func go_to_campfire(
 	ledger: CampaignAffinityLedger = null
 ) -> Node:
 	var ids: Array[String] = conversation_ids.duplicate()
+	# story-015:進營火的唯一入口 = 唯一標記營火檢查點的地方(戰敗選「回營火」會截回這裡)。
+	CampaignProgress.begin_campfire(ids, pending_writes)
 	var configure: Callable = func(instance: Node) -> void:
 		var screen: CampfireShellScreen = instance as CampfireShellScreen
 		if screen == null:
@@ -126,6 +128,17 @@ static func go_to_campfire(
 			return
 		screen.left_campfire.connect(_leave_campfire.bind(tree, ids, pending_writes, ledger), CONNECT_ONE_SHOT)
 	return switch_to(tree, CAMPFIRE_SCENE_PATH, configure)
+
+
+## campfire story-015:戰敗選「回營火」。先 [method CampaignProgress.rollback_to_campfire](累積記錄、牌組退回營火前),
+## 成功才重走營火(對話 id 與待寫入表取自檢查點)。沒有檢查點回 null、不切場景(呼叫端須處理)。
+static func return_to_campfire_after_defeat(tree: SceneTree, ledger: CampaignAffinityLedger = null) -> Node:
+	if not CampaignProgress.rollback_to_campfire():
+		push_error("SceneRouter.return_to_campfire_after_defeat: no campfire checkpoint, staying put")
+		return null
+	return go_to_campfire(
+		tree, CampaignProgress.campfire_conversation_ids(), CampaignProgress.campfire_pending_writes(), ledger
+	)
 
 
 static func _leave_campfire(

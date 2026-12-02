@@ -321,3 +321,8 @@ shell.campfire_wip.title,營火（製作中）
 shell.campfire_wip.continue,繼續
 shell.deck_edit_wip.title,編牌組（製作中）
 shell.deck_edit_wip.continue,繼續
+battle.result.defeat_retry,直接重打這一場
+battle.result.defeat_retry_hint,從這一場開頭再來，營火的結果與牌組照舊
+battle.result.defeat_retry_only,重打這一場
+battle.result.defeat_campfire,回營火調整再打
+battle.result.defeat_campfire_hint,退回營火之前：牌組恢復、營火次數重給，支援對話會再播一次

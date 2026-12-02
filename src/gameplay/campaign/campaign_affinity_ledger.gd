@@ -56,6 +56,15 @@ var _entries: Array[Entry] = []
 ## 是合法的呼叫序(結構上等同「這一場從空清單開始」),不中止、不報錯。
 var _mission_start_count: int = 0
 
+## campfire story-015:尚未標過營火基準點。
+const NO_CAMPFIRE_MARK: int = -1
+
+## 「營火開始前」的基準點(筆數)。戰敗選「回營火」時截斷到這裡(比 [member _mission_start_count] 更早,
+## 因為營火寫入與對話寫入都發生在下一場 [method begin_mission] 之前)。
+## 🔴 唯一的標記入口是 [method CampaignProgress.begin_campfire](由 [method SceneRouter.go_to_campfire] 呼叫),
+## 呼叫端拿不到別條路徑去進營火而不標記。
+var _campfire_mark: int = NO_CAMPFIRE_MARK
+
 
 ## 附加一筆記錄。[param pair]/[param m]/[param source] 不在本類別內做任何合法性
 ## 檢查——那是 [method AffinityDataPool.append_record] 的職責(真正寫入某個戰鬥的
@@ -80,6 +89,7 @@ func records() -> Array[Entry]:
 func clear() -> void:
 	_entries.clear()
 	_mission_start_count = 0
+	_campfire_mark = NO_CAMPFIRE_MARK
 
 
 ## AC4——標記「這一場開打了」。記下呼叫當下 [member _entries] 的筆數,作為
@@ -105,3 +115,24 @@ func begin_mission() -> void:
 func rollback_current_mission() -> void:
 	while _entries.size() > _mission_start_count:
 		_entries.pop_back()
+
+
+## campfire story-015 —— 標記「營火開始前」的基準點(記下目前筆數)。
+func mark_campfire() -> void:
+	_campfire_mark = _entries.size()
+
+
+## 是否已標過營火基準點。
+func has_campfire_mark() -> bool:
+	return _campfire_mark != NO_CAMPFIRE_MARK
+
+
+## campfire story-015 —— 戰敗選「回營火」:截斷回 [method mark_campfire] 當下的筆數,丟棄營火寫入、
+## 對話寫入與該場新增的全部記錄。沒標過基準點時【不動任何記錄】並回 false(呼叫端必須處理,
+## 不得當成成功)。成功後基準點保留(回營火再離開時由 [method mark_campfire] 重標)。
+func rollback_to_campfire_mark() -> bool:
+	if _campfire_mark == NO_CAMPFIRE_MARK:
+		return false
+	while _entries.size() > _campfire_mark:
+		_entries.pop_back()
+	return true

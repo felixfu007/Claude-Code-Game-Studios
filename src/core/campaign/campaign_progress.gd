@@ -76,6 +76,16 @@ static var _affinity_ledger: CampaignAffinityLedger = CampaignAffinityLedger.new
 static var _deck: CampaignDeck = CampaignDeckDefaultsLoader.load_defaults()
 
 
+## campfire story-015:營火檢查點(戰敗選「回營火」用)。標記於 [method begin_campfire]。
+## [member _campfire_mission] = 標記當下的場次;與 [method current_mission] 不同代表檢查點屬於別場(過期),
+## [method has_campfire_checkpoint] 回 false —— 結構上不會把舊營火當成這一場的。
+const NO_CAMPFIRE_MISSION: int = -1
+static var _campfire_mission: int = NO_CAMPFIRE_MISSION
+static var _campfire_deck_snapshot: Dictionary = {}
+static var _campfire_conversation_ids: Array[String] = []
+static var _campfire_pending_writes: Dictionary = {}
+
+
 ## 戰役層牌組(營火編牌、新卡入帳、戰鬥取已確認牌組都走這個實例)。
 static func deck() -> CampaignDeck:
 	return _deck
@@ -127,6 +137,49 @@ static func rollback_on_defeat() -> void:
 	_affinity_ledger.rollback_current_mission()
 
 
+
+## campfire story-015 —— 進營火時標記檢查點:累積記錄基準點 + 牌組快照 + 該次營火要接的支援對話。
+## 🔴 唯一呼叫點是 [method SceneRouter.go_to_campfire](進營火的唯一入口),所以「忘了標」不可能發生。
+static func begin_campfire(conversation_ids: Array[String], pending_writes: Dictionary) -> void:
+	_affinity_ledger.mark_campfire()
+	_campfire_deck_snapshot = _deck.snapshot()
+	_campfire_mission = _current_mission
+	_campfire_conversation_ids = conversation_ids.duplicate()
+	_campfire_pending_writes = pending_writes.duplicate()
+
+
+## 這一場之前是否有營火可回(第 1 場、教學場、重開戰役後皆為 false)。
+static func has_campfire_checkpoint() -> bool:
+	return _campfire_mission == _current_mission and _affinity_ledger.has_campfire_mark()
+
+
+## 戰敗選「回營火」:累積記錄截回營火開始前、牌組退回營火前。沒有檢查點時回 false、不動任何狀態。
+static func rollback_to_campfire() -> bool:
+	if not has_campfire_checkpoint():
+		return false
+	if not _deck.restore(_campfire_deck_snapshot):
+		return false
+	return _affinity_ledger.rollback_to_campfire_mark()
+
+
+## 該次營火要接的支援對話 id(回營火重走時重播)。
+static func campfire_conversation_ids() -> Array[String]:
+	return _campfire_conversation_ids.duplicate()
+
+
+## 該次營火的待寫入表(回營火重走時,對話播完才再寫一次)。
+static func campfire_pending_writes() -> Dictionary:
+	return _campfire_pending_writes.duplicate()
+
+
+## 清除營火檢查點(僅 [method reset_campaign] 使用)。
+static func _clear_campfire_checkpoint() -> void:
+	_campfire_mission = NO_CAMPFIRE_MISSION
+	_campfire_deck_snapshot = {}
+	_campfire_conversation_ids = []
+	_campfire_pending_writes = {}
+
+
 ## 測試專用:將本類別的靜態狀態重置回預設值,[member _affinity_ledger] 也一併
 ## 清空(含它自己的 mission 基準點)。任何呼叫 [method advance_on_victory] /
 ## [method start_mission_affinity_ledger] / [method rollback_on_defeat] 的測試
@@ -144,3 +197,4 @@ static func reset_campaign() -> void:
 	_has_entered_campaign_mission = false
 	_affinity_ledger.clear()
 	_deck.clear()
+	_clear_campfire_checkpoint()

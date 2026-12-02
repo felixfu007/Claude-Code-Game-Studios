@@ -194,6 +194,12 @@ const TEXT_RULE_DEFEAT: StringName = &"battle.result.rule_defeat"
 const TEXT_NEXT_MISSION: StringName = &"battle.result.next_mission"
 const TEXT_NEXT_TITLE: StringName = &"battle.result.next_title"
 const TEXT_NEXT_DEFEAT_CAMPAIGN: StringName = &"battle.result.next_defeat_campaign"
+## campfire story-015:戰役戰敗選擇畫面。
+const TEXT_DEFEAT_RETRY: StringName = &"battle.result.defeat_retry"
+const TEXT_DEFEAT_RETRY_HINT: StringName = &"battle.result.defeat_retry_hint"
+const TEXT_DEFEAT_RETRY_ONLY: StringName = &"battle.result.defeat_retry_only"
+const TEXT_DEFEAT_CAMPFIRE: StringName = &"battle.result.defeat_campfire"
+const TEXT_DEFEAT_CAMPFIRE_HINT: StringName = &"battle.result.defeat_campfire_hint"
 const TEXT_NEXT_DEFEAT_TUTORIAL: StringName = &"battle.result.next_defeat_tutorial"
 ## story-046:開場目標自動淡出秒數(可被確認鍵/滑鼠點擊提前關閉,不吞輸入)。
 const OBJECTIVE_AUTO_HIDE_SECONDS: float = 8.0
@@ -6187,6 +6193,11 @@ func _on_battle_ended(outcome: BattleState.Outcome) -> void:
 	# 開頭,當作最後一道防線)。
 	# story-046 AC3:結果文字之後加「規則」「下一步」兩行(此時 _tutorial_next 與 _proceed_to_next_mission 已定)。
 	_show_result_detail(outcome)
+	# campfire story-015:戰役戰敗改由玩家選(兩鈕 / 第 1 場一鈕),不倒數自動重打(UX 2026-11-23)。
+	# 教學場戰敗(_retry_same_mission 為 false)仍走下面的倒數。
+	if _retry_same_mission:
+		_show_defeat_choice()
+		return
 	var return_timer: Timer = Timer.new()
 	return_timer.one_shot = true
 	return_timer.wait_time = RESULT_DISPLAY_SECONDS
@@ -6232,6 +6243,138 @@ func _proceed_after_victory() -> void:
 	SceneRouter.go_to_campfire(
 		get_tree(), _completed_support_conversation_ids, _pending_support_writes, campaign_ledger_override
 	)
+
+
+## campfire story-015:戰役戰敗結果畫面上是否提供「回營火」。唯一依據是 [method CampaignProgress.has_campfire_checkpoint]
+## (第 1 場 / 重開戰役後 / 檢查點屬於別場 -> false,不顯示灰掉的鈕)。測試的 mutant 覆寫此函式。
+func _defeat_can_return_to_campfire() -> bool:
+	return CampaignProgress.has_campfire_checkpoint()
+
+
+## campfire story-015:戰役戰敗的選擇畫面 —— 「直接重打這一場」(預設焦點)與(有營火可回時)「回營火調整再打」,
+## 各附一行常駐小字說明後果,不加確認框。按鈕為真 [Button](滑鼠點、手把 ui_accept 皆可,焦點上下相連)。
+func _show_defeat_choice() -> void:
+	var can_campfire: bool = _defeat_can_return_to_campfire()
+	_result_detail_label.visible = false
+	_defeat_rule_label = Label.new()
+	_defeat_rule_label.name = "DefeatRuleLabel"
+	_defeat_rule_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_defeat_rule_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_defeat_rule_label.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	_defeat_rule_label.add_theme_font_override(&"font", HudLayoutScaler.HUD_FONT)
+	_defeat_rule_label.text = Loc.localize(TEXT_RULE_DEFEAT)
+	$UILayer.add_child(_defeat_rule_label)
+	_defeat_retry_button = _make_defeat_choice_button(
+		"DefeatRetryButton", TEXT_DEFEAT_RETRY if can_campfire else TEXT_DEFEAT_RETRY_ONLY, _on_defeat_retry_pressed
+	)
+	_defeat_retry_hint = _make_defeat_hint("DefeatRetryHint", TEXT_DEFEAT_RETRY_HINT) if can_campfire else null
+	if can_campfire:
+		_defeat_campfire_button = _make_defeat_choice_button(
+			"DefeatCampfireButton", TEXT_DEFEAT_CAMPFIRE, _on_defeat_campfire_pressed
+		)
+		_defeat_campfire_hint = _make_defeat_hint("DefeatCampfireHint", TEXT_DEFEAT_CAMPFIRE_HINT)
+		_defeat_retry_button.focus_neighbor_bottom = _defeat_campfire_button.get_path()
+		_defeat_retry_button.focus_neighbor_top = _defeat_campfire_button.get_path()
+		_defeat_campfire_button.focus_neighbor_top = _defeat_retry_button.get_path()
+		_defeat_campfire_button.focus_neighbor_bottom = _defeat_retry_button.get_path()
+	_apply_defeat_choice_layout()
+	get_window().size_changed.connect(_apply_defeat_choice_layout)
+	_defeat_retry_button.grab_focus()
+
+
+func _make_defeat_choice_button(node_name: String, text_key: StringName, on_pressed: Callable) -> Button:
+	var button: Button = Button.new()
+	button.name = node_name
+	button.focus_mode = Control.FOCUS_ALL
+	button.text = Loc.localize(text_key)
+	button.add_theme_font_override(&"font", HudLayoutScaler.HUD_FONT)
+	for style_name: StringName in [&"normal", &"hover", &"pressed", &"disabled", &"focus"]:
+		button.add_theme_stylebox_override(
+			style_name, _make_hud_button_style(&"hover" if style_name == &"focus" else style_name)
+		)
+	button.pressed.connect(on_pressed)
+	$UILayer.add_child(button)
+	return button
+
+
+func _make_defeat_hint(node_name: String, text_key: StringName) -> Label:
+	var label: Label = Label.new()
+	label.name = node_name
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	label.add_theme_font_override(&"font", HudLayoutScaler.HUD_FONT)
+	label.text = Loc.localize(text_key)
+	$UILayer.add_child(label)
+	return label
+
+
+## 版面:結果大字框正下方,依序「規則行 / 按鈕 / 小字」往下排,寬 = 安全區 80%、置中。
+func _apply_defeat_choice_layout() -> void:
+	if _defeat_rule_label == null or _defeat_retry_button == null:
+		return
+	var window_size: Vector2i = get_window().size
+	var safe: Rect2 = HudLayout.safe_rect(window_size)
+	var fpx: float = float(HudLayout.font_size(window_size))
+	var width: float = safe.size.x * 0.8
+	var left: float = safe.position.x + (safe.size.x - width) / 2.0
+	var result_rect: Rect2 = HudLayout.result_label_offset_rect(window_size)
+	var y: float = float(window_size.y) / 2.0 + result_rect.size.y / 2.0
+	_defeat_rule_label.position = Vector2(left, y)
+	_defeat_rule_label.size = Vector2(width, fpx * 1.6)
+	_defeat_rule_label.add_theme_font_size_override(&"font_size", int(fpx))
+	y += fpx * 1.8
+	var rows: Array = [[_defeat_retry_button, _defeat_retry_hint], [_defeat_campfire_button, _defeat_campfire_hint]]
+	for row: Array in rows:
+		var button: Button = row[0]
+		if button == null:
+			continue
+		button.add_theme_font_size_override(&"font_size", int(fpx))
+		button.position = Vector2(left, y)
+		button.size = Vector2(width, fpx * 1.8)
+		y += fpx * 1.9
+		var hint: Label = row[1]
+		if hint != null:
+			hint.add_theme_font_size_override(&"font_size", int(fpx))
+			hint.position = Vector2(left, y)
+			hint.size = Vector2(width, fpx * 1.6)
+			y += fpx * 1.7
+
+
+## 選擇只能做一次(連點、手把與滑鼠同時按都不會重複換場)。
+func _lock_defeat_choice() -> bool:
+	if _defeat_choice_made or not is_inside_tree():
+		return false
+	_defeat_choice_made = true
+	for button: Button in [_defeat_retry_button, _defeat_campfire_button]:
+		if button != null:
+			button.disabled = true
+	return true
+
+
+func _on_defeat_retry_pressed() -> void:
+	if _lock_defeat_choice():
+		_on_result_display_finished()
+
+
+func _on_defeat_campfire_pressed() -> void:
+	if _lock_defeat_choice():
+		_return_to_campfire_after_defeat()
+
+
+## 戰敗回營火:累積記錄與牌組退回營火前,再重走營火。失敗(沒有檢查點)時響亮(router 已 push_error)
+## 並退回「直接重打」,不留一個卡死的結果畫面。測試的 mutant 覆寫此函式。
+func _return_to_campfire_after_defeat() -> void:
+	if SceneRouter.return_to_campfire_after_defeat(get_tree(), campaign_ledger_override) == null:
+		SceneRouter.enter_battle(get_tree())
+
+
+var _defeat_rule_label: Label = null
+var _defeat_retry_button: Button = null
+var _defeat_campfire_button: Button = null
+var _defeat_retry_hint: Label = null
+var _defeat_campfire_hint: Label = null
+var _defeat_choice_made: bool = false
 
 
 ## AC5 的切換入口 —— 測試直接呼叫本方法即可驅動「回到標題畫面」,不必等待

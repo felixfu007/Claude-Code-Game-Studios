@@ -94,7 +94,22 @@ Feature: 🔴 **遊戲第一次有「戰鬥以外」這個狀態。** 三個卡�
 Task: 🔴 **本機測試一律 `GODOT_BIN=<路徑> bash tools/build/run_tests_with_import.sh`。** 🔴 **推送 AI_IMG 前讀 `docs/ai-art-pipeline/company-end-push-postmortem-2026-10-16.md`**(本批已照做,2 added / 0 removed)。🔴 **明天第一件:查家用端有沒有裝好 Cheyenne 並產出 4 張探針圖。** 🔴 **第二件:`game-shell story-005`(場景切換改手動 + 離開戰鬥回主選單),它會動到今天已驗收的兩張工作單。**
 <!-- /STATUS -->
 
-## 🔴 第一百零六批(2026-11-23,公司,08:47 開工)—— 進行中,位階高於下方
+## 🔴 第一百零七批(2026-12-02,公司,09:03 開工)—— 進行中,位階高於下方
+管理者指示同前(推進到 17:00 收工;專業派專家、協調者監督;卡住出選項列優缺點;每小時看時間;context 多就落檔 compact 後讀本節續做)。🔴 午休 12:00~13:00 以外不開窗。
+- 開工:本庫 `723b799` 已最新;CI 最近 4 支綠。
+- 🔴 上批收工派的 producer(文件同步暫存版)**沒跑完就結束**(audit log 16:59:54 invoked、無 completed),暫存版不存在 → 重派,暫存改放**版控內** `production/session-state/doc-sync-2026-12-02/`(含 CHANGES.md)。
+- ⏳ producer 文件同步(EPIC「須另請示」13 列 + EPIC 狀態表 + 005/004 加註 + 007 加入 add_new_card 接線 + 007/008 最小視窗加註)。完成後:協調者看 diff → 摘要給管理者 → 複製提交 → 派 007。
+- ⏳ story-015(gdscript,主目錄,log `C:/tmp/run_cf015.log`)。
+- ⏳ story-008(gdscript,worktree,log `C:/tmp/run_cf008.log`)。範圍外改 scene_router 須交回 diff。
+- ✅ 午休驅動 `prototypes/capture-2026-12-02-lunch/`(複製 11-23 版 + hide_objective + 態 7/8 加暗化 cap_hp;headless 16 態 EXIT 0,兩解析度手牌皆含四形 + 暗化)。開窗前先 `--headless --import`。
+- ⏳ 010 前置:lead 核配對鍵 → `docs/reviews/campfire-text-pair-keys-check-2026-12-02.md`;game-designer 核卡名模板 + 「對方會記得」句 → `docs/reviews/campfire-text-gd-check-2026-12-02.md`。之後 40 句請管理者看。
+  - ✅ 兩份已交(協調者 grep 驗:strings.csv `{[a-z]*}` 0 筆、`pair_names_format,%s×%s`、`affinity_types.gd` Pair C1_C2/members_of、`neutral_band_centi,0`)。lead 鍵名規則:配對鍵 `c1_c2`(=Pair 列舉小寫,免對照表)、卡名 `campfire.card.coop/rival.name_format` 用 `%s`、Card 無名稱欄,顯示端組名。協調者採用(技術題,不呈報)。gd:卡名用模板(不需裁決);E 值要顯示在縮圖/詳情 → 轉 ux;🔴「對方會記得」待管理者三選一(累積版推薦/備案版/維持)。
+- 🔴 裁決(約 09:50):文件同步「可以，全部提交（推薦）」→ ✅ `3902126` 已推送(暫存資料夾 `production/session-state/doc-sync-2026-12-02/` 未刪,rm 被擋,未進版控);提示句「**維持「對方會記得」**」(非推薦)。紀錄 `docs/reviews/campfire-rulings-2026-12-02.md`。
+- 🟡 015:實作者第二次撞上限 → 協調者接手。實作者留下:5 檔程式 + `tests/integration/ui/shell/campfire_defeat_choice_test.gd`(9 條);其全套 2721/1 failure(只有列數)。協調者:列數 314 → 319 手算;讀 diff(場次 +1 在進營火前 ✓);mutant(回營火不退回牌組)→ `test_return_to_campfire_rolls_back_and_replays` 紅已還原;⏳ 全套 `C:/tmp/run_015_coord.log`。小邊角(未修):回營火失敗退路直接 enter_battle 未先撤銷本場寫入,只在牌組快照還原失敗時發生。
+- 下一步:015 提交後派 007(worktree,基於最新 main);營火卡 id 規則建議 `camp_r{輪}_{c1_c2}_{care|question}`(同輪同組不重複 → 唯一;回營火退回後可重用)寫進派工單,不符就停。
+- 015 實作者撞上限一次(程式 +244 行已落地、無測試)→ 已續派。producer 撞上限一次(工單 7 份完成、6 規格 + EPIC 未改)→ 已續派。協調者驗 producer 寫的 add_new_card 規則與 `campaign_deck.gd:118` 一致。
+
+## 🔴 第一百零六批(2026-11-23,公司,08:47 開工)—— 已收工,位階高於下方
 管理者指示同前(推進到 17:00 收工;專業派專家、協調者監督;卡住出選項列優缺點;每小時看時間;context 多就落檔 compact 後讀本節續做)。🔴 午休 12:00~13:00 以外不開窗。
 - 開工:本庫 `c532b15` 已最新;CI 最近 4 支綠。
 - ⏳ campfire story-001(godot-gdscript-specialist,主目錄,log `C:/tmp/run_cf001.log`)。
