@@ -10,6 +10,8 @@ extends RefCounted
 ## 但該檔不在 story-007 的 Affected Files,已於交回報告提出。
 
 static var _no_change_hint_shown: bool = false
+## 短句輪替計數(story-010):"pair|action" -> 本次遊玩已做次數。新遊戲同一個重設點歸零。
+static var _line_counts: Dictionary = {}
 
 
 ## 說明句是否已顯示過。
@@ -25,3 +27,15 @@ static func mark_no_change_hint_shown() -> void:
 ## 重設為「還沒顯示過」(新遊戲 / 測試收尾)。
 static func reset() -> void:
 	_no_change_hint_shown = false
+	_line_counts.clear()
+
+
+## 這一組這個動作本次遊玩已做過幾次(輪替依據)。
+static func line_count(pair_token: String, action_token: String) -> int:
+	return int(_line_counts.get(pair_token + "|" + action_token, 0))
+
+
+## 記一次(確認寫入成功後呼叫)。
+static func mark_line_done(pair_token: String, action_token: String) -> void:
+	var k: String = pair_token + "|" + action_token
+	_line_counts[k] = int(_line_counts.get(k, 0)) + 1

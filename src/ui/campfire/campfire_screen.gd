@@ -55,6 +55,8 @@ var _result_relation: AffinityRelation.RelationState = AffinityRelation.Relation
 var _result_card: Card = null
 var _result_card_id: String = ""
 var _result_ok: bool = false
+var _lines: CampfireLines = null
+var _result_line_text: String = ""
 var _result_straddle_lost: bool = false
 var _hint_visible: bool = false
 var _theme: Theme = Theme.new()
@@ -79,6 +81,7 @@ var _fail_label: Label = null
 var _confirm: Button = null
 var _back: Button = null
 var _leave: Button = null
+var _result_line_label: Label = null
 var _result_card_label: Label = null
 var _result_strength: Label = null
 var _result_relation_label: Label = null
@@ -125,6 +128,8 @@ func _load_data() -> void:
 		push_error("CampfireScreen: data files failed to load; campfire actions disabled")
 		return
 	_k = (parsed as AffinityTuning).neutral_band()
+	# 失敗只少短句,不影響營火其餘功能(from_file 已 push_error)。
+	_lines = CampfireLines.from_file()
 	if ledger == null:
 		push_warning("CampfireScreen: no ledger injected; campfire actions disabled")
 		return
@@ -206,6 +211,7 @@ func _build_ui() -> void:
 	_result_panel.name = "ResultPanel"
 	_result_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	root.add_child(_result_panel)
+	_result_line_label = _label("ResultLineLabel", _result_panel)
 	_result_card_label = _label("ResultCardLabel", _result_panel)
 	_result_strength = _label("ResultStrengthLabel", _result_panel)
 	_result_status = _label("ResultStatusLabel", _result_panel)
@@ -360,6 +366,8 @@ func _refresh_preview() -> void:
 func _refresh_result() -> void:
 	if _step != Step.RESULT:
 		return
+	_result_line_label.text = _result_line_text
+	_result_line_label.visible = not _result_line_text.is_empty()
 	var deck: CampaignDeck = CampaignProgress.deck()
 	if _result_ok and _result_card != null:
 		_result_card_label.text = Loc.localize(&"campfire.result.card_made") + "　" + _card_name()
@@ -378,6 +386,26 @@ func _refresh_result() -> void:
 	_result_straddle.visible = _result_straddle_lost
 	_result_straddle.text = Loc.localize(&"battle.relation.straddle.line_format") % Loc.localize(&"battle.relation.straddle.off")
 	_continue.text = Loc.localize(&"campfire.btn.continue" if _actions_left() > 0 else &"campfire.btn.to_deck_edit")
+
+
+## 取本次結果的短句(依「本次遊玩這組這動作已做幾次」輪替,無隨機),並記一次。
+## 缺資料/缺鍵回空字串並 push_error,不顯示空前綴。
+func _pick_result_line() -> String:
+	var pair_tok: String = CampfireLines.pair_token(_first + 1, _second + 1)
+	var action_tok: String = CampfireLines.action_token(_action == CampfireWritePort.Action.CARE)
+	var n: int = CampfireLines.line_number_for_count(CampfireHintState.line_count(pair_tok, action_tok))
+	CampfireHintState.mark_line_done(pair_tok, action_tok)
+	if _lines == null:
+		return ""
+	var entry: Dictionary = _lines.lookup(pair_tok, action_tok, n)
+	if entry.is_empty():
+		push_error("CampfireScreen: no line for %s/%s/%d" % [pair_tok, action_tok, n])
+		return ""
+	var key: StringName = entry["key"]
+	if Loc.is_missing(key, String(TranslationServer.translate(key))):
+		push_error("CampfireScreen: line key missing in strings: %s" % String(key))
+		return ""
+	return Loc.localize(&"campfire.result.line_format") % [Loc.character_name(int(entry["speaker"])), Loc.localize(key)]
 
 
 func _card_name() -> String:
@@ -541,6 +569,7 @@ func _on_confirm_pressed() -> void:
 	var pair: AffinityTypes.Pair = AffinityTypes.pair_of(_first as AffinityTypes.Character, _second as AffinityTypes.Character)
 	_result_relation = AffinityRelation.state_of(pool, pair, _k)
 	_result_straddle_lost = _straddle_will_lose(before_pool, pool)
+	_result_line_text = _pick_result_line()
 	_result_ok = false
 	_result_card = _generator.generate(
 		_card_id(), _first as AffinityTypes.Character, _second as AffinityTypes.Character,

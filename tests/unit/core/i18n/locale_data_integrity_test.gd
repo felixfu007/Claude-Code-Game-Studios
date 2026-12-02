@@ -306,13 +306,14 @@ func test_strings_csv_parses_to_known_data_row_count_with_two_columns() -> void:
 	# 2026-12-02 campfire story-015 戰敗兩鈕與說明 +5(battle.result.defeat_retry*/defeat_campfire*),314 → 319(協調者手算)
 	# 2026-12-02 campfire story-008 編牌組畫面 deck.* +18,319 → 337(協調者手算,worktree 合入)
 	# 2026-12-02 campfire story-007 營火畫面 campfire.* +38(占位文案,010 換正式),337 → 375(協調者手算,worktree 合入)
+	# 2026-12-02 campfire story-010 營火短句 40 + campfire.result.line_format 1 = +41(campfire.title 改值不加列),375 → 416(實施者手算,待協調者複驗)
 	# story-046:新增 11 列(battle.objective.* 5、battle.result.* 6),211 → 222 → 224(選單加「目標」「圖例」兩列)。
 	# 兩處測試的數字此後預期會持續分道，不應再被當成需要互相同步的同一個數字。
 	assert_int(data_rows.size()).append_failure_message(
-		"strings.csv 資料列數應為 375（CSV 目前實際列數——與 i18n_migrated_strings_test.gd 的 " +
+		"strings.csv 資料列數應為 416（CSV 目前實際列數——與 i18n_migrated_strings_test.gd 的 " +
 		"test_total_migrated_key_count_is_forty_five 是兩個刻意不再同步的不同數字，見上方註解），" +
 		"實得 %d" % data_rows.size()
-	).is_equal(375)
+	).is_equal(416)
 
 	for row: PackedStringArray in data_rows:
 		assert_int(row.size()).append_failure_message(

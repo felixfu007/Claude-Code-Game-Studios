@@ -1,0 +1,43 @@
+# 營火短句說話者資料(campfire story-010)。欄位:pair,action,n,speaker_roster_id,string_key
+# 說話者逐句存資料,不可由 n 推導(來源:docs/reviews/campfire-text-draft-2026-11-23.md 表格「說話者」欄)。
+# pair = c{低編號}_c{高編號}(roster id 1~5);action = care / question;句子文字在 strings.csv。
+c1_c2,care,1,1,campfire.line.c1_c2.care.1
+c1_c2,care,2,2,campfire.line.c1_c2.care.2
+c1_c2,question,1,1,campfire.line.c1_c2.question.1
+c1_c2,question,2,2,campfire.line.c1_c2.question.2
+c1_c3,care,1,1,campfire.line.c1_c3.care.1
+c1_c3,care,2,3,campfire.line.c1_c3.care.2
+c1_c3,question,1,1,campfire.line.c1_c3.question.1
+c1_c3,question,2,3,campfire.line.c1_c3.question.2
+c1_c4,care,1,1,campfire.line.c1_c4.care.1
+c1_c4,care,2,4,campfire.line.c1_c4.care.2
+c1_c4,question,1,1,campfire.line.c1_c4.question.1
+c1_c4,question,2,4,campfire.line.c1_c4.question.2
+c1_c5,care,1,1,campfire.line.c1_c5.care.1
+c1_c5,care,2,5,campfire.line.c1_c5.care.2
+c1_c5,question,1,1,campfire.line.c1_c5.question.1
+c1_c5,question,2,5,campfire.line.c1_c5.question.2
+c2_c3,care,1,2,campfire.line.c2_c3.care.1
+c2_c3,care,2,3,campfire.line.c2_c3.care.2
+c2_c3,question,1,2,campfire.line.c2_c3.question.1
+c2_c3,question,2,3,campfire.line.c2_c3.question.2
+c2_c4,care,1,2,campfire.line.c2_c4.care.1
+c2_c4,care,2,4,campfire.line.c2_c4.care.2
+c2_c4,question,1,2,campfire.line.c2_c4.question.1
+c2_c4,question,2,4,campfire.line.c2_c4.question.2
+c2_c5,care,1,2,campfire.line.c2_c5.care.1
+c2_c5,care,2,5,campfire.line.c2_c5.care.2
+c2_c5,question,1,2,campfire.line.c2_c5.question.1
+c2_c5,question,2,5,campfire.line.c2_c5.question.2
+c3_c4,care,1,4,campfire.line.c3_c4.care.1
+c3_c4,care,2,3,campfire.line.c3_c4.care.2
+c3_c4,question,1,4,campfire.line.c3_c4.question.1
+c3_c4,question,2,3,campfire.line.c3_c4.question.2
+c3_c5,care,1,5,campfire.line.c3_c5.care.1
+c3_c5,care,2,3,campfire.line.c3_c5.care.2
+c3_c5,question,1,3,campfire.line.c3_c5.question.1
+c3_c5,question,2,5,campfire.line.c3_c5.question.2
+c4_c5,care,1,4,campfire.line.c4_c5.care.1
+c4_c5,care,2,5,campfire.line.c4_c5.care.2
+c4_c5,question,1,4,campfire.line.c4_c5.question.1
+c4_c5,question,2,5,campfire.line.c4_c5.question.2

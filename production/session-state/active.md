@@ -1,6 +1,10 @@
 # Active Session State
 
 <!-- STATUS -->
+Epic: **第一百零七批(2026-12-02,公司)收工(管理者 15:00 開會,14:30 收手)。** 提交:文件同步 `3902126`、015 `b02ec7f`、008 `b0abaea`、007+008 後續 `bb88c49`、騎牆/已選組共用 `95fb334`、工單狀態同步 `b22d419`;測試 2712 → **2790**(全綠);010 營火短句入庫+顯示已提交。
+Feature: 🔴 今日裁決 8 項(逐字 `docs/reviews/campfire-rulings-2026-12-02.md`):文件全提交、「對方會記得」(非推薦)、准改 scene_router、張數規則一份、廢牌提示保留(非推薦)、騎牆+已選組共用、短句顯示在結果畫面、先入庫再在遊戲裡看。
+Task: 🔴 **下次第一件:git pull + CI;第二件(010 已於收工前提交):合入 009(worktree `.claude/worktrees/cf009` `ff3b716`,strings 手動合併重算列數)→ 全套 → 提交;第四件:午休開窗(先 `--headless --import`)跑 `prototypes/capture-2026-12-02-lunch/` 驅動①②(🔴 11:45 先看時間)→ 人眼 030 四形 / 007 AC9 / 008 AC5 / 009 AC4 / 010 L6 / 短句。之後問管理者 009 待決①(編牌組拿不到累積記錄)②(戰鬥中營火卡無牌名)。** 全程台灣繁體中文;對管理者用角色姓名;午休外不開窗。
+以下為第一百零六批原狀態列。
 Epic: **第一百零六批(2026-11-23,公司)收工。** 營火程式 8 張(含 005):001 `8dfb48c`、013 `50906f4`、014 `fbf38c4`、002 `1b81e67`、006 `b6c4d82`、003 `2635b74`、004 `b043a1c`;午休截圖缺陷修正 `06c0a99`;測試 2576 → **2712**(全綠)。文件:營火工單依裁決修訂 `413316c`/`892c9ea`/`ccf89f3`、6 張過時狀態、11 張營火狀態同步。
 Feature: 🔴 今日裁決(逐字見第一百零六批節與 `docs/reviews/campfire-rulings-2026-11-23.md`):預設 12 張拿 card_19/21、對話播完才寫入、繼續只限本次遊玩且無進度灰掉、回營火完整重走+牌組退回次數重給、014/015 畫面照 UX、殼層加暫時文字、略過教學走新遊戲邏輯、card.gd 營火工廠、資訊卡變高、[R] 壓血量先不管(非推薦)、營火短句 40 句。
 Task: 🔴 **下次第一件:git pull + CI;第二件:看 producer 文件同步暫存版(10 份規格 + EPIC 表 + 005 範圍 + 007 加入產卡接線)→ 摘要給管理者 → 複製提交;然後派 007;第三件:午休重拍(驅動先 hide_objective、加 030 暗化態、看 Z3 往上長是否蓋敵兵)→ 021/029/030 人眼 + 十字/正方。之後 007/008/015;010 入庫(草稿 `docs/reviews/campfire-text-draft-2026-11-23.md`,pair 鍵對照待 lead 核)。** 全程台灣繁體中文;對管理者用角色姓名;午休外不開窗。
@@ -125,6 +129,14 @@ Task: 🔴 **本機測試一律 `GODOT_BIN=<路徑> bash tools/build/run_tests_w
 - 🔴 **協調者疏失:錯過今天午休開窗時段**(等專家時 11:27 之後沒看時間,再看已 13:34)。截圖全部順延到 12-03 午休:驅動①②皆 headless 驗過,直接跑。
 - 🟡 共用重構交件(主目錄未提交;實作者全套 2777 綠,mutant 共用函式反置 → 戰鬥側 2 條 + 營火側 1 條 + 新測試紅)。三處差異皆保留各自行為(死亡排除留戰鬥側、k 路徑各自、營火寫死第 5 人)。協調者 mutant(`pair_chosen_pair` 永遠 false)→ `test_campfire_used_pair_is_disabled_with_reason_and_cannot_be_picked` 紅已還原;⏳ 全套 `C:/tmp/run_shared_coord.log`。📌 登記表 `affinity_relation_state_single_judgment` notes 補「騎牆聚合也在此」→ 文件,待請示。
 - 009 撞上限一次 → 已續派。
+- ✅ **共用重構提交 `95fb334` 已推送**(協調者全套 `ENGINE EXIT = 0` / `2777 … 0 failures` / `(263/263)`)。
+- ⏳ 010(gdscript,主目錄,log `C:/tmp/run_cf010.log`;含結果層顯示短句、說話者資料檔 .txt、鍵名 c1_c2)。
+- 🔴 管理者 ~13:50:「今天 15:00 要開會,15:00 之前放下進度、留下進度狀況之後暫停」→ 14:30 收工。已通知三位專家 14:30 前交件或存進度。PROJECT-STATUS 已先寫好(15:00 版)。
+- 🟡 010 交件(主目錄;實作者全套 `ENGINE EXIT = 0` / `2790 … 0 failures` / `(265/265)`,log `C:/tmp/run_cf010b.log`):`assets/data/campfire/campfire_lines.txt`(40 列,說話者逐句由草稿表格產生)、`src/ui/campfire/campfire_lines.gd`、結果層 `ResultLineLabel` + 輪替計數(掛 `CampfireHintState`)、strings +41 改 1(title),列數 375 → 416(協調者驗 diff +42/−1 對得上、無重複鍵)。協調者 mutant(說話者改成第一個選的人)→ `test_result_line_speaker_comes_from_data_for_non_low_first_case` 紅已還原(⚠️ 第一次 mutant 我把註解寫在行中吃掉後半行 → exit 105,非測試結果)。✅ **協調者全套 `ENGINE EXIT = 0` / `2790 … 0 failures` / `(265/265)` → 已提交(見下一 commit)**;備份 `C:/tmp/010_wip.patch`。📌 輪替計數不進存檔(同 007 記憶體做法);AC4 未另做獨立注入(用常駐測試)。
+- 🟡 **009 交件,未合入**(worktree `.claude/worktrees/cf009`,分支 `worktree-cf009`,最後 commit `ff3b716`,基於 `bb88c49`;實作者全套 `ENGINE EXIT = 0` / `2771 … 0 failures` / `(262/262)`,log `C:/tmp/run_cf009b.log`)。原 worktree 被系統清掉,實作者自建 cf009。改:`deck_edit_screen.gd`(詳情條、_face_text 走 CardText.render、廢牌提示、營火卡模板牌名)、strings +3(`deck.badge.maybe_dead`/`deck.detail.maybe_dead`/`deck.detail.relation_note`)、列數 375 → 378、新測試 `deck_edit_screen_details_test.gd`(觸發條用合成名冊 `test_fixture_roster_duel.txt`)。之前那條紅是畫面錯(node 產生程式碼把 "\n" 變 "\r\n"),已修。**收工時不合入**:主目錄有 010 未完成改動(同改 strings.csv),15:00 前驗不乾淨。
+  - 🔴 009 留下的待決:①**正式流程中編牌組拿不到好感度累積記錄**(SceneRouter.go_to_deck_edit 沒傳 ledger;CampaignProgress 的 ledger 私有)→ 詳情的「兩人目前關係/代價」在遊戲裡**不會顯示**;接上要改 scene_router(範圍外,需問管理者)②**戰鬥中的營火卡沒有牌名**(牌名表無 camp_r 列),編牌組卻顯示模板名 → 兩處不一致③合作/競爭以 `delta_atk > 0` 推論(Card 無動作欄,未驗證)④卡表固定 vs02⑤手動 mutant 只證 AC1,AC3 兩條敏感度未獨立證明。
+- ✅ **工單狀態同步 `b22d419` 已推送**(管理者「可以，全部提交（推薦）」;協調者補 story-010 AC5;變更紀錄 `docs/reviews/doc-sync-campfire-2026-12-02b.md`)。暫存資料夾 doc-sync-2026-12-02 / -02b 未刪(未進版控)。📌 未處理小項:010 估計天數未隨範圍調整、architecture.yaml `referenced_by` 是否補 story-007。
+- (舊)⏳ producer 今日工單狀態同步 → 暫存 `production/session-state/doc-sync-2026-12-02b/`(007/008/015/009/010、EPIC、architecture.yaml notes、campfire-screen UX 加註)→ 收工前給管理者摘要。
 - 008 後續:實作者在 worktree 無法改主目錄(隔離)→ 改在其 worktree `git merge b0abaea` 後做(reset --hard 被分類器擋)。
 - 010 排在 007 之後(007 會加占位鍵,010 再換正式文案,鍵名用 c1_c2)。
 - ⏳ 007(worktree,撞上限一次已續派,log `C:/tmp/run_cf007.log`):含 scene_router 換營火正式畫面、add_new_card 入帳、卡 id 規則建議、占位鍵。
