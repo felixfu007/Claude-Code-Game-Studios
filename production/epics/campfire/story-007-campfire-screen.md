@@ -7,6 +7,8 @@
 > **Type**: UI
 > **Estimate**: M(1.5~2 估計天,粗估未驗證;排程 F2 1.5~2 + N6 0.5~1 合併後應有重疊)
 > **依據**:`design/ux/campfire-screen.md`(2026-11-20 `ux-designer`,草稿未核准);v1.0 規格 6.3 第 (1)、(4) 項、6.1;三態玩家用詞「好感/冷淡/敵意」;`technical-preferences.md` 平台規則;管理者 2026-11-20 裁決第 3、6、7、8 題(`docs/reviews/campfire-rulings-2026-11-20.md`)。
+> 🔴 **2026-12-02 加註 —— 範圍擴大(管理者 2026-11-23 收工後約 16:55 裁決,逐字「併進「真正的營火畫面」工單（推薦）」)**:營火產出的卡要經 `CampaignDeck.add_new_card()` 放進牌組/收藏區並登記執行期 `Card`。此接線在 story-005 `3711791` 之後**仍無正式呼叫端**,本單負責接上。見下方「規則摘要」末條、AC11~AC12、Affected Files。
+> 📌 **2026-12-02 加註 —— 最小視窗 1280×720 的適用範圍**(同批裁決逐字「只管營火與編牌組（推薦）」):1280×720 **只適用本畫面與牌組編輯畫面**;全遊戲最小視窗仍為 960×540(`design/art/screen-architecture.md` 不改)。
 
 ## UX 規格第 7 節七題的裁決(2026-11-23 producer 對照)
 
@@ -27,7 +29,8 @@
 - 麥子健四組全冷淡、且本次寫入會讓其中一組跨出冷淡區 → 確認前顯示「麥子健將失去騎牆」;恢復不預告。
 - 本次遊玩**第一次**出現「關係不變」→ 附一句說明(文案在 010);之後只顯示「關係不變」。
 - 離開時若本輪一次都沒做 → 確認框多一句提醒(UX 2.5)。
-- 字級一律呼叫 `HudLayout`/`WorldLayout`;**最小視窗 1280×720**,960×540 下擠或裁切屬已知、不當 bug。
+- 字級一律呼叫 `HudLayout`/`WorldLayout`;**最小視窗 1280×720**,960×540 下擠或裁切屬已知、不當 bug。(此 1280×720 只管本畫面與編牌組,不是全遊戲,見檔頭 2026-12-02 加註。)
+- 🆕(2026-12-02 依 11-23 收工後裁決加入)**產卡入帳**:003 產出的 `Card` 必須立刻以 `CampaignDeck.add_new_card(card_id, card)` 入帳 —— 牌組取自 `CampaignProgress.deck()`(`src/core/campaign/campaign_progress.gd`),類別本體在 `src/gameplay/campaign/campaign_deck.gd`。入帳規則由 `CampaignDeck` 決定、畫面不自行判斷:已確認牌組未滿上限 → 自動入組並標「新」;已滿 → 留收藏區。`add_new_card` 回 `false`(id 已擁有)時**不得靜默吞掉**,須 `push_error` 並在結果層顯示失敗,不得假裝產卡成功。
 
 ## Acceptance Criteria
 
@@ -41,12 +44,16 @@
 - [ ] **AC8** 一次都沒做就離開:確認框含提醒句;做過至少一次則無。
 - [ ] **AC9** 人眼:截圖依 coding-standards 截圖分類執行,**1280×720 與 1920×1080** 各一組,管理者或 `art-director` 確認。
 - [ ] **AC10** 敏感度證明(常駐 `test_sensitivity_proof_*`,一個 mutant 一次獨立執行):①預覽讀寫入前的值 → AC1 紅 ②騎牆提示條件反置 → AC2 紅 ③說明句每次都顯示 → AC6 紅。交付前掃殘留注入標記。
+- [ ] **AC11**(2026-12-02 新增)確認一次營火動作後:產出卡的 id 出現在 `CampaignProgress.deck()` 的牌組或收藏區,且 `registered_card(id)` 回傳的就是結果層顯示的那張 `Card`(同一實例);牌組未滿 → 在牌組且標「新」,已滿 → 在收藏區(兩側各一條,以真實營火場景檔載入)。
+- [ ] **AC12**(2026-12-02 新增)接續 AC11,同一戰役進下一場時,該營火卡經 story-005 的 `CampaignCardResolver` 解析成功、出現在牌庫(整合測試;可與 011 共用夾具,但本單必須至少有一條)。
+- [ ] **AC10 追加 mutant ④**(2026-12-02):拿掉 `add_new_card` 呼叫 → AC11 紅。
 - [ ] 交付前全套 `GODOT_BIN=<路徑> bash tools/build/run_tests_with_import.sh`,回報貼 `ENGINE EXIT` 與 `Overall Summary` 原始三行。
 
 ## Affected Files
 
 - 新檔:`src/ui/campfire/`(場景 `.tscn` + 腳本)、新測試;`assets/data/locales/strings.csv` 新增鍵(既有檔,**只追加列**,依派工單範圍)。
 - 向 `CursorStateHost` 註冊的表面必須接 `tree_exited → unregister_surface`(UX 規格第 3 節)。
+- 🆕(2026-12-02)產卡入帳只需**呼叫** `src/gameplay/campaign/campaign_deck.gd` 既有的 `add_new_card()`,預期**不改**該檔;若實作者發現必須改它(例:營火卡 id 的命名規則需要它配合),**停下回報**,屬範圍外。
 - 超出先問。
 
 ## 與其他工單的順序

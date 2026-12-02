@@ -62,6 +62,7 @@
 - **AC3**:標題畫面提供三個項目:**開始戰鬥** / **設定** / **離開遊戲**。
   「設定」本 story **不實作**,以**停用狀態(disabled)**呈現 —— 🔴 **不得做成可點但無反應**,
   也不得做成「暫代的假畫面」(本專案登記過「暫代品沒有任何自動檢查會確認它日後被移除」)。
+  ✅ **AC3/AC4 的「開始戰鬥」已被 2026-11-20 裁決取代(2026-12-02 加註)**:標題畫面的「開始」已改為**「繼續」「新遊戲」**兩鈕 —— 管理者 2026-11-20 裁決第 5 題(`docs/reviews/campfire-rulings-2026-11-20.md`),實作在 campfire story-014(`production/epics/campfire/story-014-title-continue-and-new-game.md`,Done `fbf38c4`;標題程式改動實際落在 `50906f4`)。「新遊戲」仍先進教學;「繼續」只在本次開著遊戲時有效、無進度時灰掉。原句保留作紀錄。
 - **AC4**:「開始戰鬥」切換到 `BattleScreen.tscn`,且切換後 `current_scene` 確為 `BattleScreen`。
   **測試直接呼叫公開方法(例如 `start_battle()`),不模擬 `InputEvent`** ——
   headless 不送 `InputEvent`(`coding-standards.md` CI 節已登記)。

@@ -1,7 +1,8 @@
 # Story 005:戰鬥改從確認後的牌組洗牌
 
 > **Epic**: `production/epics/campfire/EPIC.md`
-> **Status**: Ready(2026-11-23 依賴 004 已提交)—— ⚠️ 開工即撞「營火卡 id → Card 解析」缺口,待 lead 方案與管理者授權範圍;worktree `agent-af5d4806ac3f3a759` `b4e8e8c` 只有空測試骨架
+> **Status**: Done(2026-11-23 `3711791`;協調者全套 2712 綠)
+> (2026-11-23 派工時狀態:Ready(2026-11-23 依賴 004 已提交)—— ⚠️ 開工即撞「營火卡 id → Card 解析」缺口,待 lead 方案與管理者授權範圍;worktree `agent-af5d4806ac3f3a759` `b4e8e8c` 只有空測試骨架)
 > (2026-11-23 收工前狀態:Blocked —— 依賴 **story-004**(未 Done)。本單自身無待決(第 1 場定位已由管理者 11-23 裁決釐清)。)
 > (原狀態:Blocked —— 依賴 story-004(牌組放哪尚待 `lead-programmer`)。本單自身無額外待決。)
 > **Type**: Integration
@@ -34,6 +35,11 @@
 - `src/ui/battle/battle_screen.gd`(牌庫來源注入點)、`src/ui/shell/scene_router.gd`(注入)、必要時 `src/gameplay/cards/card_deck.gd`、新測試。
 - 🔴 實作者**開工第一步**:量出有幾支既有測試直接讀 `vsNN_cards.txt` 而受影響;超過 5 支先回報再動。
 - 超出先問。
+- ✅ **2026-12-02 加註:範圍已依管理者 2026-11-23 約 16:10 裁決「照專家推薦，擴大 005 範圍（推薦）」擴大**(同時「牌面文字仍照當場的文字檔（推薦）」;方案 `docs/reviews/campfire-deck-card-resolution-2026-11-23.md`)。實際提交 `3711791` 改動的程式與測試檔(`git show --stat 3711791`):
+  - 改:`src/gameplay/campaign/campaign_deck.gd`(id→Card 登記區、snapshot/restore —— **原範圍外,即本次擴大的部分**)、`src/ui/battle/battle_screen.gd`(`confirmed_deck_override`)、`src/ui/shell/scene_router.gd`(第 2 場起注入)
+  - 新:`src/gameplay/campaign/campaign_card_resolver.gd`(先查登記區、再查 vs02 牌表;找不到整批拒絕並 `push_error`)、`tests/integration/ui/battle/battle_screen_confirmed_deck_test.gd`、`tests/unit/campaign/campaign_card_resolver_test.gd`
+  - 未改:`src/gameplay/cards/card_deck.gd`。
+  - 📌 `CampaignDeck.add_new_card()` 在本單後**仍無正式呼叫端**;營火產卡接線已由管理者裁決併入 story-007。
 
 ## 與其他工單的順序
 
