@@ -1,7 +1,8 @@
 # Story 008:牌組編輯畫面①—— 移入移出與確認
 
 > **Epic**: `production/epics/campfire/EPIC.md`
-> **Status**: Ready(2026-11-23 依賴 004 已提交)
+> **Status**: 程式完成,待 AC5 人眼(2026-12-02 `b0abaea`;後續 `bb88c49` 接進流程 + 張數規則只留一份)(原狀態:Ready(2026-11-23 依賴 004 已提交)—— 已被 2026-12-02 取代。)
+> 📌 **2026-12-02 交付紀錄**:`b0abaea` 協調者全套 `ENGINE EXIT = 0` / `2735 test cases | 0 failures` / `(260/260)`;`bb88c49` 協調者全套 `ENGINE EXIT = 0` / `2764 test cases | 0 failures` / `(261/261)`。**AC5 人眼未做**(今日午休開窗時段錯過),順延 2026-12-03 午休;截圖驅動 `prototypes/capture-2026-12-02-lunch/capture_campfire_deck.tscn`(headless 已驗)。
 > (2026-11-23 收工前狀態:Blocked —— 依賴 **story-004**(未 Done)。UX 規格已交(`design/ux/deck-edit-screen.md`,草稿),其第 7 節與本單有關的題已全部由管理者裁決解除;**規格本文的最小視窗尚未依裁決改**,見 EPIC「須另請示的文件改動」—— 本單以裁決為準。)
 > (原狀態:Blocked —— 卡在 `ux-designer`:**牌組編輯畫面規格不存在**(2026-11-20 實查);依賴 story-004。)
 > **Type**: UI
@@ -42,6 +43,10 @@
 
 - 新檔:`src/ui/campfire/`(或 `src/ui/deck/`,由實作者依 UX 規格提)、新測試;`strings.csv` 只追加列。
 - 超出先問。
+- 📌 **2026-12-02 加註 —— 範圍外兩檔已獲管理者准改**(裁決紀錄 `docs/reviews/campfire-rulings-2026-12-02.md` 第 3、4 列):
+  - `src/ui/shell/scene_router.gd`:編牌組步驟改載正式 `DeckEditScreen`(逐字「兩張都准改場景切換（推薦）」;連帶修依賴殼層畫面的既有測試,`bb88c49` 中 5 支既有測試僅型別名替換)。
+  - `src/gameplay/campaign/campaign_deck.gd`:新增唯讀 `working_size_result()` / `can_confirm_working()`,`confirm` 與畫面共用同一判斷(逐字「要,改成只有一份（推薦）」)。
+  - 實際落點:新畫面在 `src/ui/deck/`(`b0abaea`)。
 
 ## 與其他工單的順序
 

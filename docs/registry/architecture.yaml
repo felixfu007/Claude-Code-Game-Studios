@@ -917,6 +917,15 @@ interfaces:
       Dead pairs: combat_strength_read defaults t_query to t_death, so a dead pair's state is
       frozen at death. Unreachable in battle (any PLAYER death = DEFEAT); for campfire /
       post-battle contexts this was NOT verified as of 2026-11-17.
+      Straddle aggregation is part of this contract (added 2026-12-02, 95fb334, manager
+      ruling in docs/reviews/campfire-rulings-2026-12-02.md row 6): "is 麥子健's straddle
+      valid" = AffinityRelation.straddle_valid_for(pool, own, others, neutral_band), true only
+      if state_of() is NONE for own paired with every member of others. Both
+      AffinityPhiProvider.straddle_valid (battle) and the campfire screen call it; no caller
+      may write its own loop over the pairs. Who counts as "others" (battle: living PLAYER
+      units; campfire: the other four) and passing k stay caller-side by design — the
+      function does not filter; k must still come only from AffinityTuning per the rule
+      above (both callers do as of 95fb334). 騎牆聚合亦屬本契約,不得另寫。
       No lint, hook or gate checks any of this — compliance is unobservable; this entry buys
       a written rule a reviewer can check against, not enforcement.
     referenced_by:

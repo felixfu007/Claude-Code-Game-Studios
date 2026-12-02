@@ -1,7 +1,11 @@
 # Story 007:營火畫面 —— 選兩人、關心/質問、寫入前看見後果
 
 > **Epic**: `production/epics/campfire/EPIC.md`
-> **Status**: Ready(2026-11-23 依賴 001/002/003 已提交)
+> **Status**: 程式完成,待 AC9 人眼(2026-12-02 `bb88c49`;後續 `95fb334` 騎牆判斷與「本輪已選組」改共用)(原狀態:Ready(2026-11-23 依賴 001/002/003 已提交)—— 已被 2026-12-02 取代。)
+> 📌 **2026-12-02 交付紀錄**:`bb88c49` 協調者全套 `ENGINE EXIT = 0` / `2764 test cases | 0 failures` / `(261/261)`(協調者 mutant「不記錄本輪已做組」→ `test_campfire_used_pair_is_disabled_with_reason_and_cannot_be_picked` 紅,已還原);`95fb334` 協調者全套 `ENGINE EXIT = 0` / `2777 test cases | 0 failures` / `(263/263)`。**AC9 人眼未做**,順延 2026-12-03 午休。文案為占位(+38 列),正式文案由 story-010 替換。
+> 📌 **2026-12-02 加註 —— 營火卡 id 規則**(實作定案,`src/ui/campfire/campfire_screen.gd` 的 `CARD_ID_FORMAT`):`camp_r{場次}_c{低}_c{高}_{care|question}`。`{場次}` 取 `CampaignProgress.current_mission()`;同場同組不重複 → id 唯一;回營火退回後可重用。
+> 📌 **2026-12-02 加註 —— 騎牆與「本輪已選組」只留一份**(裁決紀錄 `docs/reviews/campfire-rulings-2026-12-02.md` 第 6 列,逐字「騎牆與「本輪做過哪組」都改成共用（推薦）」;`95fb334`):騎牆判斷呼叫 `AffinityRelation.straddle_valid_for()`(戰鬥側 `AffinityPhiProvider.straddle_valid` 同樣呼叫它);「本輪做過哪組」改問 `CampfireWritePort.pair_chosen()` / `pair_chosen_pair()`,畫面不再自記。登記表見 `docs/registry/architecture.yaml` 的 `affinity_relation_state_single_judgment`。
+> ⚠️ **已知登記(未修)**:①「關係不變」說明句的重設掛在 `SceneRouter.enter_battle`「進第 1 場」時,而非「新遊戲」的重置入口(實作者未動範圍外 `campaign_progress.gd`)。副作用未驗證:第 1 場「直接重打」是否也會重設,本次未查。②徽記 `◆○▼` 在 Cubic_11 字型有無字形未驗(併 AC9 人眼)。
 > (2026-11-23 收工前狀態:Blocked —— 依賴 **story-001、002、003**(皆未 Done)。UX 規格已交(`design/ux/campfire-screen.md`,草稿),其第 7 節七題已全部由管理者裁決解除;**但規格本文尚未依裁決改**(最小視窗、同組重複),見 EPIC「須另請示的文件改動」—— 本單以裁決為準。)
 > (原狀態:Blocked —— 卡在 `ux-designer`:**營火畫面規格不存在**(2026-11-20 `ls design/ux/` 實查無此檔)。)
 > **Type**: UI
@@ -54,6 +58,8 @@
 - 新檔:`src/ui/campfire/`(場景 `.tscn` + 腳本)、新測試;`assets/data/locales/strings.csv` 新增鍵(既有檔,**只追加列**,依派工單範圍)。
 - 向 `CursorStateHost` 註冊的表面必須接 `tree_exited → unregister_surface`(UX 規格第 3 節)。
 - 🆕(2026-12-02)產卡入帳只需**呼叫** `src/gameplay/campaign/campaign_deck.gd` 既有的 `add_new_card()`,預期**不改**該檔;若實作者發現必須改它(例:營火卡 id 的命名規則需要它配合),**停下回報**,屬範圍外。
+  ✅ **2026-12-02 實測**:本單部分未改 `campaign_deck.gd`;卡 id 規則由畫面端決定(見檔頭加註),未需它配合。(同一提交 `bb88c49` 裡 `campaign_deck.gd` 的改動是 story-008 後續的「能否確認」查詢,不屬本單。)
+- 📌 **2026-12-02 加註 —— 範圍外檔已獲管理者准改**:`src/ui/shell/scene_router.gd`(營火步驟改載正式 `CampfireScreen`;裁決紀錄第 3 列逐字「兩張都准改場景切換（推薦）」);共用重構 `95fb334` 另改 `src/gameplay/affinity/affinity_relation.gd`、`affinity_phi_provider.gd`、`src/gameplay/campfire/campfire_write_port.gd`(第 6 列)。
 - 超出先問。
 
 ## 與其他工單的順序

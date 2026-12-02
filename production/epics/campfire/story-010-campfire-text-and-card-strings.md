@@ -1,13 +1,25 @@
 # Story 010:營火文案與營火卡字串入庫
 
 > **Epic**: `production/epics/campfire/EPIC.md`
-> **Status**: Blocked —— 卡在 `narrative-director` / `writer`:營火短句與營火卡名**尚未寫**(2026-11-23 未變)。
+> **Status**: In Progress(2026-12-02 實作中;範圍已擴大,見下方 2026-12-02 加註)
+> (原狀態:Blocked —— 卡在 `narrative-director` / `writer`:營火短句與營火卡名**尚未寫**(2026-11-23 未變)。—— 已被 2026-12-02 取代:草稿已於 2026-11-23 交 `docs/reviews/campfire-text-draft-2026-11-23.md`(40 句範圍),管理者 12-02 裁決先入庫、在遊戲裡看。)
 > (原狀態同上;2026-11-23 producer 依裁決補了新增文案範圍,狀態不變。)
 > **Type**: Config/Data
 > **Estimate**: S~M(0.5~1 估計天入庫,粗估未驗證;**寫作本身不在內**,排程估實際 1~2 天含管理者看一次)
 > **依據**:v1.0 規格 10B;v0.3 第 6 節第 2 點;`design/narrative/pair-premises-10-2026-11-12.md`(Provisional,每組附「營火切入點」);排程第 3.2 節;管理者 2026-11-20 裁決第 3、5、6、8 題、2026-11-23 第 4 題(帶出的新增文案,見下)。
 
+## 🔴 2026-12-02 加註 —— 範圍擴大與已定事項
+
+- **範圍擴大:短句要顯示在營火畫面的結果層**(裁決紀錄 `docs/reviews/campfire-rulings-2026-12-02.md` 第 7 列,逐字「一起做,照 UX 建議放結果畫面（推薦）」)。依 UX 建議 `docs/reviews/campfire-lines-placement-ux-2026-12-02.md`(位置、說話者標示、兩句輪替、與既有元素互動、驗收 L1~L6 皆以該檔為準,本單不複述)。本單因此會改 `src/ui/campfire/campfire_screen.gd`(原 Affected Files 只有字串與資料檔)。
+- **審稿時點**(原第 3 題):第 8 列逐字「先入庫,午休截圖時在遊戲裡看（推薦）」—— 40 句先入庫,管理者在遊戲畫面裡看,不先審草稿。
+- **說話者逐句存資料**:UX 報告第 0 節查到草稿的說話者**不可由句序 n 推導**(例 `bing_ding.care.1` 為秦亦柔),必須逐句存在資料檔(依 coding-standards,資料檔用 `.txt` 不用 `.csv`)。
+- **鍵名規則**(`lead-programmer` `docs/reviews/campfire-text-pair-keys-check-2026-12-02.md`,協調者採用、未呈報,管理者可推翻):配對鍵用 `c1_c2`(等於程式配對列舉 `AffinityTypes.Pair` 名稱小寫,免對照表),取代草稿的 `jia_yi`;帶參數字串用 `%s` 並以 `_format` 結尾,取代草稿的 `{a}{b}`(現行本地化不會代入 `{}`)。卡名:`Card` 沒有名稱欄,由顯示端用模板組名(game-designer 推薦「模板共用名 + 姓名」,協調者採用)。文案內容不動。
+- **第一次「關係不變」說明句維持「對方會記得」**(第 2 列,逐字「維持「對方會記得」」,**非推薦項**)。⚠️ game-designer 已揭露代價:句子暗示角色之後會有反應(目前沒有),日後調整冷淡區寬度 `neutral_band_centi`(現為 0)時要回頭核對這句。
+- 007 已入庫 38 列**占位**(`bb88c49`),本單換成正式文案。
+
 ## 派工前須先決定
+
+> 📌 2026-12-02:下表三題皆已有結論 —— 第 1 題依草稿為 40 句(每組每動作 2 句);第 2 題見上(模板);第 3 題見上(第 8 列)。表格原文保留。
 
 | # | 題目 | 誰決定 |
 |---|---|---|
@@ -31,6 +43,7 @@
 
 - 所有字串進 `assets/data/locales/strings.csv`(既有檔,只追加列;**合入時手算列數**,見協調者 worktree 清單)。
 - 角色一律用姓名(藍亭萱/徐培恩/董振豪/秦亦柔/麥子健)。
+- (2026-12-02)短句顯示位置、說話者、輪替規則:依 `docs/reviews/campfire-lines-placement-ux-2026-12-02.md`,不用隨機。
 
 ## Acceptance Criteria
 
@@ -38,11 +51,13 @@
 - [ ] **AC2** 10 組 × 2 動作都有對應短句(資料測試;缺一組即紅)。
 - [ ] **AC3** 改了 `strings.csv` 後跑的是包裝腳本(會重新匯入),**不得**用單檔指令驗收(舊翻譯快取假綠燈,coding-standards CI 節)。
 - [ ] **AC4** 敏感度證明:刪一組短句 → AC2 紅(一次獨立執行)。交付前掃殘留注入標記。
+- [ ] **AC5**(2026-12-02 依管理者裁決第 7 列「一起做,照 UX 建議放結果畫面」加入)結果畫面顯示短句:依 `docs/reviews/campfire-lines-placement-ux-2026-12-02.md` 的 L1~L6(L6 人眼由協調者執行)。
 - [ ] 交付前全套 `GODOT_BIN=<路徑> bash tools/build/run_tests_with_import.sh`,回報貼 `ENGINE EXIT` 與 `Overall Summary` 原始三行。
 
 ## Affected Files
 
 - `assets/data/locales/strings.csv`(只追加)、營火文案資料檔(若短句另放 `.txt`)、新資料測試。
+- 🆕(2026-12-02 依裁決第 7 列)`src/ui/campfire/campfire_screen.gd`(結果層顯示短句);說話者資料檔(`.txt`)。⚠️ UX 報告的驗收 L1~L6 是否併入本單 AC、由誰改寫 AC,本次**未改 AC 區**,待協調者決定(見 CHANGES.md)。
 - 超出先問。
 
 ## 與其他工單的順序

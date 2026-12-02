@@ -1,7 +1,10 @@
 # Story 015:打輸後兩條路 —— 直接重打,或回營火調整再打
 
 > **Epic**: `production/epics/campfire/EPIC.md`
-> **Status**: Ready(2026-11-23 依賴 002/004/006 已提交;待決題已全部裁決)
+> **Status**: Done(2026-12-02 `b02ec7f`;協調者全套 `ENGINE EXIT = 0` / `2721 test cases | 0 failures` / `(259/259)`)
+> (派工時狀態:Ready(2026-11-23 依賴 002/004/006 已提交;待決題已全部裁決)—— 已被 2026-12-02 取代。)
+> 📌 **2026-12-02 交付紀錄**:實作者撞回合上限兩次,由協調者接手收尾(`strings.csv` 列數 314 → 319 手算;協調者 mutant「回營火不退回牌組」→ `test_return_to_campfire_rolls_back_and_replays` 紅,已還原)。新測試 `tests/integration/ui/shell/campfire_defeat_choice_test.gd`。
+> ⚠️ **已知小邊角(登記,未修)**:回營火時若牌組快照還原失敗,退路直接 `enter_battle`,未先撤銷本場寫入。只在快照還原失敗時發生(來源:`production/session-state/active.md` 第一百零七批)。
 > (2026-11-23 收工前狀態:Blocked —— **待決題已全部裁決(2026-11-23,見「派工前須先決定」末)**;只剩依賴 story-002、004、006。)
 > (原狀態:Blocked —— ①待決三題(見下;第 1、2 題是 11-23 裁決檔明列的「仍未決」,第 3 題是 producer 2026-11-23 新發現);②戰敗結果畫面的選擇按鈕**沒有 UX 規格**(`ux-designer`);③依賴 story-002、004、006。
 > **Type**: Integration + UI
@@ -56,6 +59,7 @@
 - `src/ui/shell/scene_router.gd`(從戰敗回到營火的入口)
 - 若第 1 題選「回滾」:story-004 的牌組物件(新增快照)
 - `assets/data/locales/strings.csv`(只追加)、新測試
+- 📌 **2026-12-02 實際改動**(`git show --stat b02ec7f`):上列四檔皆有改(`campaign_affinity_ledger.gd`、`campaign_progress.gd`、`battle_screen.gd`、`scene_router.gd`),另 `tests/unit/core/i18n/locale_data_integrity_test.gd`(列數)與新測試;牌組快照未另改 story-004 的牌組檔(該 commit 未動 `campaign_deck.gd`)。
 - ⚠️ 好感度累積記錄是已驗收機制;既有回滾測試的斷言需要改時,**停下回報**。
 - 超出先問。
 
