@@ -15,9 +15,11 @@ const TITLE_SCENE_PATH: String = "res://src/ui/shell/TitleScreen.tscn"
 const BATTLE_SCENE_PATH: String = "res://src/ui/battle/BattleScreen.tscn"
 const SETTINGS_SCENE_PATH: String = "res://src/ui/shell/SettingsScreen.tscn"
 const SUPPORT_CONVERSATION_SCENE_PATH: String = "res://src/ui/shell/SupportConversationScreen.tscn"
-## campfire story-006:最小殼層(真畫面由 story-007 / 008 取代)。
-const CAMPFIRE_SCENE_PATH: String = "res://src/ui/shell/CampfireShellScreen.tscn"
-const DECK_EDIT_SCENE_PATH: String = "res://src/ui/shell/DeckEditShellScreen.tscn"
+## campfire story-007:正式營火畫面。
+const CAMPFIRE_SCENE_PATH: String = "res://src/ui/campfire/CampfireScreen.tscn"
+## campfire story-006 的最小殼層(story-007 起不再被路由載入,僅留作其文字測試)。
+const CAMPFIRE_SHELL_SCENE_PATH: String = "res://src/ui/shell/CampfireShellScreen.tscn"
+const DECK_EDIT_SCENE_PATH: String = "res://src/ui/deck/DeckEditScreen.tscn"
 
 
 ## 載入並切換到指定場景。
@@ -49,6 +51,9 @@ static func switch_to(tree: SceneTree, scene_path: String, configure: Callable =
 static func enter_battle(tree: SceneTree) -> Node:
 	# game-shell story-008:進戰役 = 教學狀態結束(結構保證戰役戰鬥不會在教學模式下跑)。
 	TutorialProgress.end()
+	# campfire story-007:第 1 場進場之前本戰役不可能有營火 -> 「關係不變」說明句重新算第一次(新遊戲)。
+	if CampaignProgress.current_mission() == CampaignProgress.FIRST_MISSION_INDEX:
+		CampfireHintState.reset()
 	return switch_to(tree, BATTLE_SCENE_PATH, _inject_campaign_ledger)
 
 
@@ -122,10 +127,11 @@ static func go_to_campfire(
 	# story-015:進營火的唯一入口 = 唯一標記營火檢查點的地方(戰敗選「回營火」會截回這裡)。
 	CampaignProgress.begin_campfire(ids, pending_writes)
 	var configure: Callable = func(instance: Node) -> void:
-		var screen: CampfireShellScreen = instance as CampfireShellScreen
+		var screen: CampfireScreen = instance as CampfireScreen
 		if screen == null:
-			push_error("SceneRouter: go_to_campfire target is not a CampfireShellScreen")
+			push_error("SceneRouter: go_to_campfire target is not a CampfireScreen")
 			return
+		screen.ledger = ledger
 		screen.left_campfire.connect(_leave_campfire.bind(tree, ids, pending_writes, ledger), CONNECT_ONE_SHOT)
 	return switch_to(tree, CAMPFIRE_SCENE_PATH, configure)
 
@@ -150,15 +156,15 @@ static func _leave_campfire(
 		go_to_support_conversation(tree, ids, pending_writes, ledger, true)
 
 
-## campfire story-006:進牌組編輯(強制)。確認牌組([signal DeckEditShellScreen.confirmed])是唯一出口,
+## campfire story-006:進牌組編輯(強制)。確認牌組([signal DeckEditScreen.confirmed])是唯一出口,
 ## 確認後直接進下一場(不再追問)。[param pre_configure] 為測試注入點(進樹前、先於本方法接線)。
 static func go_to_deck_edit(tree: SceneTree, pre_configure: Callable = Callable()) -> Node:
 	var configure: Callable = func(instance: Node) -> void:
 		if pre_configure.is_valid():
 			pre_configure.call(instance)
-		var screen: DeckEditShellScreen = instance as DeckEditShellScreen
+		var screen: DeckEditScreen = instance as DeckEditScreen
 		if screen == null:
-			push_error("SceneRouter: go_to_deck_edit target is not a DeckEditShellScreen")
+			push_error("SceneRouter: go_to_deck_edit target is not a DeckEditScreen")
 			return
 		screen.confirmed.connect(_enter_battle_after_deck_confirmed.bind(tree), CONNECT_ONE_SHOT)
 	return switch_to(tree, DECK_EDIT_SCENE_PATH, configure)

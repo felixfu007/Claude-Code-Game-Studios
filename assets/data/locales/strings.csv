@@ -344,3 +344,41 @@ deck.status.moved_out_format,已移入收藏區：%s
 deck.badge.new,新
 deck.empty.deck,牌組是空的
 deck.empty.collection,收藏區是空的
+campfire.title,營火（占位文案，story-010 定稿）
+campfire.rounds_left_format,本輪剩 %d 次
+campfire.step.pick_first,選第一位角色
+campfire.step.pick_second,選第二位角色
+campfire.step.pick_action,選擇關心或質問
+campfire.step.confirm,確認前請先看預覽
+campfire.step.result,結果
+campfire.action.care,關心
+campfire.action.question,質問
+campfire.action.care_hint,兩人更親近
+campfire.action.question_hint,兩人更疏遠
+campfire.action.disabled.need_pair,先選好兩位角色
+campfire.action.disabled.no_rounds_left,本輪次數已用完
+campfire.preview.before_format,目前：%s
+campfire.preview.after_format,寫入後：%s
+campfire.preview.unchanged,關係不變
+campfire.hint.first_no_change,說了話，關係不一定馬上改變。但對方會記得。
+campfire.warn.leave_without_action,今晚一句話都還沒說。確定要離開營火嗎？
+campfire.disabled.pair_used,這一輪已經和這兩人談過了。
+campfire.pair_picked,已選
+campfire.btn.confirm,確認
+campfire.btn.confirm_disabled,尚不能確認
+campfire.btn.back,返回
+campfire.btn.leave,結束營火
+campfire.btn.continue,繼續
+campfire.btn.to_deck_edit,前往編輯牌組
+campfire.result.card_made,產生了新卡
+campfire.result.relation_after_format,寫入後關係：%s
+campfire.result.card_strength_format,強度 %d
+campfire.result.card_in_deck_new,已加入牌組（新）
+campfire.result.card_in_collection,牌組已滿，放進收藏區
+campfire.result.card_failed,新卡入帳失敗，這張卡沒有加入牌組
+campfire.write_failed,寫入失敗，沒有任何改變
+campfire.leave_confirm.title,離開營火？
+campfire.leave_confirm.stay,返回
+campfire.leave_confirm.leave,離開
+campfire.card.coop.name_format,%s與%s・默契
+campfire.card.rival.name_format,%s與%s・較勁

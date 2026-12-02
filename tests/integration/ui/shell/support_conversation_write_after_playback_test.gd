@@ -141,7 +141,7 @@ func test_write_after_playback_ac1_nothing_at_victory_ac2_written_after_playback
 	battle._on_result_display_finished()
 	await _wait_swap()
 	# story-006:結果顯示後先進營火(管理者 2026-11-20 第 2 題),離開營火才進對話。
-	(get_tree().current_scene as CampfireShellScreen).left_campfire.emit()
+	(get_tree().current_scene as CampfireScreen).left_campfire.emit()
 	await _wait_swap()
 	var screen: SupportConversationScreen = get_tree().current_scene as SupportConversationScreen
 	assert_object(screen).is_not_null()
@@ -208,7 +208,7 @@ func test_write_after_playback_ac4_selection_fixed_at_victory_even_if_roster_cha
 	battle._on_result_display_finished()
 	await _wait_swap()
 	# story-006:結果顯示後先進營火(管理者 2026-11-20 第 2 題),離開營火才進對話。
-	(get_tree().current_scene as CampfireShellScreen).left_campfire.emit()
+	(get_tree().current_scene as CampfireScreen).left_campfire.emit()
 	await _wait_swap()
 	var screen: SupportConversationScreen = get_tree().current_scene as SupportConversationScreen
 	assert_object(screen).append_failure_message("挑段應維持勝利當下結果 -> 仍進對話畫面").is_not_null()
@@ -234,7 +234,7 @@ func test_write_after_playback_ac5_next_battle_replays_the_written_entry() -> vo
 	battle1._on_result_display_finished()
 	await _wait_swap()
 	# story-006:結果顯示後先進營火(管理者 2026-11-20 第 2 題),離開營火才進對話。
-	(get_tree().current_scene as CampfireShellScreen).left_campfire.emit()
+	(get_tree().current_scene as CampfireScreen).left_campfire.emit()
 	await _wait_swap()
 	var screen: SupportConversationScreen = get_tree().current_scene as SupportConversationScreen
 	assert_object(screen).is_not_null()
@@ -249,7 +249,7 @@ func test_write_after_playback_ac5_next_battle_replays_the_written_entry() -> vo
 	_play_through(screen)
 	await _wait_swap()
 	# story-006:對話之後先進牌組編輯,確認牌組才進下一場。
-	(get_tree().current_scene as DeckEditShellScreen).confirmed.emit()
+	(get_tree().current_scene as DeckEditScreen).confirmed.emit()
 	await _wait_swap()
 	var battle2: BattleScreen = get_tree().current_scene as BattleScreen
 	assert_object(battle2).is_not_null()
@@ -278,7 +278,7 @@ func test_sensitivity_proof_no_write_on_playback_mutant_fails_ac2() -> void:
 	battle._on_result_display_finished()
 	await _wait_swap()
 	# story-006:結果顯示後先進營火(管理者 2026-11-20 第 2 題),離開營火才進對話。
-	(get_tree().current_scene as CampfireShellScreen).left_campfire.emit()
+	(get_tree().current_scene as CampfireScreen).left_campfire.emit()
 	await _wait_swap()
 	var screen: SupportConversationScreen = get_tree().current_scene as SupportConversationScreen
 	assert_object(screen).is_not_null()
@@ -297,7 +297,7 @@ func test_sensitivity_proof_reselect_at_playback_mutant_fails_ac4() -> void:
 	battle._on_result_display_finished()
 	await _wait_swap()
 	# story-006:結果顯示後先進營火(管理者 2026-11-20 第 2 題),離開營火才進對話。
-	(get_tree().current_scene as CampfireShellScreen).left_campfire.emit()
+	(get_tree().current_scene as CampfireScreen).left_campfire.emit()
 	await _wait_swap()
 	# 播放當下重挑:乙陣亡 -> 不進對話畫面 —— AC4 要求仍進(ids == ["SC-01"]),變種會被抓到
 	assert_bool(get_tree().current_scene is SupportConversationScreen).is_false()

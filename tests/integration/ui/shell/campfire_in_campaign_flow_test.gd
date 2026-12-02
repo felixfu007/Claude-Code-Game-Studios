@@ -1,8 +1,8 @@
 # production/epics/campfire/story-006-campfire-in-campaign-flow.md
 # 整合測試 —— 勝利 -> 營火 -> 支援對話(若有)-> 牌組編輯 -> 下一場。
 #
-# 載入真實 BattleScreen.tscn / CampfireShellScreen.tscn / SupportConversationScreen.tscn /
-# DeckEditShellScreen.tscn,經真實 SceneRouter 換場;測試直接呼叫 BattleScreen._on_result_display_finished()
+# 載入真實 BattleScreen.tscn / CampfireScreen.tscn / SupportConversationScreen.tscn /
+# DeckEditScreen.tscn,經真實 SceneRouter 換場;測試直接呼叫 BattleScreen._on_result_display_finished()
 # 並以發出畫面自己的完成訊號代替玩家按鈕(與 support_conversation_transition_flow_test.gd 同慣例)。
 # 檔案存取:只有被測程式自己讀的、已進版控的 assets/data 資料檔(甲類例外);本檔不做 I/O。
 #
@@ -39,7 +39,7 @@ class _MutantLastMissionStillCampfire extends BattleScreen:
 
 
 ## ② 編輯頁未確認即放行。
-class _MutantDeckEditAutoConfirm extends DeckEditShellScreen:
+class _MutantDeckEditAutoConfirm extends DeckEditScreen:
 	func _ready() -> void:
 		confirmed.emit.call_deferred()
 
@@ -111,7 +111,7 @@ func _walk_full_flow(battle: BattleScreen, expect_conversation_id: String) -> vo
 	battle._on_result_display_finished()
 	await _wait_swap()
 
-	var campfire: CampfireShellScreen = get_tree().current_scene as CampfireShellScreen
+	var campfire: CampfireScreen = get_tree().current_scene as CampfireScreen
 	assert_object(campfire).append_failure_message("AC1: 勝利後應先進營火,實得 %s" % _scene_name()).is_not_null()
 	if campfire == null:
 		return
@@ -127,7 +127,7 @@ func _walk_full_flow(battle: BattleScreen, expect_conversation_id: String) -> vo
 		conv.all_conversations_finished.emit()
 		await _wait_swap()
 
-	var deck: DeckEditShellScreen = get_tree().current_scene as DeckEditShellScreen
+	var deck: DeckEditScreen = get_tree().current_scene as DeckEditScreen
 	assert_object(deck).append_failure_message("AC1/AC4: 應進牌組編輯,實得 %s" % _scene_name()).is_not_null()
 	if deck == null:
 		return
@@ -164,10 +164,10 @@ func test_campfire_flow_deck_edit_unconfirmed_stays_and_has_no_way_back() -> voi
 	var original: Node = get_tree().current_scene
 	SceneRouter.go_to_deck_edit(get_tree())
 	await _wait_swap()
-	var deck: DeckEditShellScreen = get_tree().current_scene as DeckEditShellScreen
+	var deck: DeckEditScreen = get_tree().current_scene as DeckEditScreen
 	assert_object(deck).is_not_null()
 	await _wait_swap()
-	assert_bool(get_tree().current_scene is DeckEditShellScreen).append_failure_message(
+	assert_bool(get_tree().current_scene is DeckEditScreen).append_failure_message(
 		"AC2: 未確認牌組,畫面不得離開編輯頁,實得 %s" % _scene_name()
 	).is_true()
 	# 唯一的自訂訊號是 confirmed(沒有任何回營火的出口)。
@@ -186,7 +186,7 @@ func test_campfire_flow_last_mission_victory_skips_campfire() -> void:
 	_win(battle)
 	battle._on_result_display_finished()
 	await _wait_swap()
-	assert_bool(get_tree().current_scene is CampfireShellScreen).is_false()
+	assert_bool(get_tree().current_scene is CampfireScreen).is_false()
 	assert_str(_scene_name()).is_equal("TitleScreen")
 	await _release_current(original)
 
@@ -205,7 +205,7 @@ func test_campfire_flow_tutorial_victory_skips_campfire() -> void:
 	_win(battle)
 	battle._on_result_display_finished()
 	await _wait_swap()
-	assert_bool(get_tree().current_scene is CampfireShellScreen).append_failure_message(
+	assert_bool(get_tree().current_scene is CampfireScreen).append_failure_message(
 		"AC3: 教學場勝利不得進營火"
 	).is_false()
 	TutorialProgress.reset_for_test()
@@ -221,7 +221,7 @@ func test_campfire_flow_defeat_retries_same_mission_without_campfire() -> void:
 	assert_int(battle._controller.outcome()).is_equal(BattleState.Outcome.DEFEAT)
 	battle._on_result_display_finished()
 	await _wait_swap()
-	assert_bool(get_tree().current_scene is CampfireShellScreen).is_false()
+	assert_bool(get_tree().current_scene is CampfireScreen).is_false()
 	assert_bool(get_tree().current_scene is BattleScreen).is_true()
 	assert_object(get_tree().current_scene).is_not_same(battle)
 	assert_int(CampaignProgress.current_mission()).is_equal(mission_before)
@@ -235,9 +235,9 @@ func test_sensitivity_proof_skip_campfire_mutant_never_shows_campfire() -> void:
 	_win(battle)
 	battle._on_result_display_finished()
 	await _wait_swap()
-	# AC1 要求營火;變種直接進牌組編輯 -> AC1 的「應為 CampfireShellScreen」斷言會紅
-	assert_bool(get_tree().current_scene is CampfireShellScreen).is_false()
-	assert_bool(get_tree().current_scene is DeckEditShellScreen).is_true()
+	# AC1 要求營火;變種直接進牌組編輯 -> AC1 的「應為 CampfireScreen」斷言會紅
+	assert_bool(get_tree().current_scene is CampfireScreen).is_false()
+	assert_bool(get_tree().current_scene is DeckEditScreen).is_true()
 	await _release_current(original)
 
 
@@ -248,7 +248,7 @@ func test_sensitivity_proof_conversation_first_mutant_shows_conversation_not_cam
 	battle._on_result_display_finished()
 	await _wait_swap()
 	# AC1 要求第一站是營火;對話在前的變種第一站是對話 -> AC1 斷言會紅
-	assert_bool(get_tree().current_scene is CampfireShellScreen).is_false()
+	assert_bool(get_tree().current_scene is CampfireScreen).is_false()
 	assert_bool(get_tree().current_scene is SupportConversationScreen).is_true()
 	await _release_current(original)
 
@@ -263,7 +263,7 @@ func test_sensitivity_proof_last_mission_mutant_enters_campfire() -> void:
 	battle._on_result_display_finished()
 	await _wait_swap()
 	# AC3 要求最後一場不進營火;變種進了 -> AC3 斷言會紅
-	assert_bool(get_tree().current_scene is CampfireShellScreen).is_true()
+	assert_bool(get_tree().current_scene is CampfireScreen).is_true()
 	await _release_current(original)
 
 
@@ -281,8 +281,8 @@ func test_sensitivity_proof_auto_confirm_mutant_leaves_deck_edit_unconfirmed() -
 
 # ── 殼層暫時文字(管理者 2026-11-23 裁決):按鈕與標題不得空白 ─────────────────────
 func test_campfire_flow_shell_screens_show_non_empty_localized_text() -> void:
-	var camp: CampfireShellScreen = load(SceneRouter.CAMPFIRE_SCENE_PATH).instantiate()
-	var deck: DeckEditShellScreen = load(SceneRouter.DECK_EDIT_SCENE_PATH).instantiate()
+	var camp: CampfireShellScreen = load(SceneRouter.CAMPFIRE_SHELL_SCENE_PATH).instantiate()
+	var deck: DeckEditScreen = load(SceneRouter.DECK_EDIT_SCENE_PATH).instantiate()
 	add_child(camp)
 	add_child(deck)
 	await get_tree().process_frame

@@ -118,18 +118,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-## 張數標示是否越界 —— 讀 [CampaignDeck] 的上下限;獨立成方法讓敏感度證明的 mutant 能覆寫。
-func _range_min() -> int:
-	return deck.deck_min()
-
-
-func _range_max() -> int:
-	return deck.deck_max()
-
-
-## 確認鈕可不可按 —— 獨立成方法讓 mutant 能覆寫成「永遠可按」。
-func _confirm_enabled(count: int) -> bool:
-	return count >= _range_min() and count <= _range_max()
+## 確認鈕可不可按 —— 問 [CampaignDeck.can_confirm_working](規則只有一份,畫面不自己比較);
+## 獨立成方法讓敏感度證明的 mutant 能覆寫成「永遠可按」。
+func _confirm_enabled() -> bool:
+	return deck.can_confirm_working()
 
 
 func _ids(col: int) -> Array[String]:
@@ -199,17 +191,18 @@ func _rebuild_column(col: int) -> void:
 
 func _update_header_state() -> void:
 	var count: int = deck.working_deck_ids().size()
-	var enabled: bool = _confirm_enabled(count)
+	var result: CampaignDeck.ConfirmResult = deck.working_size_result()
+	var enabled: bool = _confirm_enabled()
 	var count_key: StringName = TEXT_COUNT if enabled else TEXT_COUNT_INVALID
-	_count_label.text = Loc.localize(count_key) % [count, _range_max()]
+	_count_label.text = Loc.localize(count_key) % [count, deck.deck_max()]
 	_confirm_button.disabled = not enabled
 	_confirm_button.text = Loc.localize(TEXT_CONFIRM if enabled else TEXT_CONFIRM_DISABLED)
 	if enabled:
 		_reason_label.text = ""
-	elif count < _range_min():
-		_reason_label.text = Loc.localize(TEXT_TOO_FEW) % [_range_min(), count]
+	elif result == CampaignDeck.ConfirmResult.TOO_FEW:
+		_reason_label.text = Loc.localize(TEXT_TOO_FEW) % [deck.deck_min(), count]
 	else:
-		_reason_label.text = Loc.localize(TEXT_TOO_MANY) % [_range_max(), count]
+		_reason_label.text = Loc.localize(TEXT_TOO_MANY) % [deck.deck_max(), count]
 
 
 func _apply_font_size() -> void:

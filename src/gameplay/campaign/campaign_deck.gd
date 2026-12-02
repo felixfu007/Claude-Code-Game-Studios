@@ -100,9 +100,20 @@ func move_to_deck(card_id: String) -> bool:
 	return true
 
 
+## 唯讀查詢:編輯中牌組現在能不能確認(OK = 可確認;TOO_FEW / TOO_MANY = 不行及原因)。
+## [method confirm] 內部用的就是這一份判斷(story-008:規則只有一份,畫面不得自行比較上下限)。
+func working_size_result() -> ConfirmResult:
+	return _check_size(_deck.size())
+
+
+## [method working_size_result] 是否為 OK。
+func can_confirm_working() -> bool:
+	return working_size_result() == ConfirmResult.OK
+
+
 ## 以編輯中牌組的張數確認。OK 才寫入已確認牌組並清「新」標記;否則什麼都不改。
 func confirm() -> ConfirmResult:
-	var result: ConfirmResult = _check_size(_deck.size())
+	var result: ConfirmResult = working_size_result()
 	if result != ConfirmResult.OK:
 		return result
 	_confirmed_deck = _deck.duplicate()

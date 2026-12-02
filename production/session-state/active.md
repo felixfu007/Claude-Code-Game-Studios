@@ -109,7 +109,15 @@ Task: 🔴 **本機測試一律 `GODOT_BIN=<路徑> bash tools/build/run_tests_w
 - ✅ **015 提交 `b02ec7f` 已推送**(協調者全套 `ENGINE EXIT = 0` / `2721 … 0 failures` / `(259/259)`)。
 - 🔴 裁決(約 10:00):008/007 改 scene_router「兩張都准改場景切換（推薦）」;CampaignDeck 加「能否確認」查詢「要,改成只有一份（推薦）」→ 已追加到 `campfire-rulings-2026-12-02.md`。
 - 🟡 008 交件(worktree `agent-ab9c67932f9826254` `8d64580`,實作者全套 2726 綠;AC5 人眼未做)。協調者已套入主目錄(src/ui/deck、tests/integration/ui/deck、strings +18 手動追加、列數 319 → 337 手算);mutant(移出改走移入)→ `test_ac1_move_out_then_in_keeps_total` 紅已還原;⏳ 全套 `C:/tmp/run_008_coord.log` → 提交 → 派 008 後續(scene_router 換正式編牌組 + CampaignDeck 能否確認查詢,主目錄)。📌 牌名只讀 vs02_card_text,營火卡會顯示 id(007/010 處理卡名)。
-- ⏳ 007(worktree,log `C:/tmp/run_cf007.log`):含 scene_router 換營火正式畫面、add_new_card 入帳、卡 id 規則建議、占位鍵。
+- ✅ **008 提交 `b0abaea` 已推送**(協調者全套 `ENGINE EXIT = 0` / `2735 … 0 failures` / `(260/260)`)。
+- ⏳ 008 後續(同一實作者續派,**主目錄**,log `C:/tmp/run_008b.log`):scene_router 編牌組側換正式畫面 + CampaignDeck 唯讀「能否確認」查詢、confirm 共用。營火側不碰(007 在改)→ 合 007 時 scene_router 手動合併。
+- ✅ game-designer 答 009 第 2 題(推薦拿掉廢牌提示;協調者驗屬實)。🔴 裁決(約 10:20):「**保留,照原規格做**」(非推薦)→ 記入 rulings 第 5 列;009 觸發測試用合成名冊夾具。009 待 008 後續合入後派(同檔)。
+- 🟡 008 後續交件(worktree `2edf60a`,全套 2738 綠):CampaignDeck `working_size_result()`/`can_confirm_working()`,confirm 共用;router 編牌組換 DeckEditScreen;5 支既有測試純型別名(協調者驗 17 對 17 行 PURE RENAME)。已套入主目錄並 stage。
+- 🟡 007 交件(worktree `2509f03`,全套 2747 綠;AC9 人眼未做)。已 3-way 套入(scene_router 與 2 支測試衝突,協調者合併為「營火新畫面 + 編牌組新畫面」;shell 文字測試改載 CAMPFIRE_SHELL_SCENE_PATH);strings +38 手動追加,列數 337 → 375 手算。協調者 mutant(不記錄本輪已做組)→ `test_campfire_used_pair_is_disabled_with_reason_and_cannot_be_picked` 紅已還原。⏳ 全套 `C:/tmp/run_007_coord.log` → 兩個 commit(先 008b 再 007)。
+  - 📌 007 登記(未修):①「關係不變」說明句的重設掛在 `SceneRouter.enter_battle` 第 1 場(非 reset_campaign;實作者未動範圍外 campaign_progress)②畫面自記 `_used_pairs`(只用於顯示,拒絕仍由 port)③麥子健騎牆判斷是 `AffinityPhiProvider.straddle_valid` 的**第二份實作**(綁 BattleState 拿不到)—— 本專案已登記「兩份實作今天一致」失效模式,需 lead 評估抽純函式 ④徽記 `◆○▼` 在 Cubic_11 有無字形未驗(午休人眼)⑤卡 id `camp_r{場次}_c{低}_c{高}_{care|question}`。
+- 008 後續:實作者在 worktree 無法改主目錄(隔離)→ 改在其 worktree `git merge b0abaea` 後做(reset --hard 被分類器擋)。
+- 010 排在 007 之後(007 會加占位鍵,010 再換正式文案,鍵名用 c1_c2)。
+- ⏳ 007(worktree,撞上限一次已續派,log `C:/tmp/run_cf007.log`):含 scene_router 換營火正式畫面、add_new_card 入帳、卡 id 規則建議、占位鍵。
 - (舊)下一步:015 提交後派 007(worktree,基於最新 main);營火卡 id 規則建議 `camp_r{輪}_{c1_c2}_{care|question}`(同輪同組不重複 → 唯一;回營火退回後可重用)寫進派工單,不符就停。
 - 015 實作者撞上限一次(程式 +244 行已落地、無測試)→ 已續派。producer 撞上限一次(工單 7 份完成、6 規格 + EPIC 未改)→ 已續派。協調者驗 producer 寫的 add_new_card 規則與 `campaign_deck.gd:118` 一致。
 

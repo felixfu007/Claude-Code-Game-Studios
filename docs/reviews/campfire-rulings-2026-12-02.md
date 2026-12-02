@@ -17,3 +17,15 @@
 |---|---|---|---|---|
 | 3 | 008 編牌組、007 營火畫面接進遊戲流程需改工單範圍外的 `src/ui/shell/scene_router.gd` | 「兩張都准改場景切換（推薦）」 | 先不接,等兩張都做完再一起接 | 連帶修依賴殼層畫面的既有測試(含 `campfire_in_campaign_flow_test.gd` 的 `_MutantDeckEditAutoConfirm`) |
 | 4 | 編牌組畫面自行比對張數上下限(規則兩份) | 「要,改成只有一份（推薦）」 | 維持現狀 | `CampaignDeck` 加唯讀「編輯中能否確認」查詢,畫面改問它(改已驗收的 `campaign_deck.gd`,約十行 + 測試) |
+
+## 約 10:40 追加
+
+| # | 題目 | 管理者選項(逐字) | 被跳過的選項 | 後續 |
+|---|---|---|---|---|
+| 5 | 編牌組「本場可能成為廢牌」提示(戰役 5 場皆五人全員、無跨場缺席 → 現行資料永不觸發;game-designer `docs/reviews/campfire-009-q2-gd-2026-12-02.md`,協調者驗 vs01~05 名冊各 5 名 PLAYER、`battle_state.gd` 任一我方陣亡即 DEFEAT) | 「保留,照原規格做」(**非推薦項**) | 拿掉,並更新工單與畫面規格(推薦) | story-009 AC3 維持「觸發/不觸發各一條」;觸發那條只能用**合成名冊夾具**(須於測試檔頭宣告,依 test-standards 例外規則),不得宣稱以真實資料驗證 |
+
+## 約 11:05 追加
+
+| # | 題目 | 管理者選項(逐字) | 被跳過的選項 | 後續 |
+|---|---|---|---|---|
+| 6 | 營火畫面「麥子健騎牆」判斷為 `AffinityPhiProvider.straddle_valid` 的第二份實作;畫面自記「本輪做過哪組」與 `CampfireWritePort` 重複(lead `docs/reviews/campfire-straddle-duplicate-2026-12-02.md`) | 「騎牆與「本輪做過哪組」都改成共用（推薦）」 | 只改騎牆 / 都不改 | `affinity_relation.gd` 加純靜態 `straddle_valid_for(...)` 兩邊共用;port 加唯讀 `pair_chosen(a,b)`,畫面改問它 |

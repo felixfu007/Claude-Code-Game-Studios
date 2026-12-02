@@ -1,8 +1,8 @@
 # production/epics/campfire/story-015-defeat-retry-or-return-to-campfire.md
 # 整合測試 —— 戰役戰敗後玩家選「直接重打」或「回營火調整再打」。
 #
-# 載入真實 BattleScreen.tscn / CampfireShellScreen.tscn / SupportConversationScreen.tscn /
-# DeckEditShellScreen.tscn,經真實 SceneRouter 換場。戰敗以真實訊號 BattleController.battle_ended 發出;
+# 載入真實 BattleScreen.tscn / CampfireScreen.tscn / SupportConversationScreen.tscn /
+# DeckEditScreen.tscn,經真實 SceneRouter 換場。戰敗以真實訊號 BattleController.battle_ended 發出;
 # 玩家選擇以 Button.pressed.emit() 驅動(滑鼠點擊與手把 ui_accept 都走同一個 pressed 訊號)。
 # 檔案存取:只有被測程式自己讀的、已進版控的 assets/data 資料檔(甲類例外);本檔不做 I/O。
 #
@@ -114,7 +114,7 @@ func _change_deck() -> void:
 
 ## 走到「第 2 場」並經真實營火 -> 對話,停在牌組編輯畫面。
 ## 帳:第 1 場基準筆 m=1(營火前)、營火寫入 m=[param campfire_m]、對話寫入 m=3(播完才寫)。
-func _walk_to_deck_edit_mission2(campfire_m: float, out: Dictionary) -> DeckEditShellScreen:
+func _walk_to_deck_edit_mission2(campfire_m: float, out: Dictionary) -> DeckEditScreen:
 	var ledger: CampaignAffinityLedger = CampaignProgress.start_mission_affinity_ledger()
 	ledger.append(_PAIR, 1.0, _SRC)
 	CampaignProgress.advance_on_victory(BattleScreen.campaign_total_missions())
@@ -126,7 +126,7 @@ func _walk_to_deck_edit_mission2(campfire_m: float, out: Dictionary) -> DeckEdit
 	var ids: Array[String] = ["SC-01"]
 	SceneRouter.go_to_campfire(get_tree(), ids, pending, ledger)
 	await _wait_swap()
-	var campfire: CampfireShellScreen = get_tree().current_scene as CampfireShellScreen
+	var campfire: CampfireScreen = get_tree().current_scene as CampfireScreen
 	assert_object(campfire).append_failure_message("應在營火,實得 %s" % get_tree().current_scene).is_not_null()
 	ledger.append(_PAIR, campfire_m, _SRC)
 	if campfire_m == 2.0:
@@ -139,7 +139,7 @@ func _walk_to_deck_edit_mission2(campfire_m: float, out: Dictionary) -> DeckEdit
 	conv.conversation_completed.emit("SC-01")
 	conv.all_conversations_finished.emit()
 	await _wait_swap()
-	var deck_edit: DeckEditShellScreen = get_tree().current_scene as DeckEditShellScreen
+	var deck_edit: DeckEditScreen = get_tree().current_scene as DeckEditScreen
 	assert_object(deck_edit).append_failure_message("對話後應進牌組編輯").is_not_null()
 	return deck_edit
 
@@ -152,7 +152,7 @@ func _defeat(battle: BattleScreen) -> void:
 ## 走到第 2 場(帳 [1,2,3])並戰敗,回傳戰敗畫面。
 func _mission2_defeated(script: Script, out: Dictionary) -> BattleScreen:
 	await _install_stand_in()
-	var deck_edit: DeckEditShellScreen = await _walk_to_deck_edit_mission2(2.0, out)
+	var deck_edit: DeckEditScreen = await _walk_to_deck_edit_mission2(2.0, out)
 	deck_edit.confirmed.emit()
 	await _wait_swap()
 	var battle: BattleScreen = null
@@ -191,7 +191,7 @@ func test_return_to_campfire_rolls_back_and_replays() -> void:
 	var battle: BattleScreen = await _mission2_defeated(null, r)
 	battle._defeat_campfire_button.pressed.emit()
 	await _wait_swap()
-	var campfire: CampfireShellScreen = get_tree().current_scene as CampfireShellScreen
+	var campfire: CampfireScreen = get_tree().current_scene as CampfireScreen
 	assert_object(campfire).append_failure_message("應回到營火,實得 %s" % get_tree().current_scene).is_not_null()
 	# 營火開始前:只剩第 1 場基準筆。
 	assert_array(_ms(CampaignProgress.start_mission_affinity_ledger())).is_equal([1.0])
@@ -207,7 +207,7 @@ func test_return_to_campfire_rolls_back_and_replays() -> void:
 	conv.conversation_completed.emit("SC-01")
 	conv.all_conversations_finished.emit()
 	await _wait_swap()
-	var deck_edit: DeckEditShellScreen = get_tree().current_scene as DeckEditShellScreen
+	var deck_edit: DeckEditScreen = get_tree().current_scene as DeckEditScreen
 	assert_object(deck_edit).is_not_null()
 	deck_edit.confirmed.emit()
 	await _wait_swap()
@@ -289,7 +289,7 @@ func test_sensitivity_proof_unmarked_checkpoint_does_not_reach_campfire() -> voi
 	var battle: BattleScreen = await _mission2_defeated(_MutantNoCheckpoint, r)
 	battle._defeat_campfire_button.pressed.emit()
 	await _wait_swap()
-	assert_bool(get_tree().current_scene is CampfireShellScreen).is_false()
+	assert_bool(get_tree().current_scene is CampfireScreen).is_false()
 	await _cleanup()
 
 

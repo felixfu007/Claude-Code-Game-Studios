@@ -16,18 +16,16 @@ extends GdUnitTestSuite
 const _SCENE_PATH: String = "res://src/ui/deck/DeckEditScreen.tscn"
 
 
-## ① 敏感度證明:畫面自帶 8/14 而非讀 004 的上下限。
+## ① 敏感度證明:畫面自帶 8/14 自行比較,不問 CampaignDeck。
 class _MutantOwnLimits extends DeckEditScreen:
-	func _range_min() -> int:
-		return 8
-
-	func _range_max() -> int:
-		return 14
+	func _confirm_enabled() -> bool:
+		var n: int = deck.working_deck_ids().size()
+		return n >= 8 and n <= 14
 
 
 ## ② 敏感度證明:確認鈕永遠可按。
 class _MutantAlwaysEnabled extends DeckEditScreen:
-	func _confirm_enabled(_count: int) -> bool:
+	func _confirm_enabled() -> bool:
 		return true
 
 

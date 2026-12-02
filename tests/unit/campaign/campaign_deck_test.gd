@@ -50,6 +50,12 @@ class _MutantBoundsOffByOne extends CampaignDeck:
 		return ConfirmResult.OK
 
 
+## story-008:查詢永遠回可確認(confirm() 與畫面共用同一份判斷,所以這一處壞掉兩邊一起壞)。
+class _MutantQueryAlwaysOk extends CampaignDeck:
+	func working_size_result() -> ConfirmResult:
+		return ConfirmResult.OK
+
+
 class _MutantRemoveDeletes extends CampaignDeck:
 	func _remove_from_deck(card_id: String) -> void:
 		_deck.erase(card_id)
@@ -152,6 +158,48 @@ func test_from_text_rejects_malformed_inputs() -> void:
 
 func test_confirm_bounds_7_and_15_rejected_8_and_14_accepted() -> void:
 	assert_bool(_check_bounds(_fixture())).is_true()
+
+
+func _set_working_size(d: CampaignDeck, target: int) -> void:
+	while d.working_deck_ids().size() > target:
+		d.move_to_collection(d.working_deck_ids()[0])
+	while d.working_deck_ids().size() < target:
+		d.move_to_deck(d.collection_ids()[0])
+
+
+## story-008:唯讀查詢在 7/8/14/15 的結果,且查詢不改變任何狀態。
+func _check_working_query(d: CampaignDeck) -> bool:
+	var ok: bool = true
+	for case: Array in [[7, CampaignDeck.ConfirmResult.TOO_FEW], [8, CampaignDeck.ConfirmResult.OK],
+			[14, CampaignDeck.ConfirmResult.OK], [15, CampaignDeck.ConfirmResult.TOO_MANY]]:
+		_set_working_size(d, case[0])
+		var confirmed_before: Array[String] = d.confirmed_deck_ids()
+		ok = ok and d.working_size_result() == case[1]
+		ok = ok and d.can_confirm_working() == (case[1] == CampaignDeck.ConfirmResult.OK)
+		ok = ok and d.confirmed_deck_ids() == confirmed_before
+	return ok
+
+
+func test_working_size_query_matches_bounds_and_is_read_only() -> void:
+	assert_bool(_check_working_query(_fixture())).is_true()
+
+
+func test_confirm_uses_same_judgement_as_query() -> void:
+	var d: CampaignDeck = _fixture()
+	_set_working_size(d, 7)
+	assert_int(d.confirm()).is_equal(d.working_size_result())
+	_set_working_size(d, 15)
+	assert_int(d.confirm()).is_equal(d.working_size_result())
+	_set_working_size(d, 10)
+	assert_int(d.confirm()).is_equal(CampaignDeck.ConfirmResult.OK)
+
+
+func test_sensitivity_proof_query_always_ok_is_caught_by_query_and_confirm() -> void:
+	assert_bool(_check_working_query(_fixture_of(_MutantQueryAlwaysOk.new()))).is_false()
+	var d: CampaignDeck = _fixture_of(_MutantQueryAlwaysOk.new())
+	_set_working_size(d, 7)
+	# 真實 confirm() 在 7 張回 TOO_FEW;mutant 讓 confirm 也放行 -> 證明 confirm 走的是同一份查詢。
+	assert_int(d.confirm()).is_equal(CampaignDeck.ConfirmResult.OK)
 
 
 func test_confirm_rejection_has_readable_reason_and_changes_nothing() -> void:
