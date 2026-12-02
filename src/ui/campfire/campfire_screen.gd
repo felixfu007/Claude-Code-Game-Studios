@@ -13,9 +13,9 @@ extends Control
 ## - 產卡:[CampfireCardGenerator](story-003);入帳:[method CampaignDeck.add_new_card](story-004)。
 ## - 字級:[method HudLayout.font_size](倍率唯一出自 WorldLayout.compute_scale,不自算)。
 ##
-## 🔴 揭露:麥子健「騎牆有效」= 與其餘四人 4 組皆為冷淡,規則抄自
-## AffinityPhiProvider.straddle_valid(該函式綁 BattleState,營火拿不到);
-## 兩處是同一句規則的兩份實作(逐條對應:每組用 AffinityRelation.state_of,全 NONE 才有效)。
+## 麥子健「騎牆有效」= 與其餘四人 4 組皆為冷淡;聚合規則只有一份:
+## [method AffinityRelation.straddle_valid_for](戰鬥側 AffinityPhiProvider.straddle_valid 同樣呼叫它)。
+## 本畫面只負責「誰是其餘人」(其餘四人、不過濾存活)與 k(自己從 tuning 檔讀)。
 ##
 ## 受保護的覆寫點(_preview_pool_for / _straddle_will_lose / _should_show_no_change_hint /
 ## _register_new_card)存在的唯一理由是讓敏感度證明以子類別注入 mutant。
@@ -47,8 +47,6 @@ var _generator: CampfireCardGenerator = null
 var _k: float = 0.0
 var _ready_ok: bool = false
 var _actions_done: int = 0
-## 本輪已確認過的組(只供顯示停用;真正的拒絕仍由 CampfireWritePort 負責)。
-var _used_pairs: Dictionary = {}
 var _preview_before: AffinityRelation.RelationState = AffinityRelation.RelationState.NONE
 var _preview_after: AffinityRelation.RelationState = AffinityRelation.RelationState.NONE
 var _preview_straddle_loss: bool = false
@@ -425,7 +423,7 @@ func _focus_default() -> void:
 func _pair_used(pair: AffinityTypes.Pair) -> bool:
 	if _port == null:
 		return false
-	return _used_pairs.has(pair)
+	return _port.pair_chosen_pair(pair)
 
 
 func _is_char_selectable(i: int) -> bool:
@@ -465,12 +463,11 @@ func _preview_pool_for(a: int, b: int, action: int) -> AffinityDataPool:
 
 
 func _straddle_valid(pool: AffinityDataPool) -> bool:
+	var others: Array[AffinityTypes.Character] = []
 	for other: AffinityTypes.Character in AffinityTypes.Character.values():
-		if other == _MAI:
-			continue
-		if AffinityRelation.state_of(pool, AffinityTypes.pair_of(_MAI, other), _k) != AffinityRelation.RelationState.NONE:
-			return false
-	return true
+		if other != _MAI:
+			others.append(other)
+	return AffinityRelation.straddle_valid_for(pool, _MAI, others, _k)
 
 
 ## 這次寫入是否讓麥子健失去騎牆(只預告「失去」,恢復不預告)。
@@ -540,7 +537,6 @@ func _on_confirm_pressed() -> void:
 		_fail_label.visible = true
 		return
 	_actions_done += 1
-	_used_pairs[AffinityTypes.pair_of(_first as AffinityTypes.Character, _second as AffinityTypes.Character)] = true
 	var pool: AffinityDataPool = _port.rebuild_pool()
 	var pair: AffinityTypes.Pair = AffinityTypes.pair_of(_first as AffinityTypes.Character, _second as AffinityTypes.Character)
 	_result_relation = AffinityRelation.state_of(pool, pair, _k)

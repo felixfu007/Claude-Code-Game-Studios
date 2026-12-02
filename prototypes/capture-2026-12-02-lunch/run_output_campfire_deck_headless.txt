@@ -1,0 +1,19 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+CAPTURE scn=c1_campfire_start res=(1280, 720) window=(1280, 720) step=campfire.step.pick_first
+HEADLESS: skip capture c1_campfire_start (1280, 720)
+CAPTURE scn=c2_campfire_preview res=(1280, 720) window=(1280, 720) step=campfire.step.confirm
+HEADLESS: skip capture c2_campfire_preview (1280, 720)
+CAPTURE scn=c3_campfire_result res=(1280, 720) window=(1280, 720) step=campfire.step.result
+HEADLESS: skip capture c3_campfire_result (1280, 720)
+CAPTURE scn=d1_deck_edit res=(1280, 720) window=(1280, 720) 
+HEADLESS: skip capture d1_deck_edit (1280, 720)
+CAPTURE scn=c1_campfire_start res=(1920, 1080) window=(1920, 1080) step=campfire.step.pick_first
+HEADLESS: skip capture c1_campfire_start (1920, 1080)
+CAPTURE scn=c2_campfire_preview res=(1920, 1080) window=(1920, 1080) step=campfire.step.confirm
+HEADLESS: skip capture c2_campfire_preview (1920, 1080)
+CAPTURE scn=c3_campfire_result res=(1920, 1080) window=(1920, 1080) step=campfire.step.result
+HEADLESS: skip capture c3_campfire_result (1920, 1080)
+CAPTURE scn=d1_deck_edit res=(1920, 1080) window=(1920, 1080) 
+HEADLESS: skip capture d1_deck_edit (1920, 1080)
+DONE (headless=true)

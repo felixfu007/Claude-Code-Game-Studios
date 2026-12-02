@@ -21,4 +21,10 @@
 - 態 3/4:資訊卡變高後關係行不再被壓。
 - 態 6:card_22 長牌面不疊字、傷害卡無攻防加成行。
 
+## 驅動②:營火與編牌組正式畫面(`capture_campfire_deck.tscn`)
+真實 `CampfireScreen.tscn`(story-007)/ `DeckEditScreen.tscn`(story-008),1280×720 與 1920×1080 各 4 態:
+c1 營火起始、c2 藍亭萱×麥子健「關心」預覽(第一次關係不變說明句)、c3 結果層(產卡)、d1 編牌組(預設 12 張)。
+headless 已驗(`run_output_campfire_deck_headless.txt`,EXIT 0,三步驟 step 鍵皆走到)。開窗指令同上,場景換成 `capture_campfire_deck.tscn`,輸出存 `run_output_campfire_deck_windowed.txt`。
+人眼要看:版面在 1280×720 是否截斷、三態徽記 `◆○▼` 在點陣字型有無字形、文字是否疊字、編牌組 7 列一頁放得下。
+
 ⚠️ 暗化是否真的畫出來,headless 沒有讀數(HandBar 無逐格暗化診斷),只能靠人眼。

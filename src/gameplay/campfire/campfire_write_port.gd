@@ -79,6 +79,19 @@ func confirm(a: AffinityTypes.Character, b: AffinityTypes.Character, action: Act
 	return Rejection.NONE
 
 
+## 本輪是否已選過 [param a]、[param b] 這一組(唯讀;與 [method confirm] 的重複拒絕同一份資料)。
+## 角色不合法或相同時回 false。
+func pair_chosen(a: AffinityTypes.Character, b: AffinityTypes.Character) -> bool:
+	if not AffinityTypes.is_valid_character(a) or not AffinityTypes.is_valid_character(b) or a == b:
+		return false
+	return _chosen_pairs.has(AffinityTypes.pair_of(a, b))
+
+
+## 同 [method pair_chosen],直接收已算好的組。
+func pair_chosen_pair(pair: AffinityTypes.Pair) -> bool:
+	return _chosen_pairs.has(pair)
+
+
 ## 以目前 ledger 重建池(委託共用純函式),供產卡讀 v。
 func rebuild_pool() -> AffinityDataPool:
 	return CampaignAffinityPoolRebuilder.rebuild(_ledger)

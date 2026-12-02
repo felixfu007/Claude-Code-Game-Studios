@@ -240,19 +240,17 @@ func straddle_valid(unit_id: int) -> bool:
 	var own: Variant = AffinityRosterCharacterMapper.character_for_roster_id(unit_id)
 	if own == null:
 		return true
+	var others: Array[AffinityTypes.Character] = []
 	for other: Unit in _state.units_of(Unit.Faction.PLAYER):
 		if other.id == unit_id:
 			continue
 		var other_char: Variant = AffinityRosterCharacterMapper.character_for_roster_id(other.id)
 		if other_char == null:
 			continue
-		var pair: AffinityTypes.Pair = AffinityTypes.pair_of(own, other_char)
-		var state: AffinityRelation.RelationState = AffinityRelation.state_of(
-			_pool, pair, _state.affinity_tuning.neutral_band()
-		)
-		if state != AffinityRelation.RelationState.NONE:
-			return false
-	return true
+		others.append(other_char as AffinityTypes.Character)
+	return AffinityRelation.straddle_valid_for(
+		_pool, own as AffinityTypes.Character, others, _state.affinity_tuning.neutral_band()
+	)
 
 
 ## Satisfies [BattleController]'s [code]phi_provider: Callable[/code]

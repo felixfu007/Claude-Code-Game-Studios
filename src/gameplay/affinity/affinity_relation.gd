@@ -47,3 +47,22 @@ static func state_of(
 	if result.value < -neutral_band:
 		return RelationState.NEG
 	return RelationState.NONE
+
+
+## 騎牆有效的【唯一】聚合規則:[param own] 與 [param others] 中每一位的那一組,
+## [method state_of] 皆為 NONE 才有效;任一組非 NONE 即無效。
+## 「誰是其餘人」由呼叫端決定(戰鬥側:場上還活著的我方;營火側:其餘四人),
+## 本函式不過濾、不跳過 [param own] 自己 —— 呼叫端負責不把 own 放進 [param others]。
+## [param others] 為空時回 true(沒有任何一組非 NONE)。
+## 消費者:[method AffinityPhiProvider.straddle_valid]、CampfireScreen._straddle_valid。
+static func straddle_valid_for(
+	pool: AffinityDataPool,
+	own: AffinityTypes.Character,
+	others: Array[AffinityTypes.Character],
+	neutral_band: float
+) -> bool:
+	for other: AffinityTypes.Character in others:
+		var state: RelationState = state_of(pool, AffinityTypes.pair_of(own, other), neutral_band)
+		if state != RelationState.NONE:
+			return false
+	return true

@@ -29,3 +29,10 @@
 | # | 題目 | 管理者選項(逐字) | 被跳過的選項 | 後續 |
 |---|---|---|---|---|
 | 6 | 營火畫面「麥子健騎牆」判斷為 `AffinityPhiProvider.straddle_valid` 的第二份實作;畫面自記「本輪做過哪組」與 `CampfireWritePort` 重複(lead `docs/reviews/campfire-straddle-duplicate-2026-12-02.md`) | 「騎牆與「本輪做過哪組」都改成共用（推薦）」 | 只改騎牆 / 都不改 | `affinity_relation.gd` 加純靜態 `straddle_valid_for(...)` 兩邊共用;port 加唯讀 `pair_chosen(a,b)`,畫面改問它 |
+
+## 約 11:45 追加
+
+| # | 題目 | 管理者選項(逐字) | 被跳過的選項 | 後續 |
+|---|---|---|---|---|
+| 7 | 營火 40 句短句要顯示在營火畫面;010 原只管入庫 | 「一起做,照 UX 建議放結果畫面（推薦）」 | 先只入庫,顯示另開工單 | 010 範圍擴大到 `src/ui/campfire/campfire_screen.gd`;UX `docs/reviews/campfire-lines-placement-ux-2026-12-02.md`(結果層最上方、說話者逐句存資料、同組同動作第幾次輪替、無隨機) |
+| 8 | 40 句草稿先審或先入庫 | 「先入庫,午休截圖時在遊戲裡看（推薦）」 | 我現在先看草稿 | 入庫後午休/下次截圖請管理者在畫面裡看 |
