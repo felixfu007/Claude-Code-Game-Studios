@@ -1,0 +1,113 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/deck/deck_edit_screen.gd" id="1_script"]
+
+[node name="DeckEditScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="Main" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="Margin/Main"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CountLabel" type="Label" parent="Margin/Main"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ReasonLabel" type="Label" parent="Margin/Main"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="StatusLabel" type="Label" parent="Margin/Main"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Columns" type="HBoxContainer" parent="Margin/Main"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DeckColumn" type="VBoxContainer" parent="Margin/Main/Columns"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DeckHeader" type="Label" parent="Margin/Main/Columns/DeckColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DeckRows" type="VBoxContainer" parent="Margin/Main/Columns/DeckColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DeckPager" type="HBoxContainer" parent="Margin/Main/Columns/DeckColumn"]
+layout_mode = 2
+
+[node name="DeckPrev" type="Button" parent="Margin/Main/Columns/DeckColumn/DeckPager"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DeckPageLabel" type="Label" parent="Margin/Main/Columns/DeckColumn/DeckPager"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+
+[node name="DeckNext" type="Button" parent="Margin/Main/Columns/DeckColumn/DeckPager"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CollectionColumn" type="VBoxContainer" parent="Margin/Main/Columns"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CollectionHeader" type="Label" parent="Margin/Main/Columns/CollectionColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CollectionRows" type="VBoxContainer" parent="Margin/Main/Columns/CollectionColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CollectionPager" type="HBoxContainer" parent="Margin/Main/Columns/CollectionColumn"]
+layout_mode = 2
+
+[node name="CollectionPrev" type="Button" parent="Margin/Main/Columns/CollectionColumn/CollectionPager"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CollectionPageLabel" type="Label" parent="Margin/Main/Columns/CollectionColumn/CollectionPager"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+
+[node name="CollectionNext" type="Button" parent="Margin/Main/Columns/CollectionColumn/CollectionPager"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ConfirmButton" type="Button" parent="Margin/Main"]
+unique_name_in_owner = true
+layout_mode = 2
