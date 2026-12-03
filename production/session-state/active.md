@@ -126,6 +126,13 @@ Task: 🔴 **本機測試一律 `GODOT_BIN=<路徑> bash tools/build/run_tests_w
 - ⏳ game-designer → `design/quick-specs/healing-cards-rollout.md`(card_23/24 列、放哪幾場、輸血新數值、驗收)。
 - ⏳ lead-programmer(只查不改)→ `docs/reviews/healing-cards-code-facts-lead-2026-12-03.md`(PAIR+HEAL 支援、冷淡改付血、跨場 HP、鎖數值的測試、電腦對戰打補血卡的工作量與做法)。
 - 之後:兩份合併 → 呈管理者確認數值 → producer 開工單 → 實作。
+- ✅ **009 後續提交 `5a70ea8` 已推送**(協調者全套 `ENGINE EXIT = 0` / `2807 … 0 failures` / `(269/269)`)。文件 `6de3753`(總監回血評估、主程式程式現況、設計師補血卡規格、C 路線判讀)。
+- 🔴 裁決(約 10:30,rulings 第 9、10 列):緊急補血進牌組、包紮進收藏區(推薦);敵對時代價維持(推薦)。輸血數值**未選**,管理者:「請遊戲總監評估一下，回血是不是不需要代價?而且也不需限制對象?反而應該限制距離，並且增加張數」→ ⏳ creative-director(續)→ `docs/reviews/healing-costless-eval-creative-director-2026-12-03.md`。
+- 主程式要點:PAIR+HEAL 已完整支援(缺 POS/NEG 扣折損測試);每場回滿血;`card_table_id_consistency_test.gd` 鎖 card_14 數值、vs02~05 恰 14 列、斷言 card_23/24 不在表(11-19 裁決「待營火/牌組編輯批」);電腦對戰打補血卡估半天~1 天(另開 v5、傳 CardDeck、重用 CardPlaySession;風險:BattleLoop 內出牌為巢狀提交,未測)。
+- 🔴 裁決(約 10:45,rulings 第 11 列):通用補血「甲:徐培恩補相鄰任一隊友 5 血,2 張(總監推薦)」。總監第二份 `docs/reviews/healing-costless-eval-creative-director-2026-12-03.md`;協調者抽驗「出牌不限張」= 09-08 裁決屬實。
+- ⏳ game-designer(續)修訂補血卡規格 → **以 diff 交回**(既有文件,須管理者核准寫入);含:補 5 是否≈敵人一擊、牌組能否放同卡兩份、牌組換哪幾張、驗收。
+- ⏳ ai-programmer 做 `prototypes/protocol2-computer-measure-v5/`(會打 HEAL 卡,重用 CardPlaySession;先探針巢狀提交;門檻 0 與 v4 等價)。
+- 之後:規格核准寫入 → producer 開工單 → gdscript 實作(卡表/文字表/牌組/測試)→ v5 重量用/不用關係 → 回 C 路線。
 - 📅 12:00 午休開窗截圖(驅動①② `prototypes/capture-2026-12-02-lunch/`;先 `--headless --import`;避開主目錄同時跑測試)。
 
 ## 🔴 第一百零七批(2026-12-02,公司,09:03 開工)—— 進行中,位階高於下方
