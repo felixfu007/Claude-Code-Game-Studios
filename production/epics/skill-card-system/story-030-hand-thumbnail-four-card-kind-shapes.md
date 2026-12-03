@@ -1,7 +1,7 @@
 # Story 030:手牌縮圖卡類別形狀改為四種(加成/改關係/傷敵/補血)
 
 > **Epic**: `production/epics/skill-card-system/EPIC.md`
-> **Status**: 程式完成,待 AC4 人眼(2026-11-20 `f15094a`)(原狀態:Ready(2026-11-20 管理者裁決「分 4 種,排進這批卡牌改造(推薦)」)—— 須在 story-029 合入 main 之後開工(兩者皆動 `hand_bar.gd` / `battle_screen.gd`)。)
+> **Status**: Complete(2026-12-03:AC4 人眼通過 —— 美術總監 `production/qa/evidence/lunch-capture-review-2026-12-03.md` 第 1 項;AC4 文字依管理者裁決 `docs/reviews/rulings-2026-12-03.md` 第 16 列改寫)(前狀態:程式完成,待 AC4 人眼(2026-11-20 `f15094a`);原狀態:Ready(2026-11-20 管理者裁決「分 4 種,排進這批卡牌改造(推薦)」)。)
 > **Type**: UI
 > **Estimate**: S~M(粗估未驗證)
 > **依據**:UX 判定 `docs/reviews/hand-thumbnail-new-card-kinds-ux-2026-11-20.md`;美術規格 `docs/reviews/hand-thumbnail-shapes-art-spec-2026-11-20.md`(7×7 原生像素遮罩;有出入以該檔為準)。
@@ -24,7 +24,8 @@
 - [ ] **AC1** 對應:五種 `Card.Category` → 四種 SlotKind 對應表有測試(含直傷與合擊同為 DAMAGE)。
 - [ ] **AC2** 圖樣:四種 SlotKind 的實際繪製遮罩與美術規格逐格相等(以讀回像素或繪製資料斷言;headless 取不到像素時改斷言繪製資料,並揭露)。
 - [ ] **AC3** 真實場景:真實 `BattleScreen.tscn` 以 vs02 牌表開場,手牌不再出現 `unmapped Card.Category` 錯誤。
-- [ ] **AC4** Check 5 人眼:960×540 與 1920×1080 各一張(手牌含四種 + 一張暗化),art-director 逐一指認四類;十字與正方在 N=2 若分不開,依美術規格升 9×9,再不行回報(不得自行併入加成形狀)。
+- [x] **AC4** Check 5 人眼:960×540 與 1920×1080 各一張(手牌含四種 + 一張付不起的牌,原因由詳情面板文字顯示),art-director 逐一指認四類;十字與正方在 N=2 若分不開,依美術規格升 9×9,再不行回報(不得自行併入加成形狀)。
+  - 🔴 2026-12-03 改寫(裁決第 16 列):原文「一張暗化」預設了不存在的逐張暗化規則(`hand_bar.gd` 只有整條鎖住的 `LOCKED_DIM_FACTOR`;第 19 行「沿用現有規則」讀對即不逐張暗化)。逐張暗化另開新需求。
 - [ ] **AC5** 敏感度證明(常駐 `test_sensitivity_proof_*`):①直傷映射回 TEMPORARY_MODIFIER → AC1 紅 ②三角與十字遮罩對調 → AC2 紅。
 - [ ] 交付前全套(`TEST_TIMEOUT_SEC=2400`),回報貼 `ENGINE EXIT` 與 `Overall Summary` 原始三行。
 

@@ -147,6 +147,10 @@ Task: 🔴 **本機測試一律 `GODOT_BIN=<路徑> bash tools/build/run_tests_w
 - ✅ **12:00 午休開窗截圖完成**(驅動① 16 張、驅動② 8 張,全部 SAVED、window= 目標尺寸;`prototypes/capture-2026-12-02-lunch/out/`,不進版控;log `run_output_windowed.txt`、`run_output_campfire_deck_windowed.txt`)。協調者初看:四形可分;編牌組顯示新牌組(輸血×2、收藏含包紮/豁出去/破釜沉舟)、詳情條正常;營火短句/新卡名/◆ 正常。🔴 營火「本輪剩 N 次」直排一字一行、1920 被切出右緣。❓ AC4「一張暗化」:hand_bar 只有整條鎖住的 LOCKED_DIM_FACTOR,無逐張暗化 → 可能是 AC 寫法誤會。
 - ⏳ art-director 審 24 張 → `production/qa/evidence/lunch-capture-review-2026-12-03.md`。
 - ⏳ ai-programmer:C 路線近候選用 v5 + 預設牌組 + 門檻 50% 重量 → `prototypes/route-c-with-heal-2026-12-03/`。之後呈管理者 C 路線選項(連同補血重量結果、連打 31%)。
+- ✅ art-director 午休審查 `production/qa/evidence/lunch-capture-review-2026-12-03.md`(只看 13/24 張,自述):AC4 四形通過;暗化非缺陷(AC 文字錯);營火次數 Label 缺陷屬實。協調者核對:「確認面板 cap_hp」= 驅動自造測試卡,不採;「展開詳情無牌名」與圖不符,不採。
+- 🔴 裁決(約 13:30,rulings 第 15、16 列):營火次數「准修(推薦)」;暗化「改驗收文字結案,另開逐張暗化新需求(推薦)」→ 協調者改 story-030 狀態 Complete + AC4 改寫;⏳ producer 建 story-032(待設計)。
+- 🟡 營火次數修正(ui-programmer,主目錄未提交):成因 `_label()` 預設 autowrap → 最小寬 1px;`_rounds.autowrap_mode = AUTOWRAP_OFF`;新測試 `tests/integration/ui/campfire/campfire_screen_rounds_label_test.gd`(修前 62 vs 1.0 紅)。實作者全套 2829 綠。⏳ 協調者重跑 `C:/tmp/run_cfcount_coord.log`。像素待下次午休。
+- 🔴 裁決(約 13:40,rulings 第 17、18 列):「第 5 場敵人 +5%,第 4 場不動、不加首領(設計師推薦)」;補血「維持方案甲,等真人試玩再判(推薦)」→ ⏳ gameplay-programmer(worktree)改 vs05_roster ENEMY 5 列 + 資料測試,log `C:/tmp/run_vs05p5.log`。
 - ✅(已完成,見上)12:00 午休開窗截圖(驅動①② `prototypes/capture-2026-12-02-lunch/`;先 `--headless --import`;避開主目錄同時跑測試)。
 
 ## 🔴 第一百零七批(2026-12-02,公司,09:03 開工)—— 進行中,位階高於下方
