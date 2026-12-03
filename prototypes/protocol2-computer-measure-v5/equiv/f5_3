@@ -1,0 +1,22 @@
+
+RESULT arm=ignore v=0 outcome=VICTORY rounds=5 neardeath=0 phi_avg=-0.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=24,11,22,11,23 first_round=1 guard_events=7 guard_nonzero=3
+RESULT arm=use v=0 outcome=VICTORY rounds=4 neardeath=0 phi_avg=8.500 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=30,26,22,13,11 first_round=1 guard_events=6 guard_nonzero=4
+RESULT arm=ignore v=1 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=4.400 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=11,26,6,27 first_round=1 guard_events=11 guard_nonzero=11
+RESULT arm=use v=1 outcome=DEFEAT rounds=3 neardeath=5 phi_avg=4.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=3 final_hp=30,15,22,30 first_round=1 guard_events=6 guard_nonzero=4
+RESULT arm=ignore v=2 outcome=DEFEAT rounds=3 neardeath=5 phi_avg=6.667 raw_outcome=DEFEAT aborted=false reason= phi_samples=3 final_hp=30,22,26,30 first_round=1 guard_events=5 guard_nonzero=5
+RESULT arm=use v=2 outcome=VICTORY rounds=4 neardeath=1 phi_avg=5.000 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=8,26,14,26,30 first_round=1 guard_events=5 guard_nonzero=5
+RESULT arm=ignore v=3 outcome=VICTORY rounds=5 neardeath=1 phi_avg=4.400 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=7,26,17,12,19 first_round=1 guard_events=11 guard_nonzero=10
+RESULT arm=use v=3 outcome=VICTORY rounds=5 neardeath=0 phi_avg=8.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=17,26,11,12,26 first_round=1 guard_events=9 guard_nonzero=9
+RESULT arm=ignore v=4 outcome=DEFEAT rounds=3 neardeath=5 phi_avg=0.667 raw_outcome=DEFEAT aborted=false reason= phi_samples=3 final_hp=17,22,26,24 first_round=1 guard_events=6 guard_nonzero=6
+RESULT arm=use v=4 outcome=VICTORY rounds=6 neardeath=1 phi_avg=7.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=24,20,22,13,8 first_round=1 guard_events=9 guard_nonzero=6
+RESULT arm=ignore v=5 outcome=DEFEAT rounds=3 neardeath=5 phi_avg=-0.667 raw_outcome=DEFEAT aborted=false reason= phi_samples=3 final_hp=11,22,26,10 first_round=1 guard_events=10 guard_nonzero=9
+RESULT arm=use v=5 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=3.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=11,20,26,14 first_round=1 guard_events=11 guard_nonzero=7
+RESULT arm=ignore v=6 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=1.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=30,22,17,30 first_round=1 guard_events=5 guard_nonzero=1
+RESULT arm=use v=6 outcome=VICTORY rounds=5 neardeath=1 phi_avg=6.000 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=2,10,16,26,23 first_round=1 guard_events=9 guard_nonzero=7
+RESULT arm=ignore v=7 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=-1.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=9,22,26,23 first_round=1 guard_events=8 guard_nonzero=7
+RESULT arm=use v=7 outcome=VICTORY rounds=6 neardeath=2 phi_avg=3.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=3,1,22,26,23 first_round=1 guard_events=9 guard_nonzero=3
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=127 guard_nonzero=97
+DONE
+ENGINE EXIT=0

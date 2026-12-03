@@ -1,0 +1,13 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+PROBE hand_after_ctor=2 version_after_ctor=0
+PROBE window_open_in_decide=true version_before=0 hp1_before=5 hp2_before=26 hand=2
+PROBE open_hand=true
+PROBE playable=true reason=0
+PROBE select_card=true step=2
+PROBE legal_targets=[1]
+PROBE select_target(1)=true
+PROBE confirm=true
+PROBE version_after=0 window_open_after=true hp1_after=15 hp2_after=20 hand=1 used=1
+PROBE run result outcome=0 rounds=1 aborted=true reason=max_rounds_reached final_version=4 window_open_end=false
+ENGINE EXIT=0
