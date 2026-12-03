@@ -151,6 +151,8 @@ Task: 🔴 **本機測試一律 `GODOT_BIN=<路徑> bash tools/build/run_tests_w
 - 🔴 裁決(約 13:30,rulings 第 15、16 列):營火次數「准修(推薦)」;暗化「改驗收文字結案,另開逐張暗化新需求(推薦)」→ 協調者改 story-030 狀態 Complete + AC4 改寫;⏳ producer 建 story-032(待設計)。
 - 🟡 營火次數修正(ui-programmer,主目錄未提交):成因 `_label()` 預設 autowrap → 最小寬 1px;`_rounds.autowrap_mode = AUTOWRAP_OFF`;新測試 `tests/integration/ui/campfire/campfire_screen_rounds_label_test.gd`(修前 62 vs 1.0 紅)。實作者全套 2829 綠。⏳ 協調者重跑 `C:/tmp/run_cfcount_coord.log`。像素待下次午休。
 - 🔴 裁決(約 13:40,rulings 第 17、18 列):「第 5 場敵人 +5%,第 4 場不動、不加首領(設計師推薦)」;補血「維持方案甲,等真人試玩再判(推薦)」→ ⏳ gameplay-programmer(worktree)改 vs05_roster ENEMY 5 列 + 資料測試,log `C:/tmp/run_vs05p5.log`。
+- ✅ **營火次數修正 `acf9a1e` 已推送**(協調者全套 `ENGINE EXIT = 0` / `2829 … 0 failures` / `(272/272)`);像素待下次午休。
+- ✅ story-032 設計三方:UX、美術、主程式技術(`per-card-dimming-*-2026-12-03.md`,協調者抽驗判定入口 card_play_session.gd:314、NO_LEGAL_TARGET 無文案、cancel cue 存在)。🔴 裁決 19~22(皆推薦)。⏳ producer 更新 story-032 為 Ready → 派實作。
 - ✅(已完成,見上)12:00 午休開窗截圖(驅動①② `prototypes/capture-2026-12-02-lunch/`;先 `--headless --import`;避開主目錄同時跑測試)。
 
 ## 🔴 第一百零七批(2026-12-02,公司,09:03 開工)—— 進行中,位階高於下方
