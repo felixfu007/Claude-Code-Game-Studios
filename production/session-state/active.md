@@ -137,6 +137,10 @@ Task: 🔴 **本機測試一律 `GODOT_BIN=<路徑> bash tools/build/run_tests_w
 - ✅ v5 電腦對戰工具 `f01c3b2`:門檻 0 與 v4 逐局相同(協調者 cmp 複驗五場各 16 RESULT);探針巢狀提交版本號 0→0;現行卡表門檻 50% 共出牌 7 次(稀少,量不到補血影響)。注意:CardPlaySession 的 write-window check 須傳 Callable()。
 - ⏳ producer 建 `production/epics/skill-card-system/story-031-healing-cards-rollout.md`(EPIC 列以文字交回)→ 之後派 gdscript 實作(worktree 或主目錄)→ v5 套新卡表重量用/不用關係。
 - 📌 跑引擎在 src/ 生出未追蹤 .uid(affinity_relation/card_cost_plan/card_cost_tuning/hand_kind_icon/legend_panel),未提交。
+- ✅ story-031 工單 `59213df`(EPIC 表只列到 008,未補 031 —— 登記小項,不動)。
+- ⏳ gdscript 實作 story-031(worktree,log `C:/tmp/run_s031.log`)。
+- ✅ 11:0x 主目錄 `--headless --import` EXIT 0;午休驅動①② headless 重驗 EXIT 0、0 錯誤(009 合入後)。11:58 鬧鐘(背景)。開窗時主目錄不要跑測試。
+- 🟡 story-031:實作者兩次撞回合上限 → 協調者接手(worktree `agent-af5018098e87a225a`,WIP `820985b` + 未提交 `card_play_session.gd` 一行 + `healing_cards_rollout_data_test.gd`)。**前提 1 不成立**:零代價 HEAL 原本不走「選相鄰隊友」→ `_is_ranged_pick_card` 加 free_heal(工單允許)。協調者驗:相關 72 條綠;mutant① card_14 effect 6 → AC-7 `vs02 守線破` 紅(先移出前面測試才跑到);mutant② 拿掉 free_heal → `test_heal_rollout_ac5_transfusion_costs_nothing_and_heals` 紅;皆還原。全套第一次 2823 / 12 failures(2 條:card_text 列數、named_target 假設)→ 🔴 裁決第 14 列准改 → ⏳ 重跑 `C:/tmp/run_s031_coord2.log`。
 - 📅 12:00 午休開窗截圖(驅動①② `prototypes/capture-2026-12-02-lunch/`;先 `--headless --import`;避開主目錄同時跑測試)。
 
 ## 🔴 第一百零七批(2026-12-02,公司,09:03 開工)—— 進行中,位階高於下方
