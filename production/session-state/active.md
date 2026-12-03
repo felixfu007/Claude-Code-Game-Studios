@@ -141,7 +141,13 @@ Task: 🔴 **本機測試一律 `GODOT_BIN=<路徑> bash tools/build/run_tests_w
 - ⏳ gdscript 實作 story-031(worktree,log `C:/tmp/run_s031.log`)。
 - ✅ 11:0x 主目錄 `--headless --import` EXIT 0;午休驅動①② headless 重驗 EXIT 0、0 錯誤(009 合入後)。11:58 鬧鐘(背景)。開窗時主目錄不要跑測試。
 - 🟡 story-031:實作者兩次撞回合上限 → 協調者接手(worktree `agent-af5018098e87a225a`,WIP `820985b` + 未提交 `card_play_session.gd` 一行 + `healing_cards_rollout_data_test.gd`)。**前提 1 不成立**:零代價 HEAL 原本不走「選相鄰隊友」→ `_is_ranged_pick_card` 加 free_heal(工單允許)。協調者驗:相關 72 條綠;mutant① card_14 effect 6 → AC-7 `vs02 守線破` 紅(先移出前面測試才跑到);mutant② 拿掉 free_heal → `test_heal_rollout_ac5_transfusion_costs_nothing_and_heals` 紅;皆還原。全套第一次 2823 / 12 failures(2 條:card_text 列數、named_target 假設)→ 🔴 裁決第 14 列准改 → ⏳ 重跑 `C:/tmp/run_s031_coord2.log`。
-- 📅 12:00 午休開窗截圖(驅動①② `prototypes/capture-2026-12-02-lunch/`;先 `--headless --import`;避開主目錄同時跑測試)。
+- ✅ **story-031 提交 `fe05f68` 已推送**(協調者全套 worktree `ENGINE EXIT = 0` / `2827 … 0 failures` / `(271/271)`)。
+- ✅ 補血卡重量 `50ac274`(`prototypes/heal-ab-check-2026-12-03/`,協調者重數一致):門檻 0→50 原方向 不用關係 卡表 25→28/40、牌組 19→21/32;用關係 38→39、30→31;翻轉兩臂皆不變。PAIR 補血 20 次全為折損 1(POS19/NEG1);同回合連打 7 回合(31%)。AC-10 原方向不成立(ignore 增幅較大)但 use 已近天花板,判斷力弱;電腦不打其他卡。v5 加 `--deck=default`(CampaignDeck + resolver,12 張)。
+- 下一步:午休截圖後呈管理者:補血重量結果 + C 路線(原 4 選項,總監順序第 4 步)。另總監觸發條件「常見連打 → 改方案丙」= 31%,需管理者判斷。
+- ✅ **12:00 午休開窗截圖完成**(驅動① 16 張、驅動② 8 張,全部 SAVED、window= 目標尺寸;`prototypes/capture-2026-12-02-lunch/out/`,不進版控;log `run_output_windowed.txt`、`run_output_campfire_deck_windowed.txt`)。協調者初看:四形可分;編牌組顯示新牌組(輸血×2、收藏含包紮/豁出去/破釜沉舟)、詳情條正常;營火短句/新卡名/◆ 正常。🔴 營火「本輪剩 N 次」直排一字一行、1920 被切出右緣。❓ AC4「一張暗化」:hand_bar 只有整條鎖住的 LOCKED_DIM_FACTOR,無逐張暗化 → 可能是 AC 寫法誤會。
+- ⏳ art-director 審 24 張 → `production/qa/evidence/lunch-capture-review-2026-12-03.md`。
+- ⏳ ai-programmer:C 路線近候選用 v5 + 預設牌組 + 門檻 50% 重量 → `prototypes/route-c-with-heal-2026-12-03/`。之後呈管理者 C 路線選項(連同補血重量結果、連打 31%)。
+- ✅(已完成,見上)12:00 午休開窗截圖(驅動①② `prototypes/capture-2026-12-02-lunch/`;先 `--headless --import`;避開主目錄同時跑測試)。
 
 ## 🔴 第一百零七批(2026-12-02,公司,09:03 開工)—— 進行中,位階高於下方
 管理者指示同前(推進到 17:00 收工;專業派專家、協調者監督;卡住出選項列優缺點;每小時看時間;context 多就落檔 compact 後讀本節續做)。🔴 午休 12:00~13:00 以外不開窗。
