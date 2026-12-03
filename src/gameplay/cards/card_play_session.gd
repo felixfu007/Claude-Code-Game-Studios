@@ -926,7 +926,10 @@ func _is_fixed_target_card(card: Card) -> bool:
 ## 2026-11-18 ruling: an HP-cost card with a fixed payer, no partner and target_range >= 1
 ## (c04, c07) lets the player pick ONE ally within range of the payer; the payer is excluded.
 func _is_ranged_pick_card(card: Card) -> bool:
-	if card.cost_type != Card.CostType.HP:
+	# story-031 (2026-12-03 ruling 11): a HEAL card may also be free (cost NONE, the generic
+	# transfusion c14/c25); every other category stays HP-cost only.
+	var free_heal: bool = card.cost_type == Card.CostType.NONE and card.category == Card.Category.HEAL
+	if card.cost_type != Card.CostType.HP and not free_heal:
 		return false
 	if card.named_unit_id < 1 or card.partner_unit_id >= 1 or card.target_range < 1:
 		return false

@@ -97,7 +97,7 @@ func test_missing_comma_line_discards_entire_table() -> void:
 # ---- 真實資料檔 -------------------------------------------------------------
 
 func test_all_real_card_text_files_parse_with_expected_row_counts() -> void:
-	var expected: Array[int] = [8, 14, 14, 14, 14, 0]
+	var expected: Array[int] = [8, 17, 17, 17, 17, 0]  # story-031:vs02~05 +card_23/24/25
 	for i: int in range(_CARD_TEXT_FILES.size()):
 		var text: String = FileAccess.get_file_as_string(_CARD_TEXT_FILES[i])
 		var faces: Dictionary[String, PackedStringArray] = CardText.faces_from_text(text)

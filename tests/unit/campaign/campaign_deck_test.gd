@@ -15,8 +15,8 @@ extends GdUnitTestSuite
 
 const _DEFAULT_PATH: String = "res://assets/data/campfire/default_deck.txt"
 const _EXPECTED_DEFAULT_DECK: Array[String] = [
-	"card_11", "card_12", "card_13", "card_14", "card_15", "card_16", "card_17", "card_18",
-	"card_20", "card_22", "card_07", "card_08",
+	"card_11", "card_12", "card_13", "card_14", "card_25", "card_16", "card_17", "card_20",
+	"card_22", "card_23", "card_07", "card_08",
 ]
 
 ## 8 張牌組 + 7 張收藏區,上下限 8/14。
@@ -135,7 +135,7 @@ func test_default_deck_file_gives_twelve_expected_cards() -> void:
 
 func test_default_deck_file_collection_matches_placeholder() -> void:
 	var d: CampaignDeck = CampaignDeckDefaultsLoader.load_defaults()
-	assert_array(d.collection_ids()).is_equal(["card_19", "card_21"])
+	assert_array(d.collection_ids()).is_equal(["card_19", "card_21", "card_24", "card_15", "card_18"])
 	assert_int(d.deck_min()).is_equal(8)
 	assert_int(d.deck_max()).is_equal(14)
 

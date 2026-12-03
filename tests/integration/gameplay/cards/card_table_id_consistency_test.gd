@@ -8,8 +8,9 @@
 # 🔴 檔案讀取為已登記的唯讀例外(.claude/rules/test-standards.md 例外 1:讀版控資料檔,
 # 不證明窮舉)。全鏈路為 static 純函式解析,不建立 Node。
 #
-# 🔴 c13/c14(card_23/card_24)刻意不入任何戰鬥牌表(2026-11-19 管理者裁決:牌組張數照規格 14,
-# 補血卡待營火/牌組編輯批)。牌面文字仍在 design/narrative/card-face-text-14-2026-11-18.md。
+# 🔴 c13/c14(card_23/card_24)原於 2026-11-19 管理者裁決刻意不入戰鬥牌表(「補血卡待營火/牌組編輯批」);
+# 本案 skill-card story-031 兌現該延後(2026-12-03 裁決第 9 列):card_23/24 與通用輸血 card_25 入 vs02~vs05,
+# card_14 改零代價(第 11 列)。牌面文字見 design/narrative/card-face-text-14-2026-11-18.md。
 extends GdUnitTestSuite
 
 
@@ -22,7 +23,7 @@ const _SPEC: Dictionary = {
 	"card_11": [Card.Category.DIRECT_DAMAGE, 0, 0, 0, 1, Card.CostType.HP, 5, 12, -1, -1, 80],
 	"card_12": [Card.Category.DIRECT_DAMAGE, 0, 0, 0, 3, Card.CostType.HP, 3, 8, -1, -1, 81],
 	"card_13": [Card.Category.DIRECT_DAMAGE, 0, 0, 0, -1, Card.CostType.HP, 8, 18, -1, 2, 82],
-	"card_14": [Card.Category.HEAL, 0, 0, 0, 2, Card.CostType.HP, 6, 10, -1, 1, 83],
+	"card_14": [Card.Category.HEAL, 0, 0, 0, 2, Card.CostType.NONE, 0, 5, -1, 1, 83],
 	"card_15": [Card.Category.TEMPORARY_STAT_MODIFIER, 3, 0, 1, -1, Card.CostType.HP, 4, 0, -1, 0, 84],
 	"card_16": [Card.Category.TEMPORARY_STAT_MODIFIER, 3, -2, 2, 1, Card.CostType.HP, 3, 0, -1, 0, 85],
 	"card_17": [Card.Category.TEMPORARY_STAT_MODIFIER, 0, 3, 2, 5, Card.CostType.HP, 4, 0, -1, 2, 86],
@@ -31,6 +32,10 @@ const _SPEC: Dictionary = {
 	"card_20": [Card.Category.TEMPORARY_STAT_MODIFIER, 0, 2, 2, 1, Card.CostType.PAIR, 1, 0, 2, 2, 93],
 	"card_21": [Card.Category.TEMPORARY_STAT_MODIFIER, 2, 0, 1, 3, Card.CostType.PAIR, 1, 0, 4, 2, 94],
 	"card_22": [Card.Category.COMBO_DAMAGE, 0, 0, 0, 3, Card.CostType.PAIR, 2, 6, 4, -1, 95],
+	# story-031 補血卡(規格 design/quick-specs/healing-cards-rollout.md 第 1、3 節;行號欄填 0 = 無對應規格行)
+	"card_23": [Card.Category.HEAL, 0, 0, 0, 2, Card.CostType.PAIR, 1, 12, 1, 3, 0],
+	"card_24": [Card.Category.HEAL, 0, 0, 0, 4, Card.CostType.PAIR, 1, 10, 3, 2, 0],
+	"card_25": [Card.Category.HEAL, 0, 0, 0, 2, Card.CostType.NONE, 0, 5, -1, 1, 0],
 }
 
 const _RETIRED_IDS: Array[String] = [
@@ -148,17 +153,18 @@ func test_c03_card_13_target_range_is_two_in_every_new_level_table() -> void:
 
 
 # ---- D4:vs02~vs05 退役 card_01~06;保留 card_07/08;c13/c14 不入表 -----------------
-func test_new_level_tables_have_no_retired_cards_and_exactly_fourteen_rows() -> void:
+func test_new_level_tables_have_no_retired_cards_and_exactly_seventeen_rows() -> void:
 	for n: int in [2, 3, 4, 5]:
 		var ids: Array[String] = []
 		for card: Card in _parse_cards(_cards_path(n)):
 			ids.append(card.id)
-		assert_int(ids.size()).append_failure_message("vs0%d 應 14 列" % n).is_equal(14)
+		assert_int(ids.size()).append_failure_message("vs0%d 應 17 列" % n).is_equal(17)
 		for retired: String in _RETIRED_IDS:
 			assert_bool(ids.has(retired)).append_failure_message("vs0%d 不應有 %s" % [n, retired]).is_false()
 		for kept: String in _KEPT_IDS:
 			assert_bool(ids.has(kept)).is_true()
-		assert_bool(ids.has("card_23") or ids.has("card_24")).is_false()
+		for heal_id: String in ["card_23", "card_24", "card_25"]:
+			assert_bool(ids.has(heal_id)).append_failure_message("vs0%d 應含 %s" % [n, heal_id]).is_true()
 
 
 # ---- AC4:vs01 與教學場不變 ------------------------------------------------------

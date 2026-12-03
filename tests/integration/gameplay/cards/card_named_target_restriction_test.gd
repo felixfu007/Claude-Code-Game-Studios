@@ -228,7 +228,8 @@ func test_every_real_card_table_names_the_expected_unit_that_exists_in_its_roste
 		cards.assign(parsed)
 		var state: BattleState = BattleState.create(PackedStringArray(), roster_text)
 		for card: Card in cards:
-			if card.cost_type != Card.CostType.NONE:
+			# story-031:零代價輸血 card_14/25 仍固定由徐培恩施放(named=2),比照付款人檢查。
+			if card.cost_type != Card.CostType.NONE or card.category == Card.Category.HEAL:
 				# story-022:有代價的牌 named_unit_id = 付款人(-1 = 打牌時選);>=1 者須是我方單位。
 				if card.named_unit_id != Card.UNRESTRICTED_TARGET:
 					var payer: Unit = state.unit_by_id(card.named_unit_id)

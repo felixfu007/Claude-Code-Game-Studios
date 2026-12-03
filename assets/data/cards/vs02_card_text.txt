@@ -25,7 +25,7 @@
 card_11,破門一擊,藍亭萱對射程內可視敵人造成 {effect_value} 點固定傷害
 card_12,遠距壓制,董振豪對射程內可視敵人造成 {effect_value} 點固定傷害
 card_13,孤注一擲,選一人對射程內可視敵人造成 {effect_value} 點固定傷害；{target_range} 格內須有隊友
-card_14,輸血,徐培恩讓 {target_range} 格內缺血的隊友最多回復 {effect_value} 點血
+card_14,輸血,徐培恩讓 {target_range} 格內缺血的一名隊友（不含自己）最多回復 {effect_value} 點血，不需付出代價
 card_15,豁出去,選我方一人，其攻擊 +{delta_atk}，持續 {duration_rounds} 回合
 card_16,咬牙衝刺,藍亭萱攻擊 +{delta_atk}、防禦 {delta_def}，持續 {duration_rounds} 回合
 card_17,扛下,麥子健讓 {target_range} 格內一名隊友防禦 +{delta_def}，持續 {duration_rounds} 回合
@@ -34,5 +34,8 @@ card_19,聯手破門,藍亭萱與徐培恩攻擊 +{delta_atk}，持續 {duration
 card_20,合力防守,藍亭萱與徐培恩防禦 +{delta_def}，持續 {duration_rounds} 回合；須相距 {target_range} 格內
 card_21,臨時搭檔,董振豪與秦亦柔攻擊 +{delta_atk}，持續 {duration_rounds} 回合；須相距 {target_range} 格內
 card_22,交叉火力,董振豪與秦亦柔各對同一敵人造成 {effect_value} 點固定傷害；須兩人都打得到
+card_23,緊急補血,徐培恩讓 {target_range} 格內缺血的藍亭萱最多回復 {effect_value} 點血
+card_24,順手包紮,秦亦柔讓 {target_range} 格內缺血的董振豪最多回復 {effect_value} 點血
+card_25,輸血,徐培恩讓 {target_range} 格內缺血的一名隊友（不含自己）最多回復 {effect_value} 點血，不需付出代價
 card_07,一聲謝了,藍亭萱對徐培恩說「謝了、剛才那手漂亮」——默契又深了一分
 card_08,不敢對視,董振豪眼神閃避不敢看秦亦柔——這份心虛她看得一清二楚

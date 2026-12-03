@@ -9,8 +9,8 @@
 extends GdUnitTestSuite
 
 const _DECK_IDS: Array[String] = [
-	"card_11", "card_12", "card_13", "card_14", "card_15", "card_16", "card_17", "card_18",
-	"card_20", "card_22", "card_07", "card_08",
+	"card_11", "card_12", "card_13", "card_14", "card_25", "card_16", "card_17", "card_20",
+	"card_22", "card_23", "card_07", "card_08",
 ]
 const _CARDS_DIR: String = "res://assets/data/cards/"
 
