@@ -1,6 +1,10 @@
 # Active Session State
 
 <!-- STATUS -->
+Epic: **第一百零八批(2026-12-03,公司)收工。** 提交:009 `0881720`、009 後續 `5a70ea8`、補血卡 story-031 `fe05f68`、營火次數修正 `acf9a1e`、vs05 +5% `b62759d`、文件同步 `bf730e5`、story-032 逐張暗化(見下方第一百零八批節);測試 2790 → 約 2840(全綠)。
+Feature: 🔴 今日裁決 23 項(逐字 `docs/reviews/rulings-2026-12-03.md`):數值承諾先 → 前置驗證(關係有用 38 vs 25/40)→ 管理者指出「無回血=數值互換」→ 關係補血卡入表 + 輸血零代價補 5 ×2 → 電腦對戰 v5 會打補血卡 → C 路線只調 vs05 +5% → 午休截圖 → 營火次數修正、story-030 結案、story-032 逐張暗化。
+Task: 🔴 **下次第一件:git pull + CI;第二件:若 story-032 未提交 → 主目錄 staged 改動 + `C:/tmp/run_s032_main.log` 結果(全綠才提交;worktree `agent-a945f3b99f14f2b36`,排除 5 個 .uid);第三件:午休開窗(先 `--headless --import`;驅動 `prototypes/capture-2026-12-02-lunch/` 需加態:營火次數、逐張暗化收合同形對照、暗化十字 vs 暗化正方、補血卡確認面板)→ art-director 看。之後問管理者:game-concept 核心句措辭、EPIC 009~030 補不補、story-031/032 狀態更新、遊戲總監另兩項(開場結尾、陌生人試玩)。** 全程台灣繁體中文;對管理者用角色姓名;午休外不開窗。
+以下為第一百零七批原狀態列。
 Epic: **第一百零七批(2026-12-02,公司)收工(管理者 15:00 開會,14:30 收手)。** 提交:文件同步 `3902126`、015 `b02ec7f`、008 `b0abaea`、007+008 後續 `bb88c49`、騎牆/已選組共用 `95fb334`、工單狀態同步 `b22d419`;測試 2712 → **2790**(全綠);010 營火短句入庫+顯示已提交。
 Feature: 🔴 今日裁決 8 項(逐字 `docs/reviews/campfire-rulings-2026-12-02.md`):文件全提交、「對方會記得」(非推薦)、准改 scene_router、張數規則一份、廢牌提示保留(非推薦)、騎牆+已選組共用、短句顯示在結果畫面、先入庫再在遊戲裡看。
 Task: 🔴 **下次第一件:git pull + CI;第二件(010 已於收工前提交):合入 009(worktree `.claude/worktrees/cf009` `ff3b716`,strings 手動合併重算列數)→ 全套 → 提交;第四件:午休開窗(先 `--headless --import`)跑 `prototypes/capture-2026-12-02-lunch/` 驅動①②(🔴 11:45 先看時間)→ 人眼 030 四形 / 007 AC9 / 008 AC5 / 009 AC4 / 010 L6 / 短句。之後問管理者 009 待決①(編牌組拿不到累積記錄)②(戰鬥中營火卡無牌名)。 🔴 **另:遊戲總監中立評估三項建議待管理者裁決**(`docs/reviews/creative-director-neutral-review-2026-12-02.md` 第 6 節:①加開場與結尾 ②「數值打不贏要靠關係」變真或改定位為保護型戰棋 ③清內部用語後找 5 位陌生人試玩)→ 整理成選項附優缺點與工夫;協調者看法(另標):②最該先處理,越晚重調範圍越大。** 全程台灣繁體中文;對管理者用角色姓名;午休外不開窗。
@@ -155,6 +159,9 @@ Task: 🔴 **本機測試一律 `GODOT_BIN=<路徑> bash tools/build/run_tests_w
 - ✅ story-032 設計三方:UX、美術、主程式技術(`per-card-dimming-*-2026-12-03.md`,協調者抽驗判定入口 card_play_session.gd:314、NO_LEGAL_TARGET 無文案、cancel cue 存在)。🔴 裁決 19~22(皆推薦)。⏳ producer 更新 story-032 為 Ready → 派實作。
 - 🟡 vs05 +5%(gameplay-programmer worktree `3332dfd`,實作者全套 2828 綠;敏感度 E1 hp 22 → `E1 vs05(22/15/7) 弱於 vs04(23/14/6)` 紅)。已 `git apply --index` 到主目錄(SAME 資料列)。⏳ 主目錄全套 `C:/tmp/run_vs05_coord.log`。
 - 🟡 story-032:ui-programmer 兩次撞上限 → 協調者接手(worktree `agent-a945f3b99f14f2b36`,WIP 至 `122e5cf` + 協調者 WIP)。相關 54 條綠;協調者 mutant UNPLAYABLE_DIM_FACTOR=1.0 → `test_story032_ac1_unplayable_card_icon_is_dimmed_playable_is_not` 紅已還原。⏳ 全套 `C:/tmp/run_s032_coord.log`。🔴 WIP 誤含 5 個引擎產生 `.uid`(src/gameplay/affinity/affinity_relation.gd.uid 等)→ 合入時排除。人眼 AC-10~14 待下次午休。
+- 🔴 **協調者疏失(約 15:18)**:story-032 已 `git apply --index` 在主目錄暫存,提交午休驅動 `09b37e0` 時被一併提交並推送 —— **在主目錄全套結果出來之前**。worktree 全套(較舊基底)已綠 `2839 … 0 failures (272/272)`。處置:不改寫已推送歷史;✅ 主目錄全套 `ENGINE EXIT = 0` / `2840 … 0 failures` / `(273/273)` → 已補說明提交(見下一 commit)。教訓:用 `git apply --index` 暫存未驗收改動後,之後的任何 `git commit` 都會帶走它 —— 未驗收的改動改用不帶 `--index` 的 apply。
+- ✅ 12-04 午休驅動 `prototypes/capture-2026-12-04-lunch/`(戰鬥 5 態×2、營火 c1/c3×2;headless EXIT 0;暗化讀數 iconA 0.495、frameA 0.9、dashed;RoundsLabel 單行在窗內)。未做:整條鎖住保留虛框、閃框動畫。
+- ✅ PROJECT-STATUS 已重寫(12-03 收工版)。
 - ✅(已完成,見上)12:00 午休開窗截圖(驅動①② `prototypes/capture-2026-12-02-lunch/`;先 `--headless --import`;避開主目錄同時跑測試)。
 
 ## 🔴 第一百零七批(2026-12-02,公司,09:03 開工)—— 進行中,位階高於下方
