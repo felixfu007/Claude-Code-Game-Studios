@@ -1,6 +1,7 @@
 # vs05 roster ——《據點決戰》本弧線難度頂點 — fixed field order:
 # id,code_name,faction,hp_max,atk,def,mp,min_range,max_range,start_x,start_y
 # 2026-11-16 依管理者核准更新措辭(倒木→密林;只改註解,資料列未動)。
+# 2026-12-03 敵方五列數值改為已量測的 +5% 版(第5場敵人 +5%,第4場不動、不加首領);裁決 docs/reviews/rulings-2026-12-03.md 第 17 列,量測見 prototypes/route-c-with-heal-2026-12-03/README.md。下方「數值:一律沿用 vs02」僅對我方列仍成立。
 #
 # ── 這一關要體現什麼 ──────────────────────────────────────────────
 # design/quick-specs/mvp-five-levels-skeleton.md 第一部分、第5場《據點決戰》節拍
@@ -37,8 +38,8 @@
 3,丙,PLAYER,22,20,7,3,2,6,0,3
 4,丁,PLAYER,26,14,6,5,1,2,0,4
 5,戊,PLAYER,30,16,8,6,1,1,0,5,1
-6,E1,ENEMY,23,14,6,6,1,1,8,1,,melee
-7,E2,ENEMY,20,13,5,5,1,2,9,2,,mid
-8,E3,ENEMY,18,14,3,3,2,4,10,2,,ranged
-9,E4,ENEMY,22,13,5,5,1,2,9,3,,mid
-10,E5,ENEMY,24,14,6,6,1,1,8,4,,melee
+6,E1,ENEMY,25,15,7,6,1,1,8,1,,melee
+7,E2,ENEMY,21,14,6,5,1,2,9,2,,mid
+8,E3,ENEMY,19,15,4,3,2,4,10,2,,ranged
+9,E4,ENEMY,24,14,6,5,1,2,9,3,,mid
+10,E5,ENEMY,26,15,7,6,1,1,8,4,,melee
