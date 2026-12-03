@@ -423,3 +423,6 @@ campfire.line.c4_c5.care.1,"你的傷,有處理嗎?"
 campfire.line.c4_c5.care.2,"長官關心我?這要記帳的喔。"
 campfire.line.c4_c5.question.1,"你在替誰跑腿?"
 campfire.line.c4_c5.question.2,"妳問這麼細,是想抓我,還是想知道上面是誰?"
+deck.badge.maybe_dead,可能廢牌
+deck.detail.maybe_dead,本場可能成為廢牌
+deck.detail.relation_note,實際以出牌當下關係為準

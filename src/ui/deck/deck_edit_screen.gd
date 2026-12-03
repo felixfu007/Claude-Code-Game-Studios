@@ -39,6 +39,14 @@ const TEXT_BADGE_NEW: StringName = &"deck.badge.new"
 const TEXT_EMPTY_DECK: StringName = &"deck.empty.deck"
 const TEXT_EMPTY_COLLECTION: StringName = &"deck.empty.collection"
 
+const CARDS_PATH: String = "res://assets/data/cards/vs02_cards.txt"
+const SEQUENCE_PATH: String = "res://assets/data/levels/campaign_sequence.txt"
+const TUNING_PATH: String = "res://assets/data/tuning/tuning_knobs.txt"
+const TEXT_BADGE_MAYBE_DEAD: StringName = &"deck.badge.maybe_dead"
+const TEXT_DETAIL_MAYBE_DEAD: StringName = &"deck.detail.maybe_dead"
+const TEXT_RELATION_NOTE: StringName = &"deck.detail.relation_note"
+const CAMP_ID_PREFIX: String = "camp_r"
+
 const COL_DECK: int = 0
 const COL_COLLECTION: int = 1
 
@@ -47,7 +55,20 @@ var deck: CampaignDeck = null
 ## 牌名表路徑覆寫(測試注入);空 = [constant NAMES_PATH]。
 var names_path_override: String = ""
 
+## 營火結算的累積記錄(算「兩人目前關係」用);null = 不顯示關係/代價行。
+var ledger: CampaignAffinityLedger = null
+## 卡表路徑覆寫(測試注入);空 = [constant CARDS_PATH]。
+var cards_path_override: String = ""
+## 下一場名冊路徑覆寫(測試注入合成名冊);空 = 走 [CampaignSequence] 取當前場次那列的名冊。
+var roster_path_override: String = ""
+
 var _names: Dictionary[String, String] = {}
+var _effect_lines: Dictionary[String, String] = {}
+var _file_cards: Dictionary[String, Card] = {}
+var _next_roster_known: bool = false
+var _next_roster_ids: Array[int] = []
+var _neutral_band: float = 0.0
+var _detail_label: Label = null
 var _col: int = COL_DECK
 var _cursors: Array[int] = [0, 0]
 
@@ -88,7 +109,18 @@ func _ready() -> void:
 	if deck == null:
 		deck = CampaignProgress.deck()
 	var path: String = names_path_override if not names_path_override.is_empty() else NAMES_PATH
-	_names = CardText.card_names_from_text(FileAccess.get_file_as_string(path))
+	var names_text: String = FileAccess.get_file_as_string(path)
+	_names = CardText.card_names_from_text(names_text)
+	_effect_lines = CardText.flavor_texts_from_text(names_text)
+	_load_file_cards()
+	_load_next_roster()
+	var tuning: Variant = AffinityTuning.from_text(FileAccess.get_file_as_string(TUNING_PATH))
+	if tuning != null:
+		_neutral_band = (tuning as AffinityTuning).neutral_band()
+	_detail_label = Label.new()
+	_detail_label.name = "DetailLabel"
+	_detail_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_status_label.get_parent().add_child(_detail_label)
 	_title_label.text = Loc.localize(TEXT_TITLE)
 	_headers[COL_DECK].text = Loc.localize(TEXT_COL_DECK)
 	_headers[COL_COLLECTION].text = Loc.localize(TEXT_COL_COLLECTION)
@@ -129,8 +161,143 @@ func _ids(col: int) -> Array[String]:
 
 
 func _display_name(card_id: String) -> String:
+	if card_id.begins_with(CAMP_ID_PREFIX):
+		var camp: Card = deck.registered_card(card_id)
+		if camp != null:
+			return _camp_card_name(camp)
 	var n: String = _names.get(card_id, "")
 	return n if not n.is_empty() else card_id
+
+
+## 營火卡沒有名稱欄位:用模板鍵 + 角色姓名組(與營火結果畫面同一組鍵;低編號在前)。
+func _camp_card_name(card: Card) -> String:
+	var lo: int = mini(card.named_unit_id, card.partner_unit_id)
+	var hi: int = maxi(card.named_unit_id, card.partner_unit_id)
+	var key: StringName = &"campfire.card.rival.name_format" if card.delta_atk > 0 else &"campfire.card.coop.name_format"
+	return Loc.localize(key) % [Loc.character_name(lo), Loc.character_name(hi)]
+
+
+func _card_of(card_id: String) -> Card:
+	var reg: Card = deck.registered_card(card_id)
+	return reg if reg != null else _file_cards.get(card_id, null)
+
+
+func _load_file_cards() -> void:
+	var path: String = cards_path_override if not cards_path_override.is_empty() else CARDS_PATH
+	var parsed: Variant = Card.cards_from_text(FileAccess.get_file_as_string(path))
+	if parsed == null:
+		return
+	for c: Card in (parsed as Array[Card]):
+		_file_cards[c.id] = c
+
+
+func _load_next_roster() -> void:
+	var path: String = roster_path_override
+	if path.is_empty():
+		var seq: Variant = CampaignSequence.sequence_from_text(FileAccess.get_file_as_string(SEQUENCE_PATH))
+		if seq == null:
+			return
+		for entry: CampaignSequence in (seq as Array[CampaignSequence]):
+			if entry.mission_index == CampaignProgress.current_mission():
+				path = entry.roster_path
+	if path.is_empty():
+		return
+	var roster: Array[Unit] = Unit.roster_from_text(FileAccess.get_file_as_string(path))
+	if roster.is_empty():
+		return
+	_next_roster_known = true
+	for u: Unit in roster:
+		if u.faction == Unit.Faction.PLAYER:
+			_next_roster_ids.append(u.id)
+
+
+## 「本場可能成為廢牌」:點名者或夥伴不在下一場名冊(名冊走真實戰役序列取得;只是資訊,不擋移動與確認)。
+func _maybe_dead(card: Card) -> bool:
+	if card == null or not _next_roster_known:
+		return false
+	for uid: int in [card.named_unit_id, card.partner_unit_id]:
+		if uid >= 1 and not _next_roster_ids.has(uid):
+			return true
+	return false
+
+
+## 牌面效果行 —— 只走 [method CardText.render](戰鬥 _card_face_text 同一入口),不自己組字。
+## 獨立成方法讓敏感度證明的 mutant 能覆寫成「自己組字」。
+func _face_text(card: Card) -> String:
+	return CardText.render(card, _effect_lines.get(card.id, ""))
+
+
+func _is_two_person(card: Card) -> bool:
+	return (
+		(card.cost_type == Card.CostType.PAIR or card.cost_type == Card.CostType.AFFINITY)
+		and card.named_unit_id >= 1 and card.partner_unit_id >= 1
+	)
+
+
+func _detail_text(card: Card) -> String:
+	var lines: PackedStringArray = []
+	if _is_two_person(card):
+		lines.append(Loc.localize(&"battle.card_hand.pair_names_format") % [
+			Loc.character_name(card.named_unit_id), Loc.character_name(card.partner_unit_id)])
+	var title: String = _names.get(card.id, "")
+	if card.id.begins_with(CAMP_ID_PREFIX):
+		title = _camp_card_name(card)
+	if not title.is_empty():
+		lines.append(title)
+	var face: String = _face_text(card)
+	if not face.is_empty():
+		lines.append(face)
+	if card.category == Card.Category.TEMPORARY_STAT_MODIFIER:
+		lines.append(HandBar._format_temporary_effect_summary(card.delta_atk, card.delta_def, card.duration_rounds))
+	if card.cost_type == Card.CostType.PAIR and _is_two_person(card):
+		lines.append_array(_pair_cost_lines(card))
+	if _maybe_dead(card):
+		lines.append(Loc.localize(TEXT_DETAIL_MAYBE_DEAD))
+	return "\n".join(lines)
+
+
+func _pair_cost_lines(card: Card) -> PackedStringArray:
+	var out: PackedStringArray = []
+	if ledger == null:
+		return out
+	var pair: Variant = CardCostPlan.pair_of_units(card.named_unit_id, card.partner_unit_id)
+	if pair == null:
+		return out
+	var state: AffinityRelation.RelationState = AffinityRelation.state_of(
+		CampaignAffinityPoolRebuilder.rebuild(ledger), int(pair) as AffinityTypes.Pair, _neutral_band)
+	var word_key: StringName = RelationBadge.text_key_for_state(int(state))
+	out.append(Loc.localize(&"battle.card_confirm.relation_current_format") % Loc.localize(word_key))
+	if state == AffinityRelation.RelationState.NONE:
+		var amount: int = CardCostTuning.defaults().hp_cost_none()
+		if card.category == Card.Category.HEAL:
+			out.append(Loc.localize(&"battle.card_confirm.cost_hp_format") % [Loc.character_name(card.named_unit_id), amount])
+		else:
+			out.append(Loc.localize(&"battle.card_confirm.cost_both_format") % amount)
+	else:
+		out.append(Loc.localize(&"battle.card_confirm.cost_fray_format") % card.cost_amount)
+	out.append(Loc.localize(TEXT_RELATION_NOTE))
+	return out
+
+
+func _update_detail() -> void:
+	if _detail_label == null:
+		return
+	var ids: Array[String] = _ids(_col)
+	var card: Card = null
+	if not ids.is_empty():
+		card = _card_of(ids[clampi(_cursors[_col], 0, ids.size() - 1)])
+	_detail_label.text = _detail_text(card) if card != null else ""
+
+
+## 測試/診斷用:目前詳情條文字(唯讀)。
+func diagnostic_detail_text() -> String:
+	return _detail_label.text if _detail_label != null else ""
+
+
+func _on_row_focused(col: int, index: int) -> void:
+	_cursors[col] = index
+	_col = col
+	_update_detail()
 
 
 func _is_page_key(event: InputEvent, dir: int) -> bool:
@@ -150,6 +317,7 @@ func _refresh(regrab: bool) -> void:
 		_cursors[col] = clampi(_cursors[col], 0, maxi(_ids(col).size() - 1, 0))
 		_rebuild_column(col)
 	_update_header_state()
+	_update_detail()
 	_apply_font_size()
 	if regrab:
 		_focus_current()
@@ -177,11 +345,14 @@ func _rebuild_column(col: int) -> void:
 		var label: String = _display_name(ids[i])
 		if deck.is_new(ids[i]):
 			label = "%s %s" % [Loc.localize(TEXT_BADGE_NEW), label]
+		if _maybe_dead(_card_of(ids[i])):
+			label = "%s %s" % [label, Loc.localize(TEXT_BADGE_MAYBE_DEAD)]
 		button.text = label
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.set_meta(&"card_id", ids[i])
 		button.set_meta(&"index", i)
 		button.pressed.connect(_on_row_pressed.bind(col, i))
+		button.focus_entered.connect(_on_row_focused.bind(col, i))
 		button.gui_input.connect(_on_row_gui_input.bind(col, i))
 		container.add_child(button)
 	_page_labels[col].text = Loc.localize(TEXT_PAGE) % [first + 1, last + 1, ids.size()]
@@ -210,7 +381,7 @@ func _apply_font_size() -> void:
 		return
 	var window_size: Vector2i = Vector2i(get_viewport().get_visible_rect().size)
 	var px: int = HudLayout.font_size(window_size)
-	var controls: Array[Control] = [_title_label, _count_label, _reason_label, _status_label, _confirm_button]
+	var controls: Array[Control] = [_detail_label, _title_label, _count_label, _reason_label, _status_label, _confirm_button]
 	for col: int in [COL_DECK, COL_COLLECTION]:
 		controls.append_array([_headers[col], _page_labels[col], _prev_buttons[col], _next_buttons[col]])
 		for row: Node in _rows[col].get_children():
