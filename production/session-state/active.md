@@ -98,6 +98,20 @@ Feature: 🔴 **遊戲第一次有「戰鬥以外」這個狀態。** 三個卡�
 Task: 🔴 **本機測試一律 `GODOT_BIN=<路徑> bash tools/build/run_tests_with_import.sh`。** 🔴 **推送 AI_IMG 前讀 `docs/ai-art-pipeline/company-end-push-postmortem-2026-10-16.md`**(本批已照做,2 added / 0 removed)。🔴 **明天第一件:查家用端有沒有裝好 Cheyenne 並產出 4 張探針圖。** 🔴 **第二件:`game-shell story-005`(場景切換改手動 + 離開戰鬥回主選單),它會動到今天已驗收的兩張工作單。**
 <!-- /STATUS -->
 
+## 🔴 第一百零八批(2026-12-03,公司,08:39 開工)—— 進行中,位階高於下方
+管理者指示同前(推進到 17:00 收工;專業派專家、協調者監督;卡住出選項列優缺點;每小時看時間;context 多就落檔 compact 後讀本節續做)。🔴 午休 12:00~13:00 以外不開窗;🔴 11:45 先看時間。
+- 開工:本庫 `483b881` 已最新;CI 最近 4 支綠。
+- 🟡 009 合入主目錄(patch `C:/tmp/cf009.patch` = `bb88c49..ff3b716`;strings 手動追加 3 列、列數 416 → 419 手算)。協調者讀 diff:營火卡合作/競爭以 `delta_atk > 0` 推論 —— 查 `campfire_card_generator._deltas`:關心 → (0,E)、質問 → (E, 競爭防禦);E ≥ base_value=2,**今天成立**,但範本驗證允許 base_value=0 → 那時質問卡會被叫成「默契」(潛在,登記不修)。mutant(`_maybe_dead` 永遠 false)→ `test_ac3_maybe_dead_hint_triggers_with_synthetic_roster_and_does_not_block` 紅已還原(單檔跑時新字串顯示 MISSING = 沒匯入,非錯)。⏳ 全套 `C:/tmp/run_009_coord.log`。
+- 🔴 裁決(約 09:10,逐字 `docs/reviews/rulings-2026-12-03.md`):①遊戲總監三件事「②數值承諾先(推薦)」②方向「先請專家比較兩條路(推薦)」③009 待決①「准改,接上(推薦)」④009 待決②「補上,兩邊共用同一份取名(推薦)」。
+- ⏳ game-designer 比較 A 調強敵人 / B 保護型戰棋(背景)→ `docs/reviews/stat-promise-paths-game-designer-2026-12-03.md`;交件後協調者抽驗 → 呈管理者選。
+- 待派(009 提交後,主目錄,gdscript):009 後續 —— CampaignProgress 新增唯讀關係入口(不得 begin_mission)+ router 傳給編牌組;營火卡取名抽成一份共用(編牌組/營火結果/戰鬥手牌),處理「卡無動作欄、以 delta_atk 推論」的潛在問題(若要加 Card 欄位且碰存檔格式 → 停下來問)。
+- ✅ **009 提交 `0881720` 已推送**(協調者全套 `ENGINE EXIT = 0` / `2797 … 0 failures` / `(266/266)`)。
+- ✅ game-designer 交 `stat-promise-paths-game-designer-2026-12-03.md`(A 4~8 天 / B 2~4 天 / C 混合 5~8 天,推薦 C;更正「我方全面高於」過頭 —— 協調者抽驗名冊屬實;10/29 對戰 11/20 屬實)。
+- 🔴 裁決(約 09:25):「C 混合(專家推薦)」「先做驗證再動數值(推薦)」(rulings 第 5、6 列)。
+- ⏳ ai-programmer 前置驗證(用/不用關係勝率,只寫 `prototypes/affinity-ab-check-2026-12-03/`,不 import)。
+- ⏳ gdscript 009 後續(worktree,log `C:/tmp/run_009f.log`):CampaignProgress 唯讀入口 + router;營火卡取名共用三處。
+- 📅 12:00 午休開窗截圖(驅動①② `prototypes/capture-2026-12-02-lunch/`;先 `--headless --import`;避開主目錄同時跑測試)。
+
 ## 🔴 第一百零七批(2026-12-02,公司,09:03 開工)—— 進行中,位階高於下方
 管理者指示同前(推進到 17:00 收工;專業派專家、協調者監督;卡住出選項列優缺點;每小時看時間;context 多就落檔 compact 後讀本節續做)。🔴 午休 12:00~13:00 以外不開窗。
 - 開工:本庫 `723b799` 已最新;CI 最近 4 支綠。
