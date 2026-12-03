@@ -153,6 +153,8 @@ Task: 🔴 **本機測試一律 `GODOT_BIN=<路徑> bash tools/build/run_tests_w
 - 🔴 裁決(約 13:40,rulings 第 17、18 列):「第 5 場敵人 +5%,第 4 場不動、不加首領(設計師推薦)」;補血「維持方案甲,等真人試玩再判(推薦)」→ ⏳ gameplay-programmer(worktree)改 vs05_roster ENEMY 5 列 + 資料測試,log `C:/tmp/run_vs05p5.log`。
 - ✅ **營火次數修正 `acf9a1e` 已推送**(協調者全套 `ENGINE EXIT = 0` / `2829 … 0 failures` / `(272/272)`);像素待下次午休。
 - ✅ story-032 設計三方:UX、美術、主程式技術(`per-card-dimming-*-2026-12-03.md`,協調者抽驗判定入口 card_play_session.gd:314、NO_LEGAL_TARGET 無文案、cancel cue 存在)。🔴 裁決 19~22(皆推薦)。⏳ producer 更新 story-032 為 Ready → 派實作。
+- 🟡 vs05 +5%(gameplay-programmer worktree `3332dfd`,實作者全套 2828 綠;敏感度 E1 hp 22 → `E1 vs05(22/15/7) 弱於 vs04(23/14/6)` 紅)。已 `git apply --index` 到主目錄(SAME 資料列)。⏳ 主目錄全套 `C:/tmp/run_vs05_coord.log`。
+- 🟡 story-032:ui-programmer 兩次撞上限 → 協調者接手(worktree `agent-a945f3b99f14f2b36`,WIP 至 `122e5cf` + 協調者 WIP)。相關 54 條綠;協調者 mutant UNPLAYABLE_DIM_FACTOR=1.0 → `test_story032_ac1_unplayable_card_icon_is_dimmed_playable_is_not` 紅已還原。⏳ 全套 `C:/tmp/run_s032_coord.log`。🔴 WIP 誤含 5 個引擎產生 `.uid`(src/gameplay/affinity/affinity_relation.gd.uid 等)→ 合入時排除。人眼 AC-10~14 待下次午休。
 - ✅(已完成,見上)12:00 午休開窗截圖(驅動①② `prototypes/capture-2026-12-02-lunch/`;先 `--headless --import`;避開主目錄同時跑測試)。
 
 ## 🔴 第一百零七批(2026-12-02,公司,09:03 開工)—— 進行中,位階高於下方
