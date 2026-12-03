@@ -133,6 +133,10 @@ Task: 🔴 **本機測試一律 `GODOT_BIN=<路徑> bash tools/build/run_tests_w
 - ⏳ game-designer(續)修訂補血卡規格 → **以 diff 交回**(既有文件,須管理者核准寫入);含:補 5 是否≈敵人一擊、牌組能否放同卡兩份、牌組換哪幾張、驗收。
 - ⏳ ai-programmer 做 `prototypes/protocol2-computer-measure-v5/`(會打 HEAL 卡,重用 CardPlaySession;先探針巢狀提交;門檻 0 與 v4 等價)。
 - 之後:規格核准寫入 → producer 開工單 → gdscript 實作(卡表/文字表/牌組/測試)→ v5 重量用/不用關係 → 回 C 路線。
+- ✅ 裁決(約 10:50,rulings 第 12、13 列):補血卡規格改版「核准寫入(推薦)」、第二張輸血「同名「輸血」(推薦)」→ 協調者寫入 `design/quick-specs/healing-cards-rollout.md`(更正「推翻」→「兌現」)。新牌組 = card_11,12,13,14,25,16,17,20,22,23,07,08;收藏 = 19,21,24,15,18;card_14/25 = `HEAL … NONE,0,5,-1,1`。提交 `f01c3b2`。
+- ✅ v5 電腦對戰工具 `f01c3b2`:門檻 0 與 v4 逐局相同(協調者 cmp 複驗五場各 16 RESULT);探針巢狀提交版本號 0→0;現行卡表門檻 50% 共出牌 7 次(稀少,量不到補血影響)。注意:CardPlaySession 的 write-window check 須傳 Callable()。
+- ⏳ producer 建 `production/epics/skill-card-system/story-031-healing-cards-rollout.md`(EPIC 列以文字交回)→ 之後派 gdscript 實作(worktree 或主目錄)→ v5 套新卡表重量用/不用關係。
+- 📌 跑引擎在 src/ 生出未追蹤 .uid(affinity_relation/card_cost_plan/card_cost_tuning/hand_kind_icon/legend_panel),未提交。
 - 📅 12:00 午休開窗截圖(驅動①② `prototypes/capture-2026-12-02-lunch/`;先 `--headless --import`;避開主目錄同時跑測試)。
 
 ## 🔴 第一百零七批(2026-12-02,公司,09:03 開工)—— 進行中,位階高於下方
