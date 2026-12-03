@@ -72,6 +72,10 @@ grep -rn "append_record\|combat_card\|AffinityPool\|data_pool" src/ --include=*.
 | 006 | [把卡牌接進戰鬥迴圈](story-006-battle-loop-wiring.md) | Integration | ✅ **Complete**(2026-09-10) | M | 001~005 |
 | 007 | [強制棄牌的阻塞閘門](story-007-forced-discard-gate.md) | Integration | ✅ **Complete**(2026-09-10) | M | 006 |
 | 008 | [把「打牌」這個動作接上](story-008-play-session-wiring.md) | Integration | ✅ **Complete**(2026-09-10) | M | 005~007 |
+| 031 | [補血卡上線(card_23/24 放入 + 通用輸血改零代價 + card_25)](story-031-healing-cards-rollout.md) | (依該 story 檔) | 依 story 檔 Status(2026-12-03 為 Ready;程式已提交 `fe05f68`,是否結案待 `/story-done`) | — | 依 story 檔 |
+| 032 | [手牌中「打不出去」的卡逐張暗化](story-032-per-card-unplayable-dimming.md) | (依該 story 檔) | Ready(2026-12-03,裁決第 19~22 列) | — | 依 story 檔 |
+
+> ⚠️ **2026-12-03 加註**:本表只列到 008 與上兩列;story-009~030 已存在於本資料夾但未入表。**補不補 009~030:待管理者決定。**
 
 **001~004 彼此獨立,可任意順序。005 需要前三張。**
 
