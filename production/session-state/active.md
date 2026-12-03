@@ -162,6 +162,10 @@ Task: 🔴 **本機測試一律 `GODOT_BIN=<路徑> bash tools/build/run_tests_w
 - 🔴 **協調者疏失(約 15:18)**:story-032 已 `git apply --index` 在主目錄暫存,提交午休驅動 `09b37e0` 時被一併提交並推送 —— **在主目錄全套結果出來之前**。worktree 全套(較舊基底)已綠 `2839 … 0 failures (272/272)`。處置:不改寫已推送歷史;✅ 主目錄全套 `ENGINE EXIT = 0` / `2840 … 0 failures` / `(273/273)` → 已補說明提交(見下一 commit)。教訓:用 `git apply --index` 暫存未驗收改動後,之後的任何 `git commit` 都會帶走它 —— 未驗收的改動改用不帶 `--index` 的 apply。
 - ✅ 12-04 午休驅動 `prototypes/capture-2026-12-04-lunch/`(戰鬥 5 態×2、營火 c1/c3×2;headless EXIT 0;暗化讀數 iconA 0.495、frameA 0.9、dashed;RoundsLabel 單行在窗內)。未做:整條鎖住保留虛框、閃框動畫。
 - ✅ PROJECT-STATUS 已重寫(12-03 收工版)。
+- ✅ 裁決 24、25(約 15:22):「③先盤點開發用語(推薦)」;「更新狀態,並補列 009~030(推薦)」→ EPIC/031/032 提交 `890b3bc`。
+- ✅ 開發用語盤點 `f7c9816`(localization-lead:約 34 列 CSV + 2 處程式字串;粗估 1~1.5 天;協調者抽驗 CSV:31 UX-13、36 權威寫入、41 ΔATK、51 Φ、campaign_deck.gd 186/188 屬實)。
+- ✅ UX `docs/reviews/dev-jargon-ux-2026-12-03.md`:唯一需管理者裁決 = CSV:31 提示(改「（好感度強度：—）」vs 整行隱藏)。🔴 協調者查:其第 6 項「TEXT_TOO_FEW/MANY 未被用到」**不成立**(`deck_edit_screen.gd:371/373` 有用,寫死版在 505 另一處)—— 結論「只留一套」仍成立,呈報時更正理由。第 2 項「殼畫面試玩看不到」:`scene_router.gd:21` 仍有 `CAMPFIRE_SHELL_SCENE_PATH` 常數 → 刪殼前須實跑確認。
+- ⏳ narrative-director 措辭建議 → `docs/reviews/dev-jargon-wording-narrative-2026-12-03.md`。明天:兩份合併呈管理者 → 開工單實作(改 CSV 走 run_tests_with_import)。
 - ✅(已完成,見上)12:00 午休開窗截圖(驅動①② `prototypes/capture-2026-12-02-lunch/`;先 `--headless --import`;避開主目錄同時跑測試)。
 
 ## 🔴 第一百零七批(2026-12-02,公司,09:03 開工)—— 進行中,位階高於下方
