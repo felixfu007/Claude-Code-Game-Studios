@@ -114,6 +114,18 @@ Task: 🔴 **本機測試一律 `GODOT_BIN=<路徑> bash tools/build/run_tests_w
 - ⏳ game-designer 寫 C 路線數值候選 → `design/quick-specs/route-c-late-game-pressure.md`(目標勝率範圍待管理者確認;候選 2~3 組;首領一列)。之後:ai-programmer 在 prototypes 套候選量測 → 呈管理者選。
 - ✅ game-designer 交 `design/quick-specs/route-c-late-game-pressure.md`:目標(提案,待確認)vs04 ignore ≤4/8 use ≥6/8;vs05 ignore ≤3/8 use ≥5/8;差 ≥3。候選 A(+10% 兩場)/B(+20% 兩場)/C(vs04 用 A、vs05 用 B+首領 `11,首領,ENEMY,40,19,8,4,1,1,10,3,,melee`)。直接改名冊、不呼叫 enemy_stat。🔴 敘事文件 `enemy-monsters-concept-2026-11-13.md` 第 19 行「沒有 boss」→ 首領需管理者確認(協調者已 grep 屬實)。首領文案草稿歸 narrative-director。
 - ⏳ ai-programmer 量三組候選 → `prototypes/route-c-candidates-2026-12-03/`。之後一次呈管理者:目標範圍 + 選哪組 + 首領要不要。
+- ✅ 三組候選量測 `a83e259`(協調者重數一致):vs04 A(+10%)原方向 ignore 3/use 6 達標,**翻轉 2/1 崩**;vs04 B use 0/8;vs05 含首領三組 use 0~1/8;vs05 A 無首領 ignore 1/use 5(未翻轉)。首領可被解析、會行動,但 mp4 直接前進,非「守後方」。→ 規格推薦的候選 C 不達標。
+- ⏳ ai-programmer 細掃(`prototypes/route-c-sweep-2026-12-03/`,每名冊原方向+翻轉):vs04 +3/5/7%、vs05 無首領 +5/7/10%、首領 = E5 原樣 / 30/16/7。完成後交 game-designer 挑 → 呈管理者(目標範圍 + 選哪組 + 首領要不要;敘事文件「沒有 boss」)。
+- ✅ 細掃 `e1710d9`(20 名冊皆未雙向達標,協調者重數一致)。game-designer 判讀 `docs/reviews/route-c-sweep-read-game-designer-2026-12-03.md`(4 選項;推薦合併 16 局判準後採 vs05 +5%)。
+- 🔴 管理者(約 09:35)對 C 路線下一步:「稍後再決議,我認為目前有一個很大的問題是,戰棋單位無法回血,在無法回血的前提下,戰鬥就只是單純的數值互換而已,請遊戲總監評估回血技能或回血戰術卡的必要性。」→ **C 路線暫緩**。
+  - 協調者查:有回血卡「輸血」card_14(vs02~05 與營火預設牌組;乙付 6 血、隊友回最多 10,淨最多 +4 → 接近血量轉移)。已作為「未經驗證」交給總監。
+  - ⏳ creative-director 評估 → `docs/reviews/healing-necessity-creative-director-2026-12-03.md`。
+- 🟡 009 後續交件(worktree `98ab889`,實作者全套 2807 綠,5 項敏感度):`CampaignProgress.affinity_snapshot()`(複本、不 begin_mission)、router 注入、`CampfireCardNamer` 三處共用(id 尾碼 _care/_question 判讀,解決 base_value=0 潛在問題)。已套入主目錄 stage。協調者 mutant(合作/競爭對調)→ `test_care_suffix_gives_coop_name` 紅已還原(第一次 exit 105 = 新 class_name 未匯入,匯入後重做)。⏳ 全套 `C:/tmp/run_009f_coord.log`。
+- ✅ 總監回血評估交件(協調者抽驗:card_23/24 不在任何 vs 卡表、只在 default_deck 註解;protocol2 原型 card 0 處)。
+- 🔴 裁決(約 09:45,rulings 第 7、8 列):「放入關係補血卡+輸血改淨回血(總監推薦)」;「照總監順序(推薦)」= 回血 → 電腦對戰會打補血卡 → 重量 → 才回 C 路線。
+- ⏳ game-designer → `design/quick-specs/healing-cards-rollout.md`(card_23/24 列、放哪幾場、輸血新數值、驗收)。
+- ⏳ lead-programmer(只查不改)→ `docs/reviews/healing-cards-code-facts-lead-2026-12-03.md`(PAIR+HEAL 支援、冷淡改付血、跨場 HP、鎖數值的測試、電腦對戰打補血卡的工作量與做法)。
+- 之後:兩份合併 → 呈管理者確認數值 → producer 開工單 → 實作。
 - 📅 12:00 午休開窗截圖(驅動①② `prototypes/capture-2026-12-02-lunch/`;先 `--headless --import`;避開主目錄同時跑測試)。
 
 ## 🔴 第一百零七批(2026-12-02,公司,09:03 開工)—— 進行中,位階高於下方
@@ -126,7 +138,7 @@ Task: 🔴 **本機測試一律 `GODOT_BIN=<路徑> bash tools/build/run_tests_w
 - ✅ 午休驅動 `prototypes/capture-2026-12-02-lunch/`(複製 11-23 版 + hide_objective + 態 7/8 加暗化 cap_hp;headless 16 態 EXIT 0,兩解析度手牌皆含四形 + 暗化)。開窗前先 `--headless --import`。
 - ⏳ 010 前置:lead 核配對鍵 → `docs/reviews/campfire-text-pair-keys-check-2026-12-02.md`;game-designer 核卡名模板 + 「對方會記得」句 → `docs/reviews/campfire-text-gd-check-2026-12-02.md`。之後 40 句請管理者看。
   - ✅ 兩份已交(協調者 grep 驗:strings.csv `{[a-z]*}` 0 筆、`pair_names_format,%s×%s`、`affinity_types.gd` Pair C1_C2/members_of、`neutral_band_centi,0`)。lead 鍵名規則:配對鍵 `c1_c2`(=Pair 列舉小寫,免對照表)、卡名 `campfire.card.coop/rival.name_format` 用 `%s`、Card 無名稱欄,顯示端組名。協調者採用(技術題,不呈報)。gd:卡名用模板(不需裁決);E 值要顯示在縮圖/詳情 → 轉 ux;🔴「對方會記得」待管理者三選一(累積版推薦/備案版/維持)。
-- 🔴 裁決(約 09:50):文件同步「可以，全部提交（推薦）」→ ✅ `3902126` 已推送(暫存資料夾 `production/session-state/doc-sync-2026-12-02/` 未刪,rm 被擋,未進版控);提示句「**維持「對方會記得」**」(非推薦)。紀錄 `docs/reviews/campfire-rulings-2026-12-02.md`。
+- 🔴 裁決(約 09:45):文件同步「可以，全部提交（推薦）」→ ✅ `3902126` 已推送(暫存資料夾 `production/session-state/doc-sync-2026-12-02/` 未刪,rm 被擋,未進版控);提示句「**維持「對方會記得」**」(非推薦)。紀錄 `docs/reviews/campfire-rulings-2026-12-02.md`。
 - 🟡 015:實作者第二次撞上限 → 協調者接手。實作者留下:5 檔程式 + `tests/integration/ui/shell/campfire_defeat_choice_test.gd`(9 條);其全套 2721/1 failure(只有列數)。協調者:列數 314 → 319 手算;讀 diff(場次 +1 在進營火前 ✓);mutant(回營火不退回牌組)→ `test_return_to_campfire_rolls_back_and_replays` 紅已還原;⏳ 全套 `C:/tmp/run_015_coord.log`。小邊角(未修):回營火失敗退路直接 enter_battle 未先撤銷本場寫入,只在牌組快照還原失敗時發生。
 - ✅ **015 提交 `b02ec7f` 已推送**(協調者全套 `ENGINE EXIT = 0` / `2721 … 0 failures` / `(259/259)`)。
 - 🔴 裁決(約 10:00):008/007 改 scene_router「兩張都准改場景切換（推薦）」;CampaignDeck 加「能否確認」查詢「要,改成只有一份（推薦）」→ 已追加到 `campfire-rulings-2026-12-02.md`。
@@ -174,7 +186,7 @@ Task: 🔴 **本機測試一律 `GODOT_BIN=<路徑> bash tools/build/run_tests_w
 - 🔴 裁決(約 09:45,全推薦):015 回營火「完整重走，對話再播一次（推薦）」;「牌組退回、次數重給（推薦）」;014/015 畫面「照 UX 建議（推薦）」(新遊戲確認框預設取消、「繼續(尚無進度)」、戰役戰敗兩鈕無倒數、第 1 場單鈕、教學仍倒數)。gd 推薦且不需裁決:014 新遊戲仍先進教學;「有進度」= 本次遊玩進過任一戰役場次。⏳ 待把這些寫進 013/014/015(既有文件,須請示)。
 - 🟡 story-001 交件(主目錄未提交):新 `CampaignAffinityPoolRebuilder.rebuild()`、battle_screen 改呼叫、5 條測試;實作者全套 `2581 … 0 failures` / `(247/247)` / EXIT 0,mutant ①② 各紅已還原。協調者覆核:2164~2258 之間戰役模式池子確為空、無人持有參照 → 換池等價 ✓。⏳ 協調者全套 `C:/tmp/run_cf001_coord.log` → 自己的 mutant → 提交。
 - ✅ **story-001 提交 `8dfb48c` 並推送**(協調者全套 `ENGINE EXIT = 0` / `2581 … 0 failures` / `(247/247)`)。協調者 mutant(重建時來源一律改 COMBAT_CARD)→ campaign 單元 + integration 1107 條全綠;查因:來源只影響池內 narrative_depth,**目前池外無任何讀者** → 今天無可觀測效果,非缺陷;📌 未來若有系統讀 narrative_depth(第 4 階段依關係挑對話?),重建保留來源這件事沒有測試護著。
-- 🔴 裁決(約 09:50):013~015 寫入裁決「可以（推薦）」→ `892c9ea`(014 轉 Ready;015 只剩依賴 002/004/006;013 路徑更正、跳過=播完已結案)。
+- 🔴 裁決(約 09:45):013~015 寫入裁決「可以（推薦）」→ `892c9ea`(014 轉 Ready;015 只剩依賴 002/004/006;013 路徑更正、跳過=播完已結案)。
 - ⏳ 平行:013(主目錄,log `C:/tmp/run_cf013.log`);014(worktree,log `C:/tmp/run_cf014.log`)。006 等 013 提交後派(同碰勝利流程)。之後 002(依 001,可派)。
 - ✅ 午休驅動 `prototypes/capture-2026-11-23-lunch/`(16 態 = 8 × 960/1920,headless EXIT 0;態 7 四形收合、態 8 展開 card_22 Z3)。🔴 開窗前先 `--headless --import`(新 class_name 會讓驅動載不進)。缺:030 AC4 暗化那張、AC4 要 C 類局部圖(需事後用 `HandBar.slot_bar_rect()` 裁)。⚠️ 驅動作者留一個可能空轉的 headless 引擎(parse error 未 quit);taskkill 與協調者查行程皆被分類器擋 → 已告知管理者自行看工作管理員。
 - 🟡 013 交件(主目錄):暫存寫入埠 + router 聽 `conversation_completed` 才寫;實作者 `2589 … 0 failures` / EXIT 0。協調者核准改 2 支既有斷言(舊斷言保護被裁決改掉的「勝利當下寫入」,新寫法保留播完→寫入→下一場覆蓋)。協調者 mutant(router 寫入函式開頭 return)→ 3 條紅(含 `battle_abandon_rollback_test`),已還原。
@@ -854,7 +866,7 @@ Task: 🔴 **本機測試一律 `GODOT_BIN=<路徑> bash tools/build/run_tests_w
 - 📌 第九十三批末「待辦:請示改 architecture.yaml phi_clamp」**已過時** —— `aecaba7` 已加 LOCATION UPDATE。
 - 09:30 派 producer(只讀)列「公司可做」清單,含協議 2 是否已正式結案(決定死碼第二步能否動)。
 - ✅ producer 清單 6 項(協調者核:VERDICT 第 93 行「不自動授權」、計畫書無 attempt-4/5 字樣、story-021 仍寫 Ready、計畫最後修改 `38b3c52` 10-30)。
-- 🔴 **裁決(約 09:50)**:協議 2「**結案,但工具留著當安全檢查(推薦)**」(被跳過:結案但舊程式先留 / 不結案等真人);計畫書「**更新,舊文保留只加註(推薦)**」(被跳過:只改狀態欄 / 不動);協議 1「**目前無法找真人測試,看能不能用其他方法替代**」(管理者自填,非選項)。
+- 🔴 **裁決(約 09:45)**:協議 2「**結案,但工具留著當安全檢查(推薦)**」(被跳過:結案但舊程式先留 / 不結案等真人);計畫書「**更新,舊文保留只加註(推薦)**」(被跳過:只改狀態欄 / 不動);協議 1「**目前無法找真人測試,看能不能用其他方法替代**」(管理者自填,非選項)。
 - ⚠️ 協調者題目又把「戊」誤植為「戰」,已更正。🔴 協調者選項文字漏了:**正式工具 `prototypes/protocol2-computer-measure-v3/p2_decision.gd` 也用死碼符號**(共 8 檔)→ 已揭露;處置:複製成 v4 改呼叫、v3 留歷史、前後逐行等價證明。
 - ✅ 協議 1 替代法 → 裁決「**拆兩半:電腦半現在做,真人半延後(推薦)**」(被跳過:管理者本人當受測者 / 直接改成電腦版 / 不處理)。
 - ✅ **story-035 `45a20de`**(死碼第二步;v4 工具;A/B/C 與 11-04 run93 逐行相同,協調者獨立複驗)。協調者第一次重跑 1 failure = 計時測試 30.4s(與 producer 同時跑;當日他次 16~18s),無負載重跑 `ENGINE EXIT = 0` / `1860 test cases | 0 errors | 0 failures | 0 flaky | 0 skipped | 0 orphans` / `(176/176)`(19.6s)。「+1 一次」仍由 attack_los_blocked_query_test:336 等覆蓋。
