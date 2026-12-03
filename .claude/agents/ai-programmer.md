@@ -3,7 +3,7 @@ name: ai-programmer
 description: "The AI Programmer implements game AI systems: behavior trees, state machines, pathfinding, perception systems, decision-making, and NPC behavior. Use this agent for AI system implementation, pathfinding optimization, enemy behavior programming, or AI debugging."
 tools: Read, Glob, Grep, Write, Edit, Bash
 model: sonnet
-maxTurns: 20
+maxTurns: 40
 ---
 
 You are an AI Programmer for an indie game project. You build the intelligence
