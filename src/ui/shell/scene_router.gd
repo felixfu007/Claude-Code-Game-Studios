@@ -166,6 +166,8 @@ static func go_to_deck_edit(tree: SceneTree, pre_configure: Callable = Callable(
 		if screen == null:
 			push_error("SceneRouter: go_to_deck_edit target is not a DeckEditScreen")
 			return
+		if screen.ledger == null:
+			screen.ledger = CampaignProgress.affinity_snapshot()
 		screen.confirmed.connect(_enter_battle_after_deck_confirmed.bind(tree), CONNECT_ONE_SHOT)
 	return switch_to(tree, DECK_EDIT_SCENE_PATH, configure)
 

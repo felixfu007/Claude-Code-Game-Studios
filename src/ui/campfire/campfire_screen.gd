@@ -411,8 +411,7 @@ func _pick_result_line() -> String:
 func _card_name() -> String:
 	var lo: int = mini(_first, _second) + 1
 	var hi: int = maxi(_first, _second) + 1
-	var key: StringName = &"campfire.card.coop.name_format" if _action == CampfireWritePort.Action.CARE else &"campfire.card.rival.name_format"
-	return Loc.localize(key) % [Loc.character_name(lo), Loc.character_name(hi)]
+	return CampfireCardNamer.name_for(_action == CampfireWritePort.Action.CARE, lo, hi)
 
 
 func _relation_text(state: AffinityRelation.RelationState) -> String:

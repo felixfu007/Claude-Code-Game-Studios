@@ -171,10 +171,7 @@ func _display_name(card_id: String) -> String:
 
 ## 營火卡沒有名稱欄位:用模板鍵 + 角色姓名組(與營火結果畫面同一組鍵;低編號在前)。
 func _camp_card_name(card: Card) -> String:
-	var lo: int = mini(card.named_unit_id, card.partner_unit_id)
-	var hi: int = maxi(card.named_unit_id, card.partner_unit_id)
-	var key: StringName = &"campfire.card.rival.name_format" if card.delta_atk > 0 else &"campfire.card.coop.name_format"
-	return Loc.localize(key) % [Loc.character_name(lo), Loc.character_name(hi)]
+	return CampfireCardNamer.name_of(card)
 
 
 func _card_of(card_id: String) -> Card:

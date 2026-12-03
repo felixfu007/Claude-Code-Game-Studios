@@ -113,6 +113,16 @@ static func start_mission_affinity_ledger() -> CampaignAffinityLedger:
 	return _affinity_ledger
 
 
+## 唯讀快照:營火結算後的累積記錄【複本】,供編牌組畫面算「兩人目前關係」。
+## 🔴 與 [method start_mission_affinity_ledger] 不同,本方法【不】呼叫 begin_mission(無副作用)。
+## 回傳新建的 ledger(逐筆建新 Entry 重附加),呼叫端對它做 append/clear 或改 Entry 都碰不到內部記錄。
+static func affinity_snapshot() -> CampaignAffinityLedger:
+	var copy: CampaignAffinityLedger = CampaignAffinityLedger.new()
+	for e: CampaignAffinityLedger.Entry in _affinity_ledger.records():
+		copy.append(e.pair, e.m, e.source)
+	return copy
+
+
 ## AC3(勝利推進)—— 前進到下一場。[param total_missions] 由呼叫端提供
 ## (資料驅動,AC2;本類別不內嵌任何寫死的關卡總數),若目前已是最後一場
 ## ([member _current_mission] >= [param total_missions]),不前進,回傳

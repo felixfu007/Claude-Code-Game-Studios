@@ -4565,7 +4565,10 @@ func _card_face_text(card: Card) -> String:
 ## story-029:牌名(card_name 欄)的唯一取用入口。確認面板標題與手牌 Z3 標題行共用;
 ## 無此 id 或空牌名 -> ""(確認面板退回卡片編號,Z3 不顯示標題行)。牌名不含 {記號},不需 render。
 func _card_face_name(card: Card) -> String:
-	return _card_names.get(card.id, "")
+	var n: String = _card_names.get(card.id, "")
+	if n.is_empty() and CampfireCardNamer.is_camp_card(card):
+		return CampfireCardNamer.name_of(card)
+	return n
 
 
 ## Story U-014 — builds every value the S3 confirm panel needs, reading the
