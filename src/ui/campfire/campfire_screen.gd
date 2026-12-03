@@ -166,6 +166,8 @@ func _build_ui() -> void:
 	_title.text = Loc.localize(&"campfire.title")
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_rounds = _label("RoundsLabel", top)
+	# 與 EXPAND_FILL 的標題同列時,autowrap 的最小寬度≈0 會被壓成一字寬直排(裁決 2026-12-03 第 15 列)。
+	_rounds.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_step_label = _label("StepLabel", root)
 
 	_pick_panel = HBoxContainer.new()
