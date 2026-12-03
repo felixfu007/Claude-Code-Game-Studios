@@ -3,7 +3,7 @@
 <!-- STATUS -->
 Epic: **第一百零八批(2026-12-03,公司)收工。** 提交:009 `0881720`、009 後續 `5a70ea8`、補血卡 story-031 `fe05f68`、營火次數修正 `acf9a1e`、vs05 +5% `b62759d`、文件同步 `bf730e5`、story-032 逐張暗化(見下方第一百零八批節);測試 2790 → 約 2840(全綠)。
 Feature: 🔴 今日裁決 23 項(逐字 `docs/reviews/rulings-2026-12-03.md`):數值承諾先 → 前置驗證(關係有用 38 vs 25/40)→ 管理者指出「無回血=數值互換」→ 關係補血卡入表 + 輸血零代價補 5 ×2 → 電腦對戰 v5 會打補血卡 → C 路線只調 vs05 +5% → 午休截圖 → 營火次數修正、story-030 結案、story-032 逐張暗化。
-Task: 🔴 **下次第一件:git pull + CI;第二件:接續 localization story-004 清開發用語(worktree,localization-lead;看 WIP commit 與 `C:/tmp/run_loc004.log`;未完成就續派,改 CSV 一律走 run_tests_with_import,協調者自行重跑驗收、故意改壞;合入用不帶 --index 的 apply);第三件:午休開窗(先 `--headless --import`)跑 `prototypes/capture-2026-12-04-lunch/` 兩支驅動 → art-director 看(營火次數、逐張暗化收合同形/十字正方、輸血確認);之後問管理者:兩句說明文字是否一起做(producer 自行列後續)、game-concept 核心句措辭、開場與結尾何時開始。** story-032 已提交(`09b37e0` 誤一併提交 + `d31a4ee` 補記,主目錄全套 2840 綠)。全程台灣繁體中文;對管理者用角色姓名;午休外不開窗。
+Task: 🔴 **下次第一件:git pull + CI;第二件:接續 localization story-004 清開發用語(worktree `agent-afdd34a3f3767aa99` 最後 `69140f4`;全套 18 failures —— 9 條舊字面值機械更新、2 條衝突已裁決(rulings 第 29、30 列):徽章改 4 字、請 narrative-director 再提(⏳ 已派);劇本原稿 `design/narrative/support-conversations-script.md` 也改全形(只換標點不改字,依裁決 30 可直接改);詳見第一百零八批節;未完成就續派,改 CSV 一律走 run_tests_with_import,協調者自行重跑驗收、故意改壞;合入用不帶 --index 的 apply);第三件:午休開窗(先 `--headless --import`)跑 `prototypes/capture-2026-12-04-lunch/` 兩支驅動 → art-director 看(營火次數、逐張暗化收合同形/十字正方、輸血確認);之後問管理者:兩句說明文字是否一起做(producer 自行列後續)、game-concept 核心句措辭、開場與結尾何時開始。** story-032 已提交(`09b37e0` 誤一併提交 + `d31a4ee` 補記,主目錄全套 2840 綠)。全程台灣繁體中文;對管理者用角色姓名;午休外不開窗。
 以下為第一百零七批原狀態列。
 Epic: **第一百零七批(2026-12-02,公司)收工(管理者 15:00 開會,14:30 收手)。** 提交:文件同步 `3902126`、015 `b02ec7f`、008 `b0abaea`、007+008 後續 `bb88c49`、騎牆/已選組共用 `95fb334`、工單狀態同步 `b22d419`;測試 2712 → **2790**(全綠);010 營火短句入庫+顯示已提交。
 Feature: 🔴 今日裁決 8 項(逐字 `docs/reviews/campfire-rulings-2026-12-02.md`):文件全提交、「對方會記得」(非推薦)、准改 scene_router、張數規則一份、廢牌提示保留(非推薦)、騎牆+已選組共用、短句顯示在結果畫面、先入庫再在遊戲裡看。
@@ -168,6 +168,9 @@ Task: 🔴 **本機測試一律 `GODOT_BIN=<路徑> bash tools/build/run_tests_w
 - ⏳ narrative-director 措辭建議 → `docs/reviews/dev-jargon-wording-narrative-2026-12-03.md`。明天:兩份合併呈管理者 → 開工單實作(改 CSV 走 run_tests_with_import)。
 - 🔴 裁決 26~28(約 15:32):UX-13 提示改「(好感度強度:—)」;「配合折損」→「默契耗損」(推翻 11-18);數值用詞統一 + 其餘專家首選「照專家首選開工」。producer story `production/epics/localization-infrastructure/story-004-dev-jargon-cleanup.md`(`0ebe541`;producer 自行把兩句說明文字列為後續 → 明天告知管理者)。⏳ localization-lead 實作(worktree;16:40 前須 WIP commit)。
 - ✅ PROJECT-STATUS 補下午項目與疏失說明。16:40 鬧鐘(收工檢查)。
+- 🟡 **loc story-004 未合入(明天接續)**:localization-lead 兩次撞上限 → 協調者接手(收工前不合入)。worktree `.claude/worktrees/agent-afdd34a3f3767aa99`,分支 `worktree-agent-afdd34a3f3767aa99`,最後 `69140f4`(措辭、標點、兩支程式、殘留/標點/牌面完整性測試、列數 419→420 皆已 commit;工作區乾淨)。全套 `C:/tmp/run_loc004.log`:`ENGINE EXIT = 100` / `2771 … 18 failures` / `(274/274)`(🔴 2771 < 2840 → 有測試因前面失敗而中止未跑,修完要看總數回到 ≥2840)。失敗 11 條:
+  - 機械性(舊字面值):card_confirm_cost_panel、card_strike_confirm、hide_affinity(phi 列)、info_panel_attack_preview、tile_info hp_line、hand_bar_expand detail、i18n_migrated_strings、loc_localize leave_confirm、card_confirm_panel_preview heal_uncapped。
+  - 🔴 **兩條是真衝突,須問管理者/專家,不可機械改**:①`loc_dev_jargon_cleanup_test` 徽章 ≤4 字 vs 敘事首選「可能打不出」5 字(備案「恐落空」3 字)②`support_conversation_script_test` 要求 CSV 與劇本原稿逐字相同,標點全形化後不一致 → 劇本原稿 `design/narrative/support-conversations-script.md` 是否同步改(文件,須問)。
 - ✅(已完成,見上)12:00 午休開窗截圖(驅動①② `prototypes/capture-2026-12-02-lunch/`;先 `--headless --import`;避開主目錄同時跑測試)。
 
 ## 🔴 第一百零七批(2026-12-02,公司,09:03 開工)—— 進行中,位階高於下方
