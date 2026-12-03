@@ -1,0 +1,1402 @@
+=== vs04_p0 orig thr=0 ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v5 build_commit=4c7b92e5522238403327e57c500950bbe1497b3c engine=4.7.1-stable (official) level=2 terrain=res://assets/data/levels/vs04_terrain.txt roster=res://prototypes/route-c-sweep-2026-12-03/rosters/vs04_p0.txt affinity=res://assets/data/affinity/vs04_affinity_links.txt max_rounds=12 cards=res://assets/data/cards/vs04_cards.txt heal_thr=0
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=0 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=0 outcome=VICTORY rounds=4 neardeath=0 phi_avg=3.000 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=15,26,22,26,22 first_round=1 guard_events=5 guard_nonzero=3
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=0 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=0 outcome=VICTORY rounds=4 neardeath=1 phi_avg=6.500 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=30,26,16,6,19 first_round=1 guard_events=6 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=1 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=1 outcome=VICTORY rounds=5 neardeath=0 phi_avg=0.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=23,19,16,11,22 first_round=1 guard_events=7 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=1 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=1 outcome=VICTORY rounds=5 neardeath=1 phi_avg=6.400 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=24,11,11,6,30 first_round=1 guard_events=8 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=2 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=2 outcome=VICTORY rounds=6 neardeath=1 phi_avg=0.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=13,2,12,18,17 first_round=1 guard_events=11 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=2 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=2 outcome=VICTORY rounds=4 neardeath=1 phi_avg=8.500 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=30,21,22,5,30 first_round=1 guard_events=4 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=3 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=3 outcome=VICTORY rounds=5 neardeath=0 phi_avg=0.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=24,10,9,26,30 first_round=1 guard_events=5 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=3 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=3 outcome=VICTORY rounds=5 neardeath=0 phi_avg=6.400 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=23,26,22,26,14 first_round=1 guard_events=5 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=4 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=4 outcome=VICTORY rounds=7 neardeath=1 phi_avg=3.143 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=21,26,22,18,8 first_round=1 guard_events=7 guard_nonzero=1
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=4 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=4 outcome=VICTORY rounds=4 neardeath=0 phi_avg=6.500 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=23,20,16,20,27 first_round=1 guard_events=5 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=5 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=5 outcome=VICTORY rounds=5 neardeath=0 phi_avg=2.000 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=17,17,22,18,24 first_round=1 guard_events=5 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=5 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=5 outcome=VICTORY rounds=5 neardeath=1 phi_avg=8.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=9,26,22,26,30 first_round=1 guard_events=6 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=6 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=6 outcome=DEFEAT rounds=6 neardeath=5 phi_avg=1.667 raw_outcome=DEFEAT aborted=false reason= phi_samples=6 final_hp=5,26,22,9 first_round=1 guard_events=12 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=6 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=6 outcome=VICTORY rounds=5 neardeath=0 phi_avg=7.600 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,18,12,11,30 first_round=1 guard_events=5 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=7 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=7 outcome=VICTORY rounds=6 neardeath=0 phi_avg=-1.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=24,18,14,26,16 first_round=1 guard_events=7 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=7 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=7 outcome=VICTORY rounds=6 neardeath=0 phi_avg=5.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=17,12,22,26,20 first_round=1 guard_events=6 guard_nonzero=6
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=104 guard_nonzero=73
+DONE
+ENGINE EXIT vs04_p0 orig thr=0: 0
+=== vs04_p0 orig thr=50 ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v5 build_commit=4c7b92e5522238403327e57c500950bbe1497b3c engine=4.7.1-stable (official) level=2 terrain=res://assets/data/levels/vs04_terrain.txt roster=res://prototypes/route-c-sweep-2026-12-03/rosters/vs04_p0.txt affinity=res://assets/data/affinity/vs04_affinity_links.txt max_rounds=12 cards=res://assets/data/cards/vs04_cards.txt heal_thr=50
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=0 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=0 outcome=VICTORY rounds=4 neardeath=0 phi_avg=3.000 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=15,26,22,26,22 first_round=1 guard_events=5 guard_nonzero=3
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=0 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=use v=0 outcome=VICTORY rounds=4 neardeath=1 phi_avg=6.500 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=30,26,16,6,19 first_round=1 guard_events=6 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=ignore v=1 round=5 card=card_25 recipient=4 recipient_hp=11->16 hp_changes=4:11->16 cost_kind=NONE cost_amount=0 relation=0
+HEALSUM arm=ignore v=1 plays=1 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=1 outcome=VICTORY rounds=5 neardeath=0 phi_avg=0.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=23,19,16,16,22 first_round=1 guard_events=7 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=1 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=1 outcome=VICTORY rounds=5 neardeath=1 phi_avg=6.400 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=24,11,11,6,30 first_round=1 guard_events=8 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=2 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=ignore v=2 outcome=VICTORY rounds=6 neardeath=1 phi_avg=0.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=13,2,12,18,17 first_round=1 guard_events=11 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=2 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=2 outcome=VICTORY rounds=4 neardeath=1 phi_avg=8.500 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=30,21,22,5,30 first_round=1 guard_events=4 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=3 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=3 outcome=VICTORY rounds=5 neardeath=0 phi_avg=0.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=24,10,9,26,30 first_round=1 guard_events=5 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=3 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=use v=3 outcome=VICTORY rounds=5 neardeath=0 phi_avg=6.400 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=23,26,22,26,14 first_round=1 guard_events=5 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=4 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=ignore v=4 outcome=VICTORY rounds=7 neardeath=1 phi_avg=3.143 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=21,26,22,18,8 first_round=1 guard_events=7 guard_nonzero=1
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=4 plays=0 rounds_heal_in_hand=3 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=4 outcome=VICTORY rounds=4 neardeath=0 phi_avg=6.500 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=23,20,16,20,27 first_round=1 guard_events=5 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=5 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=5 outcome=VICTORY rounds=5 neardeath=0 phi_avg=2.000 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=17,17,22,18,24 first_round=1 guard_events=5 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=5 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=use v=5 outcome=VICTORY rounds=5 neardeath=1 phi_avg=8.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=9,26,22,26,30 first_round=1 guard_events=6 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=6 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=ignore v=6 outcome=DEFEAT rounds=6 neardeath=5 phi_avg=1.667 raw_outcome=DEFEAT aborted=false reason= phi_samples=6 final_hp=5,26,22,9 first_round=1 guard_events=12 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=6 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=use v=6 outcome=VICTORY rounds=5 neardeath=0 phi_avg=7.600 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,18,12,11,30 first_round=1 guard_events=5 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=7 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=7 outcome=VICTORY rounds=6 neardeath=0 phi_avg=-1.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=24,18,14,26,16 first_round=1 guard_events=7 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=7 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=7 outcome=VICTORY rounds=6 neardeath=0 phi_avg=5.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=17,12,22,26,20 first_round=1 guard_events=6 guard_nonzero=6
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=104 guard_nonzero=73
+DONE
+ENGINE EXIT vs04_p0 orig thr=50: 0
+=== vs04_p0 flip thr=0 ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v5 build_commit=4c7b92e5522238403327e57c500950bbe1497b3c engine=4.7.1-stable (official) level=2 terrain=res://prototypes/route-c-sweep-2026-12-03/flip/vs04_terrain_flip.txt roster=res://prototypes/route-c-sweep-2026-12-03/flip/vs04_p0_flip.txt affinity=res://assets/data/affinity/vs04_affinity_links.txt max_rounds=12 cards=res://assets/data/cards/vs04_cards.txt heal_thr=0
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=0 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=0 outcome=VICTORY rounds=4 neardeath=1 phi_avg=3.000 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=23,18,22,17,8 first_round=1 guard_events=7 guard_nonzero=3
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=0 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=0 outcome=VICTORY rounds=4 neardeath=1 phi_avg=8.000 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=30,26,10,8,20 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=1 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=1 outcome=VICTORY rounds=4 neardeath=0 phi_avg=3.000 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=30,26,16,19,17 first_round=1 guard_events=5 guard_nonzero=3
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=1 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=1 outcome=VICTORY rounds=4 neardeath=0 phi_avg=8.500 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=30,21,22,19,17 first_round=1 guard_events=5 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=2 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=2 outcome=VICTORY rounds=5 neardeath=1 phi_avg=0.000 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=8,9,15,26,19 first_round=1 guard_events=9 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=2 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=2 outcome=VICTORY rounds=5 neardeath=1 phi_avg=8.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,21,6,17,23 first_round=1 guard_events=7 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=3 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=3 outcome=VICTORY rounds=4 neardeath=1 phi_avg=1.000 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=9,18,22,26,30 first_round=1 guard_events=5 guard_nonzero=0
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=3 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=3 outcome=VICTORY rounds=5 neardeath=0 phi_avg=7.600 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,20,16,20,13 first_round=1 guard_events=6 guard_nonzero=3
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=4 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=4 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=2.800 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=26,26,16,2 first_round=1 guard_events=11 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=4 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=4 outcome=VICTORY rounds=6 neardeath=1 phi_avg=9.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=30,14,16,26,8 first_round=1 guard_events=9 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=5 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=5 outcome=VICTORY rounds=6 neardeath=1 phi_avg=2.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=10,26,22,20,14 first_round=1 guard_events=7 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=5 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=5 outcome=VICTORY rounds=5 neardeath=1 phi_avg=5.600 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=9,26,22,26,20 first_round=1 guard_events=6 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=6 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=6 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=2.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=26,26,22,26 first_round=1 guard_events=6 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=6 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=6 outcome=VICTORY rounds=6 neardeath=1 phi_avg=9.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=30,20,17,17,7 first_round=1 guard_events=8 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=7 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=7 outcome=VICTORY rounds=6 neardeath=0 phi_avg=1.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=24,21,22,26,14 first_round=1 guard_events=5 guard_nonzero=3
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=7 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=7 outcome=VICTORY rounds=5 neardeath=0 phi_avg=8.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=26,26,22,13,24 first_round=1 guard_events=4 guard_nonzero=4
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=107 guard_nonzero=72
+DONE
+ENGINE EXIT vs04_p0 flip thr=0: 0
+=== vs04_p0 flip thr=50 ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v5 build_commit=4c7b92e5522238403327e57c500950bbe1497b3c engine=4.7.1-stable (official) level=2 terrain=res://prototypes/route-c-sweep-2026-12-03/flip/vs04_terrain_flip.txt roster=res://prototypes/route-c-sweep-2026-12-03/flip/vs04_p0_flip.txt affinity=res://assets/data/affinity/vs04_affinity_links.txt max_rounds=12 cards=res://assets/data/cards/vs04_cards.txt heal_thr=50
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=0 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=0 outcome=VICTORY rounds=4 neardeath=1 phi_avg=3.000 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=23,18,22,17,8 first_round=1 guard_events=7 guard_nonzero=3
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=0 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=0 outcome=VICTORY rounds=4 neardeath=1 phi_avg=8.000 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=30,26,10,8,20 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=1 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=1 outcome=VICTORY rounds=4 neardeath=0 phi_avg=3.000 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=30,26,16,19,17 first_round=1 guard_events=5 guard_nonzero=3
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=1 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=1 outcome=VICTORY rounds=4 neardeath=0 phi_avg=8.500 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=30,21,22,19,17 first_round=1 guard_events=5 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=ignore v=2 round=3 card=card_23 recipient=1 recipient_hp=8->20 hp_changes=1:8->20 cost_kind=WEAR cost_amount=1 relation=1
+HEALSUM arm=ignore v=2 plays=1 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=ignore v=2 outcome=VICTORY rounds=4 neardeath=1 phi_avg=3.500 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=16,26,22,26,19 first_round=1 guard_events=7 guard_nonzero=3
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=2 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=use v=2 outcome=VICTORY rounds=5 neardeath=1 phi_avg=8.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,21,6,17,23 first_round=1 guard_events=7 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=3 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=ignore v=3 outcome=VICTORY rounds=4 neardeath=1 phi_avg=1.000 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=9,18,22,26,30 first_round=1 guard_events=5 guard_nonzero=0
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=3 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=3 outcome=VICTORY rounds=5 neardeath=0 phi_avg=7.600 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,20,16,20,13 first_round=1 guard_events=6 guard_nonzero=3
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=4 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=ignore v=4 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=2.800 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=26,26,16,2 first_round=1 guard_events=11 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=4 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=4 outcome=VICTORY rounds=6 neardeath=1 phi_avg=9.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=30,14,16,26,8 first_round=1 guard_events=9 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=5 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=5 outcome=VICTORY rounds=6 neardeath=1 phi_avg=2.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=10,26,22,20,14 first_round=1 guard_events=7 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=use v=5 round=5 card=card_23 recipient=1 recipient_hp=9->21 hp_changes=1:9->21 cost_kind=WEAR cost_amount=1 relation=1
+HEALSUM arm=use v=5 plays=1 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=use v=5 outcome=VICTORY rounds=5 neardeath=1 phi_avg=5.600 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=21,26,22,26,20 first_round=1 guard_events=6 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=6 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=ignore v=6 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=2.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=26,26,22,26 first_round=1 guard_events=6 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=6 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=6 outcome=VICTORY rounds=6 neardeath=1 phi_avg=9.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=30,20,17,17,7 first_round=1 guard_events=8 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=7 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=ignore v=7 outcome=VICTORY rounds=6 neardeath=0 phi_avg=1.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=24,21,22,26,14 first_round=1 guard_events=5 guard_nonzero=3
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=7 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=7 outcome=VICTORY rounds=5 neardeath=0 phi_avg=8.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=26,26,22,13,24 first_round=1 guard_events=4 guard_nonzero=4
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=105 guard_nonzero=71
+DONE
+ENGINE EXIT vs04_p0 flip thr=50: 0
+=== vs04_p5 orig thr=0 ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v5 build_commit=4c7b92e5522238403327e57c500950bbe1497b3c engine=4.7.1-stable (official) level=2 terrain=res://assets/data/levels/vs04_terrain.txt roster=res://prototypes/route-c-sweep-2026-12-03/rosters/vs04_p5.txt affinity=res://assets/data/affinity/vs04_affinity_links.txt max_rounds=12 cards=res://assets/data/cards/vs04_cards.txt heal_thr=0
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=0 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=0 outcome=VICTORY rounds=6 neardeath=1 phi_avg=1.333 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=10,26,8,17,11 first_round=1 guard_events=10 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=0 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=0 outcome=VICTORY rounds=4 neardeath=1 phi_avg=10.000 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=30,19,15,26,8 first_round=1 guard_events=6 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=1 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=1 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=0.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=7,26,15,16 first_round=1 guard_events=10 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=1 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=1 outcome=VICTORY rounds=5 neardeath=1 phi_avg=6.400 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=23,9,9,3,30 first_round=1 guard_events=8 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=2 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=2 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=1.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=14,14,26,22 first_round=1 guard_events=8 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=2 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=2 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=7.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=30,26,16,16 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=3 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=3 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=2.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=23,17,19,30 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=3 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=3 outcome=VICTORY rounds=6 neardeath=1 phi_avg=7.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=14,19,22,18,8 first_round=1 guard_events=8 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=4 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=4 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=0.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=26,22,26,23 first_round=1 guard_events=6 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=4 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=4 outcome=VICTORY rounds=7 neardeath=1 phi_avg=1.714 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=22,16,9,2,18 first_round=1 guard_events=10 guard_nonzero=10
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=5 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=5 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=3.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=19,26,22,17 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=5 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=5 outcome=VICTORY rounds=6 neardeath=1 phi_avg=7.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=12,6,22,26,26 first_round=1 guard_events=8 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=6 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=6 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=3.200 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=26,3,26,22 first_round=1 guard_events=8 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=6 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=6 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=3.600 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=14,22,16,18 first_round=1 guard_events=10 guard_nonzero=9
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=7 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=7 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=-1.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=9,26,22,26 first_round=1 guard_events=8 guard_nonzero=3
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=7 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=7 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=6.400 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=20,26,22,26 first_round=1 guard_events=7 guard_nonzero=6
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=128 guard_nonzero=103
+DONE
+ENGINE EXIT vs04_p5 orig thr=0: 0
+=== vs04_p5 orig thr=50 ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v5 build_commit=4c7b92e5522238403327e57c500950bbe1497b3c engine=4.7.1-stable (official) level=2 terrain=res://assets/data/levels/vs04_terrain.txt roster=res://prototypes/route-c-sweep-2026-12-03/rosters/vs04_p5.txt affinity=res://assets/data/affinity/vs04_affinity_links.txt max_rounds=12 cards=res://assets/data/cards/vs04_cards.txt heal_thr=50
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=0 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=ignore v=0 outcome=VICTORY rounds=6 neardeath=1 phi_avg=1.333 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=10,26,8,17,11 first_round=1 guard_events=10 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=0 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=use v=0 outcome=VICTORY rounds=4 neardeath=1 phi_avg=10.000 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=30,19,15,26,8 first_round=1 guard_events=6 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=1 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=ignore v=1 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=0.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=7,26,15,16 first_round=1 guard_events=10 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=1 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=1 outcome=VICTORY rounds=5 neardeath=1 phi_avg=6.400 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=23,9,9,3,30 first_round=1 guard_events=8 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=2 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=2 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=1.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=14,14,26,22 first_round=1 guard_events=8 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=2 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=use v=2 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=7.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=30,26,16,16 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=3 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=ignore v=3 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=2.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=23,17,19,30 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=use v=3 round=5 card=card_25 recipient=1 recipient_hp=14->19 hp_changes=1:14->19 cost_kind=NONE cost_amount=0 relation=0
+HEALSUM arm=use v=3 plays=1 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=3 outcome=VICTORY rounds=6 neardeath=1 phi_avg=7.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=19,19,22,18,8 first_round=1 guard_events=8 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=4 plays=0 rounds_heal_in_hand=3 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=ignore v=4 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=0.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=26,22,26,23 first_round=1 guard_events=6 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=use v=4 round=7 card=card_25 recipient=4 recipient_hp=2->7 hp_changes=4:2->7 cost_kind=NONE cost_amount=0 relation=0
+HEALPLAY arm=use v=4 round=7 card=card_14 recipient=4 recipient_hp=7->12 hp_changes=4:7->12 cost_kind=NONE cost_amount=0 relation=0
+HEALSUM arm=use v=4 plays=2 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=use v=4 outcome=VICTORY rounds=7 neardeath=1 phi_avg=1.714 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=22,16,9,12,18 first_round=1 guard_events=10 guard_nonzero=10
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=5 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=ignore v=5 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=3.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=19,26,22,17 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=5 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=5 outcome=VICTORY rounds=6 neardeath=1 phi_avg=7.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=12,6,22,26,26 first_round=1 guard_events=8 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=6 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=ignore v=6 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=3.200 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=26,3,26,22 first_round=1 guard_events=8 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=6 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=use v=6 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=3.600 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=14,22,16,18 first_round=1 guard_events=10 guard_nonzero=9
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=7 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=ignore v=7 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=-1.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=9,26,22,26 first_round=1 guard_events=8 guard_nonzero=3
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=7 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=7 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=6.400 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=20,26,22,26 first_round=1 guard_events=7 guard_nonzero=6
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=128 guard_nonzero=103
+DONE
+ENGINE EXIT vs04_p5 orig thr=50: 0
+=== vs04_p5 flip thr=0 ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v5 build_commit=4c7b92e5522238403327e57c500950bbe1497b3c engine=4.7.1-stable (official) level=2 terrain=res://prototypes/route-c-sweep-2026-12-03/flip/vs04_terrain_flip.txt roster=res://prototypes/route-c-sweep-2026-12-03/flip/vs04_p5_flip.txt affinity=res://assets/data/affinity/vs04_affinity_links.txt max_rounds=12 cards=res://assets/data/cards/vs04_cards.txt heal_thr=0
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=0 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=0 outcome=VICTORY rounds=6 neardeath=2 phi_avg=3.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=22,9,22,8,1 first_round=1 guard_events=10 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=0 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=0 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=8.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=30,26,15,10 first_round=1 guard_events=9 guard_nonzero=9
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=1 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=1 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=1.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=30,26,22,8 first_round=1 guard_events=7 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=1 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=1 outcome=VICTORY rounds=5 neardeath=1 phi_avg=7.600 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=25,26,16,18,6 first_round=1 guard_events=7 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=2 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=2 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=0.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=7,26,22,17 first_round=1 guard_events=9 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=2 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=2 outcome=VICTORY rounds=5 neardeath=1 phi_avg=8.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,20,3,16,21 first_round=1 guard_events=7 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=3 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=3 outcome=VICTORY rounds=5 neardeath=1 phi_avg=0.400 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=15,7,8,26,22 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=3 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=3 outcome=VICTORY rounds=6 neardeath=2 phi_avg=5.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=30,6,1,19,30 first_round=1 guard_events=7 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=4 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=4 outcome=VICTORY rounds=7 neardeath=0 phi_avg=3.714 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=14,26,9,16,16 first_round=1 guard_events=8 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=4 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=4 outcome=VICTORY rounds=7 neardeath=0 phi_avg=5.429 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=15,26,8,18,13 first_round=1 guard_events=8 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=5 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=5 outcome=VICTORY rounds=7 neardeath=2 phi_avg=1.143 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=7,26,1,19,16 first_round=1 guard_events=9 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=5 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=5 outcome=VICTORY rounds=5 neardeath=0 phi_avg=6.000 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=15,18,22,26,21 first_round=1 guard_events=5 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=6 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=6 outcome=VICTORY rounds=6 neardeath=1 phi_avg=0.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=23,17,2,26,22 first_round=1 guard_events=6 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=6 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=6 outcome=VICTORY rounds=7 neardeath=2 phi_avg=5.714 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=6,16,22,8,26 first_round=1 guard_events=8 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=7 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=7 outcome=VICTORY rounds=6 neardeath=1 phi_avg=1.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=23,26,14,7,23 first_round=1 guard_events=5 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=7 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=7 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=6.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=23,26,26,30 first_round=1 guard_events=5 guard_nonzero=5
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=117 guard_nonzero=96
+DONE
+ENGINE EXIT vs04_p5 flip thr=0: 0
+=== vs04_p5 flip thr=50 ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v5 build_commit=4c7b92e5522238403327e57c500950bbe1497b3c engine=4.7.1-stable (official) level=2 terrain=res://prototypes/route-c-sweep-2026-12-03/flip/vs04_terrain_flip.txt roster=res://prototypes/route-c-sweep-2026-12-03/flip/vs04_p5_flip.txt affinity=res://assets/data/affinity/vs04_affinity_links.txt max_rounds=12 cards=res://assets/data/cards/vs04_cards.txt heal_thr=50
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=0 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=ignore v=0 outcome=VICTORY rounds=6 neardeath=2 phi_avg=3.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=22,9,22,8,1 first_round=1 guard_events=10 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=0 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=0 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=8.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=30,26,15,10 first_round=1 guard_events=9 guard_nonzero=9
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=1 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=ignore v=1 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=1.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=30,26,22,8 first_round=1 guard_events=7 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=use v=1 round=4 card=card_25 recipient=5 recipient_hp=6->11 hp_changes=5:6->11 cost_kind=NONE cost_amount=0 relation=0
+HEALSUM arm=use v=1 plays=1 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=use v=1 outcome=VICTORY rounds=4 neardeath=1 phi_avg=8.500 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=30,26,16,18,11 first_round=1 guard_events=6 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=ignore v=2 round=3 card=card_23 recipient=1 recipient_hp=7->19 hp_changes=1:7->19 cost_kind=WEAR cost_amount=1 relation=1
+HEALSUM arm=ignore v=2 plays=1 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=2 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=0.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=19,26,22,17 first_round=1 guard_events=9 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=2 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=use v=2 outcome=VICTORY rounds=5 neardeath=1 phi_avg=8.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,20,3,16,21 first_round=1 guard_events=7 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=3 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=3 outcome=VICTORY rounds=5 neardeath=1 phi_avg=0.400 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=15,7,8,26,22 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=3 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=3 outcome=VICTORY rounds=6 neardeath=2 phi_avg=5.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=30,6,1,19,30 first_round=1 guard_events=7 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=4 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=ignore v=4 outcome=VICTORY rounds=7 neardeath=0 phi_avg=3.714 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=14,26,9,16,16 first_round=1 guard_events=8 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=use v=4 round=5 card=card_25 recipient=1 recipient_hp=15->20 hp_changes=1:15->20 cost_kind=NONE cost_amount=0 relation=0
+HEALSUM arm=use v=4 plays=1 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=5
+RESULT arm=use v=4 outcome=VICTORY rounds=7 neardeath=0 phi_avg=6.000 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=20,26,8,10,21 first_round=1 guard_events=8 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=5 plays=0 rounds_heal_in_hand=7 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=ignore v=5 outcome=VICTORY rounds=7 neardeath=2 phi_avg=1.143 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=7,26,1,19,16 first_round=1 guard_events=9 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=use v=5 round=5 card=card_23 recipient=1 recipient_hp=15->27 hp_changes=1:15->27 cost_kind=WEAR cost_amount=1 relation=1
+HEALSUM arm=use v=5 plays=1 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=5 outcome=VICTORY rounds=5 neardeath=0 phi_avg=4.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=27,18,22,26,21 first_round=1 guard_events=5 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=6 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=6 outcome=VICTORY rounds=6 neardeath=1 phi_avg=0.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=23,17,2,26,22 first_round=1 guard_events=6 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=6 plays=0 rounds_heal_in_hand=7 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=use v=6 outcome=VICTORY rounds=7 neardeath=2 phi_avg=5.714 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=6,16,22,8,26 first_round=1 guard_events=8 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=7 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=7 outcome=VICTORY rounds=6 neardeath=1 phi_avg=1.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=23,26,14,7,23 first_round=1 guard_events=5 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=7 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=use v=7 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=6.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=23,26,26,30 first_round=1 guard_events=5 guard_nonzero=5
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=116 guard_nonzero=95
+DONE
+ENGINE EXIT vs04_p5 flip thr=50: 0
+=== vs05_p0 orig thr=0 ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v5 build_commit=4c7b92e5522238403327e57c500950bbe1497b3c engine=4.7.1-stable (official) level=2 terrain=res://assets/data/levels/vs05_terrain.txt roster=res://prototypes/route-c-sweep-2026-12-03/rosters/vs05_p0.txt affinity=res://assets/data/affinity/vs05_affinity_links.txt max_rounds=12 cards=res://assets/data/cards/vs05_cards.txt heal_thr=0
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=0 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=0 outcome=DEFEAT rounds=3 neardeath=5 phi_avg=5.333 raw_outcome=DEFEAT aborted=false reason= phi_samples=3 final_hp=17,22,26,30 first_round=1 guard_events=6 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=0 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=0 outcome=VICTORY rounds=4 neardeath=0 phi_avg=9.000 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=27,15,16,26,20 first_round=1 guard_events=6 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=1 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=1 outcome=VICTORY rounds=5 neardeath=1 phi_avg=4.000 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=17,26,16,4,30 first_round=1 guard_events=7 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=1 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=1 outcome=VICTORY rounds=5 neardeath=1 phi_avg=8.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,21,22,26,8 first_round=1 guard_events=5 guard_nonzero=2
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=2 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=2 outcome=DEFEAT rounds=3 neardeath=5 phi_avg=3.333 raw_outcome=DEFEAT aborted=false reason= phi_samples=3 final_hp=26,22,26,30 first_round=1 guard_events=5 guard_nonzero=3
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=2 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=2 outcome=VICTORY rounds=5 neardeath=0 phi_avg=10.000 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,15,22,13,22 first_round=1 guard_events=6 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=3 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=3 outcome=VICTORY rounds=6 neardeath=1 phi_avg=0.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=2,18,9,26,17 first_round=1 guard_events=10 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=3 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=3 outcome=VICTORY rounds=5 neardeath=0 phi_avg=6.000 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,20,16,13,23 first_round=1 guard_events=5 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=4 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=4 outcome=VICTORY rounds=6 neardeath=0 phi_avg=5.333 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=16,21,16,13,23 first_round=1 guard_events=8 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=4 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=4 outcome=VICTORY rounds=5 neardeath=1 phi_avg=7.200 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=14,20,16,26,7 first_round=1 guard_events=9 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=5 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=5 outcome=VICTORY rounds=6 neardeath=1 phi_avg=1.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=3,9,22,26,14 first_round=1 guard_events=10 guard_nonzero=9
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=5 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=5 outcome=VICTORY rounds=5 neardeath=0 phi_avg=8.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,21,16,26,22 first_round=1 guard_events=4 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=6 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=6 outcome=VICTORY rounds=7 neardeath=3 phi_avg=3.429 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=10,4,15,26,8 first_round=1 guard_events=12 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=6 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=6 outcome=VICTORY rounds=5 neardeath=0 phi_avg=7.600 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=21,12,22,13,23 first_round=1 guard_events=7 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=7 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=7 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=2.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=21,22,18,23 first_round=1 guard_events=8 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=7 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=7 outcome=VICTORY rounds=5 neardeath=0 phi_avg=6.400 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=15,26,16,26,23 first_round=1 guard_events=5 guard_nonzero=3
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=113 guard_nonzero=81
+DONE
+ENGINE EXIT vs05_p0 orig thr=0: 0
+=== vs05_p0 orig thr=50 ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v5 build_commit=4c7b92e5522238403327e57c500950bbe1497b3c engine=4.7.1-stable (official) level=2 terrain=res://assets/data/levels/vs05_terrain.txt roster=res://prototypes/route-c-sweep-2026-12-03/rosters/vs05_p0.txt affinity=res://assets/data/affinity/vs05_affinity_links.txt max_rounds=12 cards=res://assets/data/cards/vs05_cards.txt heal_thr=50
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=0 plays=0 rounds_heal_in_hand=3 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=ignore v=0 outcome=DEFEAT rounds=3 neardeath=5 phi_avg=5.333 raw_outcome=DEFEAT aborted=false reason= phi_samples=3 final_hp=17,22,26,30 first_round=1 guard_events=6 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=0 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=0 outcome=VICTORY rounds=4 neardeath=0 phi_avg=9.000 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=27,15,16,26,20 first_round=1 guard_events=6 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=1 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=1 outcome=VICTORY rounds=5 neardeath=1 phi_avg=4.000 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=17,26,16,4,30 first_round=1 guard_events=7 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=1 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=1 outcome=VICTORY rounds=5 neardeath=1 phi_avg=8.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,21,22,26,8 first_round=1 guard_events=5 guard_nonzero=2
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=ignore v=2 round=3 card=card_23 recipient=1 recipient_hp=10->22 hp_changes=1:10->22 cost_kind=WEAR cost_amount=1 relation=1
+HEALSUM arm=ignore v=2 plays=1 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=ignore v=2 outcome=VICTORY rounds=5 neardeath=1 phi_avg=3.600 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=11,26,16,20,23 first_round=1 guard_events=8 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=2 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=2 outcome=VICTORY rounds=5 neardeath=0 phi_avg=10.000 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,15,22,13,22 first_round=1 guard_events=6 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=3 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=ignore v=3 outcome=VICTORY rounds=6 neardeath=1 phi_avg=0.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=2,18,9,26,17 first_round=1 guard_events=10 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=3 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=3 outcome=VICTORY rounds=5 neardeath=0 phi_avg=6.000 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,20,16,13,23 first_round=1 guard_events=5 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=4 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=ignore v=4 outcome=VICTORY rounds=6 neardeath=0 phi_avg=5.333 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=16,21,16,13,23 first_round=1 guard_events=8 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=4 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=4 outcome=VICTORY rounds=5 neardeath=1 phi_avg=7.200 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=14,20,16,26,7 first_round=1 guard_events=9 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=5 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=ignore v=5 outcome=VICTORY rounds=6 neardeath=1 phi_avg=1.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=3,9,22,26,14 first_round=1 guard_events=10 guard_nonzero=9
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=5 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=5 outcome=VICTORY rounds=5 neardeath=0 phi_avg=8.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,21,16,26,22 first_round=1 guard_events=4 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=6 plays=0 rounds_heal_in_hand=7 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=ignore v=6 outcome=VICTORY rounds=7 neardeath=3 phi_avg=3.429 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=10,4,15,26,8 first_round=1 guard_events=12 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=6 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=6 outcome=VICTORY rounds=5 neardeath=0 phi_avg=7.600 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=21,12,22,13,23 first_round=1 guard_events=7 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=7 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=ignore v=7 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=2.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=21,22,18,23 first_round=1 guard_events=8 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=7 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=use v=7 outcome=VICTORY rounds=5 neardeath=0 phi_avg=6.400 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=15,26,16,26,23 first_round=1 guard_events=5 guard_nonzero=3
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=116 guard_nonzero=84
+DONE
+ENGINE EXIT vs05_p0 orig thr=50: 0
+=== vs05_p0 flip thr=0 ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v5 build_commit=4c7b92e5522238403327e57c500950bbe1497b3c engine=4.7.1-stable (official) level=2 terrain=res://prototypes/route-c-sweep-2026-12-03/flip/vs05_terrain_flip.txt roster=res://prototypes/route-c-sweep-2026-12-03/flip/vs05_p0_flip.txt affinity=res://assets/data/affinity/vs05_affinity_links.txt max_rounds=12 cards=res://assets/data/cards/vs05_cards.txt heal_thr=0
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=0 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=0 outcome=VICTORY rounds=6 neardeath=2 phi_avg=1.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=4,26,16,13,2 first_round=1 guard_events=12 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=0 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=0 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=10.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=30,26,22,26 first_round=1 guard_events=8 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=1 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=1 outcome=VICTORY rounds=5 neardeath=2 phi_avg=0.400 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=4,8,22,18,30 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=1 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=1 outcome=VICTORY rounds=6 neardeath=0 phi_avg=9.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=30,26,11,12,22 first_round=1 guard_events=6 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=2 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=2 outcome=VICTORY rounds=5 neardeath=2 phi_avg=-3.200 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,9,22,1,8 first_round=1 guard_events=10 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=2 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=2 outcome=VICTORY rounds=5 neardeath=1 phi_avg=10.000 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=23,26,22,20,3 first_round=1 guard_events=8 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=3 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=3 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=0.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=24,22,26,19 first_round=1 guard_events=7 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=3 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=3 outcome=VICTORY rounds=5 neardeath=0 phi_avg=8.000 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=20,26,17,18,26 first_round=1 guard_events=6 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=4 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=4 outcome=VICTORY rounds=7 neardeath=2 phi_avg=-0.857 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=10,26,17,26,9 first_round=1 guard_events=9 guard_nonzero=9
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=4 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=4 outcome=VICTORY rounds=8 neardeath=2 phi_avg=8.000 raw_outcome=VICTORY aborted=false reason= phi_samples=8 final_hp=9,26,17,20,10 first_round=1 guard_events=11 guard_nonzero=11
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=5 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=5 outcome=VICTORY rounds=6 neardeath=1 phi_avg=0.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=23,26,11,18,10 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=5 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=5 outcome=VICTORY rounds=6 neardeath=0 phi_avg=8.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=30,26,22,19,14 first_round=1 guard_events=4 guard_nonzero=2
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=6 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=6 outcome=VICTORY rounds=7 neardeath=0 phi_avg=-1.429 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=11,17,16,9,30 first_round=1 guard_events=7 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=6 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=6 outcome=VICTORY rounds=6 neardeath=0 phi_avg=6.333 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=18,26,11,13,30 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=7 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=7 outcome=VICTORY rounds=5 neardeath=0 phi_avg=0.400 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=12,11,22,26,19 first_round=1 guard_events=7 guard_nonzero=3
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=7 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=7 outcome=VICTORY rounds=6 neardeath=0 phi_avg=8.333 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=19,16,16,11,30 first_round=1 guard_events=8 guard_nonzero=7
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=124 guard_nonzero=101
+DONE
+ENGINE EXIT vs05_p0 flip thr=0: 0
+=== vs05_p0 flip thr=50 ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v5 build_commit=4c7b92e5522238403327e57c500950bbe1497b3c engine=4.7.1-stable (official) level=2 terrain=res://prototypes/route-c-sweep-2026-12-03/flip/vs05_terrain_flip.txt roster=res://prototypes/route-c-sweep-2026-12-03/flip/vs05_p0_flip.txt affinity=res://assets/data/affinity/vs05_affinity_links.txt max_rounds=12 cards=res://assets/data/cards/vs05_cards.txt heal_thr=50
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=ignore v=0 round=6 card=card_14 recipient=1 recipient_hp=4->9 hp_changes=1:4->9 cost_kind=NONE cost_amount=0 relation=0
+HEALPLAY arm=ignore v=0 round=6 card=card_23 recipient=1 recipient_hp=9->21 hp_changes=1:9->21 cost_kind=WEAR cost_amount=1 relation=1
+HEALSUM arm=ignore v=0 plays=2 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=ignore v=0 outcome=VICTORY rounds=6 neardeath=2 phi_avg=0.333 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=21,26,16,13,2 first_round=1 guard_events=12 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=0 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=use v=0 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=10.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=30,26,22,26 first_round=1 guard_events=8 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=1 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=1 outcome=VICTORY rounds=5 neardeath=2 phi_avg=0.400 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=4,8,22,18,30 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=use v=1 round=5 card=card_25 recipient=3 recipient_hp=11->16 hp_changes=3:11->16 cost_kind=NONE cost_amount=0 relation=0
+HEALSUM arm=use v=1 plays=1 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=1 outcome=VICTORY rounds=6 neardeath=0 phi_avg=9.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=30,26,16,12,22 first_round=1 guard_events=6 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=2 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=ignore v=2 outcome=VICTORY rounds=5 neardeath=2 phi_avg=-3.200 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,9,22,1,8 first_round=1 guard_events=10 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=2 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=2 outcome=VICTORY rounds=5 neardeath=1 phi_avg=10.000 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=23,26,22,20,3 first_round=1 guard_events=8 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=3 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=3 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=0.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=24,22,26,19 first_round=1 guard_events=7 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=3 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=3 outcome=VICTORY rounds=5 neardeath=0 phi_avg=8.000 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=20,26,17,18,26 first_round=1 guard_events=6 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=ignore v=4 round=5 card=card_25 recipient=5 recipient_hp=12->17 hp_changes=5:12->17 cost_kind=NONE cost_amount=0 relation=0
+HEALSUM arm=ignore v=4 plays=1 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=ignore v=4 outcome=VICTORY rounds=7 neardeath=1 phi_avg=-0.857 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=10,26,17,26,14 first_round=1 guard_events=9 guard_nonzero=9
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=use v=4 round=7 card=card_25 recipient=1 recipient_hp=13->18 hp_changes=1:13->18 cost_kind=NONE cost_amount=0 relation=0
+HEALSUM arm=use v=4 plays=1 rounds_heal_in_hand=7 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=4 outcome=VICTORY rounds=8 neardeath=1 phi_avg=8.000 raw_outcome=VICTORY aborted=false reason= phi_samples=8 final_hp=14,26,17,20,10 first_round=1 guard_events=11 guard_nonzero=11
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=5 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=5 outcome=VICTORY rounds=6 neardeath=1 phi_avg=0.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=23,26,11,18,10 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=5 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=5 outcome=VICTORY rounds=6 neardeath=0 phi_avg=8.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=30,26,22,19,14 first_round=1 guard_events=4 guard_nonzero=2
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=6 plays=0 rounds_heal_in_hand=7 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=ignore v=6 outcome=VICTORY rounds=7 neardeath=0 phi_avg=-1.429 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=11,17,16,9,30 first_round=1 guard_events=7 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=6 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=6 outcome=VICTORY rounds=6 neardeath=0 phi_avg=6.333 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=18,26,11,13,30 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=7 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=ignore v=7 outcome=VICTORY rounds=5 neardeath=0 phi_avg=0.400 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=12,11,22,26,19 first_round=1 guard_events=7 guard_nonzero=3
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=7 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=7 outcome=VICTORY rounds=6 neardeath=0 phi_avg=8.333 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=19,16,16,11,30 first_round=1 guard_events=8 guard_nonzero=7
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=124 guard_nonzero=101
+DONE
+ENGINE EXIT vs05_p0 flip thr=50: 0
+=== vs05_p5 orig thr=0 ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v5 build_commit=4c7b92e5522238403327e57c500950bbe1497b3c engine=4.7.1-stable (official) level=2 terrain=res://assets/data/levels/vs05_terrain.txt roster=res://prototypes/route-c-sweep-2026-12-03/rosters/vs05_p5.txt affinity=res://assets/data/affinity/vs05_affinity_links.txt max_rounds=12 cards=res://assets/data/cards/vs05_cards.txt heal_thr=0
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=0 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=0 outcome=DEFEAT rounds=3 neardeath=5 phi_avg=4.667 raw_outcome=DEFEAT aborted=false reason= phi_samples=3 final_hp=16,22,26,30 first_round=1 guard_events=5 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=0 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=0 outcome=VICTORY rounds=5 neardeath=0 phi_avg=7.600 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=11,10,15,19,18 first_round=1 guard_events=9 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=1 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=1 outcome=VICTORY rounds=5 neardeath=1 phi_avg=3.200 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=7,26,22,17,20 first_round=1 guard_events=7 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=1 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=1 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=5.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=26,13,22,25 first_round=1 guard_events=7 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=2 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=2 outcome=DEFEAT rounds=3 neardeath=5 phi_avg=2.667 raw_outcome=DEFEAT aborted=false reason= phi_samples=3 final_hp=26,16,26,22 first_round=1 guard_events=6 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=2 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=2 outcome=VICTORY rounds=5 neardeath=0 phi_avg=10.000 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,13,22,11,20 first_round=1 guard_events=6 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=3 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=3 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=2.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=10,15,26,22 first_round=1 guard_events=8 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=3 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=3 outcome=VICTORY rounds=5 neardeath=0 phi_avg=6.000 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,19,15,11,22 first_round=1 guard_events=5 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=4 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=4 outcome=VICTORY rounds=8 neardeath=3 phi_avg=2.000 raw_outcome=VICTORY aborted=false reason= phi_samples=8 final_hp=18,17,7,4,9 first_round=1 guard_events=11 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=4 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=4 outcome=VICTORY rounds=6 neardeath=1 phi_avg=5.333 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=5,19,15,26,14 first_round=1 guard_events=9 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=5 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=5 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=1.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=16,22,26,11 first_round=1 guard_events=8 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=5 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=5 outcome=VICTORY rounds=7 neardeath=1 phi_avg=3.429 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=23,26,4,10,25 first_round=1 guard_events=7 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=6 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=6 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=3.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=10,22,26,22 first_round=1 guard_events=7 guard_nonzero=3
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=6 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=6 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=8.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=26,17,22,22 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=7 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=7 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=3.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=21,22,17,22 first_round=1 guard_events=7 guard_nonzero=3
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=7 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=7 outcome=VICTORY rounds=7 neardeath=2 phi_avg=4.286 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=2,7,9,18,14 first_round=1 guard_events=11 guard_nonzero=9
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=120 guard_nonzero=90
+DONE
+ENGINE EXIT vs05_p5 orig thr=0: 0
+=== vs05_p5 orig thr=50 ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v5 build_commit=4c7b92e5522238403327e57c500950bbe1497b3c engine=4.7.1-stable (official) level=2 terrain=res://assets/data/levels/vs05_terrain.txt roster=res://prototypes/route-c-sweep-2026-12-03/rosters/vs05_p5.txt affinity=res://assets/data/affinity/vs05_affinity_links.txt max_rounds=12 cards=res://assets/data/cards/vs05_cards.txt heal_thr=50
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=0 plays=0 rounds_heal_in_hand=3 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=ignore v=0 outcome=DEFEAT rounds=3 neardeath=5 phi_avg=4.667 raw_outcome=DEFEAT aborted=false reason= phi_samples=3 final_hp=16,22,26,30 first_round=1 guard_events=5 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=0 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=0 outcome=VICTORY rounds=5 neardeath=0 phi_avg=7.600 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=11,10,15,19,18 first_round=1 guard_events=9 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=1 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=1 outcome=VICTORY rounds=5 neardeath=1 phi_avg=3.200 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=7,26,22,17,20 first_round=1 guard_events=7 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=1 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=use v=1 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=5.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=26,13,22,25 first_round=1 guard_events=7 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=ignore v=2 round=3 card=card_23 recipient=1 recipient_hp=7->19 hp_changes=1:7->19 cost_kind=WEAR cost_amount=1 relation=1
+HEALSUM arm=ignore v=2 plays=1 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=ignore v=2 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=2.400 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=11,7,19,15 first_round=1 guard_events=13 guard_nonzero=13
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=2 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=2 outcome=VICTORY rounds=5 neardeath=0 phi_avg=10.000 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,13,22,11,20 first_round=1 guard_events=6 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=3 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=3 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=2.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=10,15,26,22 first_round=1 guard_events=8 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=3 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=3 outcome=VICTORY rounds=5 neardeath=0 phi_avg=6.000 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,19,15,11,22 first_round=1 guard_events=5 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=4 plays=0 rounds_heal_in_hand=7 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=ignore v=4 outcome=VICTORY rounds=8 neardeath=3 phi_avg=2.000 raw_outcome=VICTORY aborted=false reason= phi_samples=8 final_hp=18,17,7,4,9 first_round=1 guard_events=11 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=4 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=4 outcome=VICTORY rounds=6 neardeath=1 phi_avg=5.333 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=5,19,15,26,14 first_round=1 guard_events=9 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=5 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=5 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=1.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=16,22,26,11 first_round=1 guard_events=8 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=5 plays=0 rounds_heal_in_hand=7 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=5 outcome=VICTORY rounds=7 neardeath=1 phi_avg=3.429 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=23,26,4,10,25 first_round=1 guard_events=7 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=6 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=ignore v=6 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=3.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=10,22,26,22 first_round=1 guard_events=7 guard_nonzero=3
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=6 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=use v=6 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=8.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=26,17,22,22 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=7 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=7 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=3.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=21,22,17,22 first_round=1 guard_events=7 guard_nonzero=3
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=use v=7 round=4 card=card_23 recipient=1 recipient_hp=15->27 hp_changes=1:15->27 cost_kind=WEAR cost_amount=1 relation=1
+HEALSUM arm=use v=7 plays=1 rounds_heal_in_hand=7 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=use v=7 outcome=VICTORY rounds=7 neardeath=1 phi_avg=4.286 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=14,7,9,18,14 first_round=1 guard_events=11 guard_nonzero=9
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=127 guard_nonzero=97
+DONE
+ENGINE EXIT vs05_p5 orig thr=50: 0
+=== vs05_p5 flip thr=0 ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v5 build_commit=4c7b92e5522238403327e57c500950bbe1497b3c engine=4.7.1-stable (official) level=2 terrain=res://prototypes/route-c-sweep-2026-12-03/flip/vs05_terrain_flip.txt roster=res://prototypes/route-c-sweep-2026-12-03/flip/vs05_p5_flip.txt affinity=res://assets/data/affinity/vs05_affinity_links.txt max_rounds=12 cards=res://assets/data/cards/vs05_cards.txt heal_thr=0
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=0 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=0 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=-0.800 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=7,16,15,3 first_round=1 guard_events=13 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=0 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=0 outcome=VICTORY rounds=8 neardeath=2 phi_avg=9.000 raw_outcome=VICTORY aborted=false reason= phi_samples=8 final_hp=30,13,10,3,6 first_round=1 guard_events=12 guard_nonzero=12
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=1 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=1 outcome=VICTORY rounds=6 neardeath=0 phi_avg=2.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=14,16,15,10,15 first_round=1 guard_events=8 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=1 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=1 outcome=VICTORY rounds=6 neardeath=0 phi_avg=9.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=30,26,9,10,20 first_round=1 guard_events=6 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=2 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=2 outcome=VICTORY rounds=5 neardeath=1 phi_avg=-0.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=15,9,14,19,9 first_round=1 guard_events=10 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=2 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=2 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=10.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=16,26,22,19 first_round=1 guard_events=9 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=3 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=3 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=-1.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=9,22,26,17 first_round=1 guard_events=9 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=3 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=3 outcome=VICTORY rounds=6 neardeath=1 phi_avg=8.333 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=17,6,22,17,30 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=4 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=4 outcome=VICTORY rounds=7 neardeath=0 phi_avg=0.286 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=14,26,22,10,12 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=4 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=4 outcome=DEFEAT rounds=7 neardeath=5 phi_avg=5.143 raw_outcome=DEFEAT aborted=false reason= phi_samples=7 final_hp=14,26,10,10 first_round=1 guard_events=12 guard_nonzero=9
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=5 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=5 outcome=VICTORY rounds=7 neardeath=1 phi_avg=0.571 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=14,7,13,17,30 first_round=1 guard_events=6 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=5 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=5 outcome=VICTORY rounds=6 neardeath=0 phi_avg=4.333 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=22,26,15,26,12 first_round=1 guard_events=5 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=6 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=6 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=0.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=23,26,9,16 first_round=1 guard_events=9 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=6 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=6 outcome=VICTORY rounds=7 neardeath=2 phi_avg=8.286 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=16,26,3,3,30 first_round=1 guard_events=9 guard_nonzero=9
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=7 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=7 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=-0.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=15,26,26,7 first_round=1 guard_events=9 guard_nonzero=9
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=7 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=7 outcome=VICTORY rounds=6 neardeath=1 phi_avg=8.333 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=21,13,15,1,30 first_round=1 guard_events=8 guard_nonzero=7
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=139 guard_nonzero=114
+DONE
+ENGINE EXIT vs05_p5 flip thr=0: 0
+=== vs05_p5 flip thr=50 ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v5 build_commit=4c7b92e5522238403327e57c500950bbe1497b3c engine=4.7.1-stable (official) level=2 terrain=res://prototypes/route-c-sweep-2026-12-03/flip/vs05_terrain_flip.txt roster=res://prototypes/route-c-sweep-2026-12-03/flip/vs05_p5_flip.txt affinity=res://assets/data/affinity/vs05_affinity_links.txt max_rounds=12 cards=res://assets/data/cards/vs05_cards.txt heal_thr=50
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=0 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=ignore v=0 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=-0.800 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=7,16,15,3 first_round=1 guard_events=13 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=use v=0 round=4 card=card_14 recipient=4 recipient_hp=11->16 hp_changes=4:11->16 cost_kind=NONE cost_amount=0 relation=0
+HEALSUM arm=use v=0 plays=1 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=0 outcome=VICTORY rounds=7 neardeath=1 phi_avg=8.857 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=30,19,10,1,16 first_round=1 guard_events=10 guard_nonzero=10
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=1 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=ignore v=1 outcome=VICTORY rounds=6 neardeath=0 phi_avg=2.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=14,16,15,10,15 first_round=1 guard_events=8 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=use v=1 round=5 card=card_25 recipient=3 recipient_hp=9->14 hp_changes=3:9->14 cost_kind=NONE cost_amount=0 relation=0
+HEALSUM arm=use v=1 plays=1 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=1 outcome=VICTORY rounds=6 neardeath=0 phi_avg=9.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=30,26,14,10,20 first_round=1 guard_events=6 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=2 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=ignore v=2 outcome=VICTORY rounds=5 neardeath=1 phi_avg=-0.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=15,9,14,19,9 first_round=1 guard_events=10 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=2 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=2 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=10.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=16,26,22,19 first_round=1 guard_events=9 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=3 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=3 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=-1.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=9,22,26,17 first_round=1 guard_events=9 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=3 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=3 outcome=VICTORY rounds=6 neardeath=1 phi_avg=8.333 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=17,6,22,17,30 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=4 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=4 outcome=VICTORY rounds=7 neardeath=0 phi_avg=0.286 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=14,26,22,10,12 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=use v=4 round=6 card=card_25 recipient=3 recipient_hp=10->15 hp_changes=3:10->15 cost_kind=NONE cost_amount=0 relation=0
+HEALSUM arm=use v=4 plays=1 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=use v=4 outcome=DEFEAT rounds=7 neardeath=5 phi_avg=5.143 raw_outcome=DEFEAT aborted=false reason= phi_samples=7 final_hp=14,26,15,10 first_round=1 guard_events=12 guard_nonzero=9
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=5 plays=0 rounds_heal_in_hand=7 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=ignore v=5 outcome=VICTORY rounds=7 neardeath=1 phi_avg=0.571 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=14,7,13,17,30 first_round=1 guard_events=6 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=5 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=5 outcome=VICTORY rounds=6 neardeath=0 phi_avg=4.333 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=22,26,15,26,12 first_round=1 guard_events=5 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=6 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=6 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=0.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=23,26,9,16 first_round=1 guard_events=9 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=6 plays=0 rounds_heal_in_hand=7 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=use v=6 outcome=VICTORY rounds=7 neardeath=2 phi_avg=8.286 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=16,26,3,3,30 first_round=1 guard_events=9 guard_nonzero=9
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=7 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=ignore v=7 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=-0.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=15,26,26,7 first_round=1 guard_events=9 guard_nonzero=9
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=7 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=7 outcome=VICTORY rounds=6 neardeath=1 phi_avg=8.333 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=21,13,15,1,30 first_round=1 guard_events=8 guard_nonzero=7
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=137 guard_nonzero=112
+DONE
+ENGINE EXIT vs05_p5 flip thr=50: 0
+=== vs05_p7 orig thr=0 ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v5 build_commit=4c7b92e5522238403327e57c500950bbe1497b3c engine=4.7.1-stable (official) level=2 terrain=res://assets/data/levels/vs05_terrain.txt roster=res://prototypes/route-c-sweep-2026-12-03/rosters/vs05_p7.txt affinity=res://assets/data/affinity/vs05_affinity_links.txt max_rounds=12 cards=res://assets/data/cards/vs05_cards.txt heal_thr=0
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=0 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=0 outcome=DEFEAT rounds=3 neardeath=5 phi_avg=4.667 raw_outcome=DEFEAT aborted=false reason= phi_samples=3 final_hp=16,22,26,30 first_round=1 guard_events=5 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=0 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=0 outcome=VICTORY rounds=5 neardeath=0 phi_avg=7.600 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=11,10,15,19,18 first_round=1 guard_events=9 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=1 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=1 outcome=VICTORY rounds=5 neardeath=1 phi_avg=3.200 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=7,26,22,17,20 first_round=1 guard_events=7 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=1 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=1 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=5.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=26,13,22,25 first_round=1 guard_events=7 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=2 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=2 outcome=DEFEAT rounds=3 neardeath=5 phi_avg=2.667 raw_outcome=DEFEAT aborted=false reason= phi_samples=3 final_hp=26,16,26,22 first_round=1 guard_events=6 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=2 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=2 outcome=VICTORY rounds=5 neardeath=1 phi_avg=10.000 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,13,22,4,20 first_round=1 guard_events=7 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=3 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=3 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=2.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=10,15,26,22 first_round=1 guard_events=8 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=3 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=3 outcome=VICTORY rounds=5 neardeath=0 phi_avg=6.000 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,19,15,11,22 first_round=1 guard_events=5 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=4 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=4 outcome=VICTORY rounds=8 neardeath=3 phi_avg=2.000 raw_outcome=VICTORY aborted=false reason= phi_samples=8 final_hp=18,17,7,4,9 first_round=1 guard_events=11 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=4 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=4 outcome=VICTORY rounds=6 neardeath=1 phi_avg=5.333 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=5,19,15,26,14 first_round=1 guard_events=9 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=5 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=5 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=1.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=16,22,26,11 first_round=1 guard_events=8 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=5 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=5 outcome=VICTORY rounds=7 neardeath=1 phi_avg=3.429 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=23,26,4,10,25 first_round=1 guard_events=7 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=6 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=6 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=3.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=10,22,26,22 first_round=1 guard_events=7 guard_nonzero=3
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=6 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=6 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=8.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=26,17,22,22 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=7 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=7 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=3.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=21,22,17,22 first_round=1 guard_events=7 guard_nonzero=3
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=7 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=7 outcome=VICTORY rounds=7 neardeath=2 phi_avg=4.286 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=2,7,9,18,14 first_round=1 guard_events=11 guard_nonzero=9
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=121 guard_nonzero=91
+DONE
+ENGINE EXIT vs05_p7 orig thr=0: 0
+=== vs05_p7 orig thr=50 ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v5 build_commit=4c7b92e5522238403327e57c500950bbe1497b3c engine=4.7.1-stable (official) level=2 terrain=res://assets/data/levels/vs05_terrain.txt roster=res://prototypes/route-c-sweep-2026-12-03/rosters/vs05_p7.txt affinity=res://assets/data/affinity/vs05_affinity_links.txt max_rounds=12 cards=res://assets/data/cards/vs05_cards.txt heal_thr=50
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=0 plays=0 rounds_heal_in_hand=3 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=ignore v=0 outcome=DEFEAT rounds=3 neardeath=5 phi_avg=4.667 raw_outcome=DEFEAT aborted=false reason= phi_samples=3 final_hp=16,22,26,30 first_round=1 guard_events=5 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=0 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=0 outcome=VICTORY rounds=5 neardeath=0 phi_avg=7.600 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=11,10,15,19,18 first_round=1 guard_events=9 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=1 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=1 outcome=VICTORY rounds=5 neardeath=1 phi_avg=3.200 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=7,26,22,17,20 first_round=1 guard_events=7 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=1 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=use v=1 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=5.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=26,13,22,25 first_round=1 guard_events=7 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=ignore v=2 round=3 card=card_23 recipient=1 recipient_hp=7->19 hp_changes=1:7->19 cost_kind=WEAR cost_amount=1 relation=1
+HEALSUM arm=ignore v=2 plays=1 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=ignore v=2 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=2.400 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=11,7,19,15 first_round=1 guard_events=13 guard_nonzero=13
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=2 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=2 outcome=VICTORY rounds=5 neardeath=1 phi_avg=10.000 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,13,22,4,20 first_round=1 guard_events=7 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=3 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=3 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=2.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=10,15,26,22 first_round=1 guard_events=8 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=3 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=3 outcome=VICTORY rounds=5 neardeath=0 phi_avg=6.000 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,19,15,11,22 first_round=1 guard_events=5 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=4 plays=0 rounds_heal_in_hand=7 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=ignore v=4 outcome=VICTORY rounds=8 neardeath=3 phi_avg=2.000 raw_outcome=VICTORY aborted=false reason= phi_samples=8 final_hp=18,17,7,4,9 first_round=1 guard_events=11 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=4 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=4 outcome=VICTORY rounds=6 neardeath=1 phi_avg=5.333 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=5,19,15,26,14 first_round=1 guard_events=9 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=5 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=5 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=1.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=16,22,26,11 first_round=1 guard_events=8 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=5 plays=0 rounds_heal_in_hand=7 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=5 outcome=VICTORY rounds=7 neardeath=1 phi_avg=3.429 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=23,26,4,10,25 first_round=1 guard_events=7 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=6 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=ignore v=6 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=3.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=10,22,26,22 first_round=1 guard_events=7 guard_nonzero=3
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=6 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=use v=6 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=8.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=26,17,22,22 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=7 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=7 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=3.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=21,22,17,22 first_round=1 guard_events=7 guard_nonzero=3
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=use v=7 round=4 card=card_23 recipient=1 recipient_hp=15->27 hp_changes=1:15->27 cost_kind=WEAR cost_amount=1 relation=1
+HEALSUM arm=use v=7 plays=1 rounds_heal_in_hand=7 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=use v=7 outcome=VICTORY rounds=7 neardeath=1 phi_avg=4.286 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=14,7,9,18,14 first_round=1 guard_events=11 guard_nonzero=9
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=128 guard_nonzero=98
+DONE
+ENGINE EXIT vs05_p7 orig thr=50: 0
+=== vs05_p7 flip thr=0 ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v5 build_commit=4c7b92e5522238403327e57c500950bbe1497b3c engine=4.7.1-stable (official) level=2 terrain=res://prototypes/route-c-sweep-2026-12-03/flip/vs05_terrain_flip.txt roster=res://prototypes/route-c-sweep-2026-12-03/flip/vs05_p7_flip.txt affinity=res://assets/data/affinity/vs05_affinity_links.txt max_rounds=12 cards=res://assets/data/cards/vs05_cards.txt heal_thr=0
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=0 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=0 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=-0.800 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=7,16,15,3 first_round=1 guard_events=13 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=0 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=0 outcome=VICTORY rounds=8 neardeath=2 phi_avg=9.000 raw_outcome=VICTORY aborted=false reason= phi_samples=8 final_hp=30,13,10,3,6 first_round=1 guard_events=12 guard_nonzero=12
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=1 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=1 outcome=VICTORY rounds=6 neardeath=0 phi_avg=2.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=14,16,15,10,15 first_round=1 guard_events=8 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=1 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=1 outcome=VICTORY rounds=6 neardeath=2 phi_avg=8.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=30,26,22,3,8 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=2 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=2 outcome=VICTORY rounds=5 neardeath=1 phi_avg=-0.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=15,9,14,19,9 first_round=1 guard_events=10 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=2 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=2 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=10.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=16,26,22,19 first_round=1 guard_events=9 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=3 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=3 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=-1.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=9,22,26,17 first_round=1 guard_events=9 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=3 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=3 outcome=VICTORY rounds=6 neardeath=1 phi_avg=8.333 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=17,6,22,17,30 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=4 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=4 outcome=VICTORY rounds=7 neardeath=0 phi_avg=0.286 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=14,26,22,10,12 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=4 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=4 outcome=DEFEAT rounds=7 neardeath=5 phi_avg=5.143 raw_outcome=DEFEAT aborted=false reason= phi_samples=7 final_hp=14,26,10,10 first_round=1 guard_events=12 guard_nonzero=9
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=5 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=5 outcome=VICTORY rounds=7 neardeath=1 phi_avg=0.571 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=14,7,13,17,30 first_round=1 guard_events=6 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=5 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=5 outcome=VICTORY rounds=7 neardeath=0 phi_avg=7.143 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=16,20,8,26,15 first_round=1 guard_events=8 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=6 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=6 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=0.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=23,26,9,16 first_round=1 guard_events=9 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=6 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=6 outcome=VICTORY rounds=7 neardeath=2 phi_avg=8.286 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=16,26,3,3,30 first_round=1 guard_events=9 guard_nonzero=9
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=7 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=7 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=-0.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=15,26,26,7 first_round=1 guard_events=9 guard_nonzero=9
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=7 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=7 outcome=VICTORY rounds=6 neardeath=1 phi_avg=5.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=21,13,9,1,22 first_round=1 guard_events=10 guard_nonzero=9
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=145 guard_nonzero=118
+DONE
+ENGINE EXIT vs05_p7 flip thr=0: 0
+=== vs05_p7 flip thr=50 ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v5 build_commit=4c7b92e5522238403327e57c500950bbe1497b3c engine=4.7.1-stable (official) level=2 terrain=res://prototypes/route-c-sweep-2026-12-03/flip/vs05_terrain_flip.txt roster=res://prototypes/route-c-sweep-2026-12-03/flip/vs05_p7_flip.txt affinity=res://assets/data/affinity/vs05_affinity_links.txt max_rounds=12 cards=res://assets/data/cards/vs05_cards.txt heal_thr=50
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=0 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=ignore v=0 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=-0.800 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=7,16,15,3 first_round=1 guard_events=13 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=use v=0 round=4 card=card_14 recipient=4 recipient_hp=11->16 hp_changes=4:11->16 cost_kind=NONE cost_amount=0 relation=0
+HEALSUM arm=use v=0 plays=1 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=0 outcome=VICTORY rounds=7 neardeath=1 phi_avg=8.857 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=30,19,10,1,16 first_round=1 guard_events=10 guard_nonzero=10
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=1 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=ignore v=1 outcome=VICTORY rounds=6 neardeath=0 phi_avg=2.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=14,16,15,10,15 first_round=1 guard_events=8 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=1 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=1 outcome=VICTORY rounds=6 neardeath=2 phi_avg=8.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=30,26,22,3,8 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=2 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=ignore v=2 outcome=VICTORY rounds=5 neardeath=1 phi_avg=-0.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=15,9,14,19,9 first_round=1 guard_events=10 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=2 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=2 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=10.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=16,26,22,19 first_round=1 guard_events=9 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=3 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=3 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=-1.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=9,22,26,17 first_round=1 guard_events=9 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=3 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=3 outcome=VICTORY rounds=6 neardeath=1 phi_avg=8.333 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=17,6,22,17,30 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=4 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=4 outcome=VICTORY rounds=7 neardeath=0 phi_avg=0.286 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=14,26,22,10,12 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=use v=4 round=6 card=card_25 recipient=3 recipient_hp=10->15 hp_changes=3:10->15 cost_kind=NONE cost_amount=0 relation=0
+HEALSUM arm=use v=4 plays=1 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=use v=4 outcome=DEFEAT rounds=7 neardeath=5 phi_avg=5.143 raw_outcome=DEFEAT aborted=false reason= phi_samples=7 final_hp=14,26,15,10 first_round=1 guard_events=12 guard_nonzero=9
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=5 plays=0 rounds_heal_in_hand=7 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=ignore v=5 outcome=VICTORY rounds=7 neardeath=1 phi_avg=0.571 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=14,7,13,17,30 first_round=1 guard_events=6 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=5 plays=0 rounds_heal_in_hand=7 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=5 outcome=VICTORY rounds=7 neardeath=0 phi_avg=7.143 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=16,20,8,26,15 first_round=1 guard_events=8 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=6 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=6 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=0.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=23,26,9,16 first_round=1 guard_events=9 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=6 plays=0 rounds_heal_in_hand=7 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=use v=6 outcome=VICTORY rounds=7 neardeath=2 phi_avg=8.286 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=16,26,3,3,30 first_round=1 guard_events=9 guard_nonzero=9
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=7 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=ignore v=7 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=-0.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=15,26,26,7 first_round=1 guard_events=9 guard_nonzero=9
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=7 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=7 outcome=VICTORY rounds=6 neardeath=1 phi_avg=5.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=21,13,9,1,22 first_round=1 guard_events=10 guard_nonzero=9
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=143 guard_nonzero=116
+DONE
+ENGINE EXIT vs05_p7 flip thr=50: 0
+=== vs05_boss30 orig thr=0 ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v5 build_commit=4c7b92e5522238403327e57c500950bbe1497b3c engine=4.7.1-stable (official) level=2 terrain=res://assets/data/levels/vs05_terrain.txt roster=res://prototypes/route-c-sweep-2026-12-03/rosters/vs05_boss30.txt affinity=res://assets/data/affinity/vs05_affinity_links.txt max_rounds=12 cards=res://assets/data/cards/vs05_cards.txt heal_thr=0
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=0 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=0 outcome=DEFEAT rounds=3 neardeath=5 phi_avg=5.333 raw_outcome=DEFEAT aborted=false reason= phi_samples=3 final_hp=17,22,26,30 first_round=1 guard_events=6 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=0 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=0 outcome=VICTORY rounds=6 neardeath=2 phi_avg=8.333 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=27,7,10,26,2 first_round=1 guard_events=10 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=1 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=1 outcome=VICTORY rounds=5 neardeath=0 phi_avg=3.200 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=17,26,9,11,15 first_round=1 guard_events=9 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=1 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=1 outcome=VICTORY rounds=5 neardeath=0 phi_avg=7.600 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,15,16,10,18 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=2 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=2 outcome=DEFEAT rounds=3 neardeath=5 phi_avg=3.333 raw_outcome=DEFEAT aborted=false reason= phi_samples=3 final_hp=26,22,26,30 first_round=1 guard_events=5 guard_nonzero=3
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=2 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=2 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=10.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=30,21,7,17 first_round=1 guard_events=9 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=3 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=3 outcome=VICTORY rounds=6 neardeath=2 phi_avg=1.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=2,1,14,17,14 first_round=1 guard_events=12 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=3 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=3 outcome=VICTORY rounds=5 neardeath=0 phi_avg=6.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,18,8,13,17 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=4 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=4 outcome=VICTORY rounds=8 neardeath=1 phi_avg=5.250 raw_outcome=VICTORY aborted=false reason= phi_samples=8 final_hp=16,21,16,12,9 first_round=1 guard_events=10 guard_nonzero=9
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=4 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=4 outcome=VICTORY rounds=8 neardeath=1 phi_avg=6.500 raw_outcome=VICTORY aborted=false reason= phi_samples=8 final_hp=2,20,10,26,20 first_round=1 guard_events=11 guard_nonzero=10
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=5 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=5 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=0.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=17,22,26,11 first_round=1 guard_events=9 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=5 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=5 outcome=VICTORY rounds=7 neardeath=0 phi_avg=3.429 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=23,21,16,11,18 first_round=1 guard_events=7 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=6 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=6 outcome=DEFEAT rounds=6 neardeath=5 phi_avg=3.333 raw_outcome=DEFEAT aborted=false reason= phi_samples=6 final_hp=10,13,26,5 first_round=1 guard_events=13 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=6 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=6 outcome=VICTORY rounds=6 neardeath=0 phi_avg=7.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=13,26,16,13,20 first_round=1 guard_events=8 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=7 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=7 outcome=VICTORY rounds=7 neardeath=1 phi_avg=1.143 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=2,10,22,9,15 first_round=1 guard_events=11 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=7 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=7 outcome=VICTORY rounds=7 neardeath=1 phi_avg=7.714 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=23,26,16,19,9 first_round=1 guard_events=7 guard_nonzero=6
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=141 guard_nonzero=99
+DONE
+ENGINE EXIT vs05_boss30 orig thr=0: 0
+=== vs05_boss30 orig thr=50 ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v5 build_commit=4c7b92e5522238403327e57c500950bbe1497b3c engine=4.7.1-stable (official) level=2 terrain=res://assets/data/levels/vs05_terrain.txt roster=res://prototypes/route-c-sweep-2026-12-03/rosters/vs05_boss30.txt affinity=res://assets/data/affinity/vs05_affinity_links.txt max_rounds=12 cards=res://assets/data/cards/vs05_cards.txt heal_thr=50
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=0 plays=0 rounds_heal_in_hand=3 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=ignore v=0 outcome=DEFEAT rounds=3 neardeath=5 phi_avg=5.333 raw_outcome=DEFEAT aborted=false reason= phi_samples=3 final_hp=17,22,26,30 first_round=1 guard_events=6 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=0 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=0 outcome=VICTORY rounds=6 neardeath=2 phi_avg=8.333 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=27,7,10,26,2 first_round=1 guard_events=10 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=1 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=1 outcome=VICTORY rounds=5 neardeath=0 phi_avg=3.200 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=17,26,9,11,15 first_round=1 guard_events=9 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=1 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=use v=1 outcome=VICTORY rounds=5 neardeath=0 phi_avg=7.600 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,15,16,10,18 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=ignore v=2 round=3 card=card_23 recipient=1 recipient_hp=10->22 hp_changes=1:10->22 cost_kind=WEAR cost_amount=1 relation=1
+HEALSUM arm=ignore v=2 plays=1 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=ignore v=2 outcome=VICTORY rounds=6 neardeath=1 phi_avg=3.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=3,26,16,20,23 first_round=1 guard_events=9 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=use v=2 round=4 card=card_14 recipient=4 recipient_hp=7->12 hp_changes=4:7->12 cost_kind=NONE cost_amount=0 relation=0
+HEALSUM arm=use v=2 plays=1 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=2 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=10.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=30,21,12,17 first_round=1 guard_events=9 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=3 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=ignore v=3 outcome=VICTORY rounds=6 neardeath=2 phi_avg=1.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=2,1,14,17,14 first_round=1 guard_events=12 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=3 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=3 outcome=VICTORY rounds=5 neardeath=0 phi_avg=6.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,18,8,13,17 first_round=1 guard_events=7 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=4 plays=0 rounds_heal_in_hand=7 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=ignore v=4 outcome=VICTORY rounds=8 neardeath=1 phi_avg=5.250 raw_outcome=VICTORY aborted=false reason= phi_samples=8 final_hp=16,21,16,12,9 first_round=1 guard_events=10 guard_nonzero=9
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=4 plays=0 rounds_heal_in_hand=7 rounds_heal_in_hand_and_unit_le_thr=5
+RESULT arm=use v=4 outcome=VICTORY rounds=8 neardeath=1 phi_avg=6.500 raw_outcome=VICTORY aborted=false reason= phi_samples=8 final_hp=2,20,10,26,20 first_round=1 guard_events=11 guard_nonzero=10
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=5 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=ignore v=5 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=0.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=17,22,26,11 first_round=1 guard_events=9 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=use v=5 round=7 card=card_25 recipient=4 recipient_hp=11->16 hp_changes=4:11->16 cost_kind=NONE cost_amount=0 relation=0
+HEALSUM arm=use v=5 plays=1 rounds_heal_in_hand=7 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=5 outcome=VICTORY rounds=7 neardeath=0 phi_avg=3.429 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=23,21,16,16,18 first_round=1 guard_events=7 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=6 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=ignore v=6 outcome=DEFEAT rounds=6 neardeath=5 phi_avg=3.333 raw_outcome=DEFEAT aborted=false reason= phi_samples=6 final_hp=10,13,26,5 first_round=1 guard_events=13 guard_nonzero=4
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=6 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=6 outcome=VICTORY rounds=6 neardeath=0 phi_avg=7.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=13,26,16,13,20 first_round=1 guard_events=8 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=7 plays=0 rounds_heal_in_hand=7 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=ignore v=7 outcome=VICTORY rounds=7 neardeath=1 phi_avg=1.143 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=2,10,22,9,15 first_round=1 guard_events=11 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=7 plays=0 rounds_heal_in_hand=7 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=7 outcome=VICTORY rounds=7 neardeath=1 phi_avg=7.714 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=23,26,16,19,9 first_round=1 guard_events=7 guard_nonzero=6
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=145 guard_nonzero=102
+DONE
+ENGINE EXIT vs05_boss30 orig thr=50: 0
+=== vs05_boss30 flip thr=0 ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v5 build_commit=4c7b92e5522238403327e57c500950bbe1497b3c engine=4.7.1-stable (official) level=2 terrain=res://prototypes/route-c-sweep-2026-12-03/flip/vs05_terrain_flip.txt roster=res://prototypes/route-c-sweep-2026-12-03/flip/vs05_boss30_flip.txt affinity=res://assets/data/affinity/vs05_affinity_links.txt max_rounds=12 cards=res://assets/data/cards/vs05_cards.txt heal_thr=0
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=0 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=0 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=0.400 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=3,26,11,1 first_round=1 guard_events=14 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=0 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=0 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=10.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=30,26,16,26 first_round=1 guard_events=7 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=1 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=1 outcome=VICTORY rounds=6 neardeath=2 phi_avg=1.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=17,26,10,4,10 first_round=1 guard_events=10 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=1 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=1 outcome=VICTORY rounds=6 neardeath=1 phi_avg=7.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=30,26,11,3,22 first_round=1 guard_events=7 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=2 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=2 outcome=VICTORY rounds=7 neardeath=3 phi_avg=-1.143 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=6,17,6,16,1 first_round=1 guard_events=13 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=2 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=2 outcome=VICTORY rounds=6 neardeath=1 phi_avg=10.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=30,15,5,10,14 first_round=1 guard_events=11 guard_nonzero=11
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=3 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=3 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=-0.400 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=18,2,26,13 first_round=1 guard_events=11 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=3 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=3 outcome=VICTORY rounds=5 neardeath=0 phi_avg=8.000 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=16,20,17,18,15 first_round=1 guard_events=9 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=4 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=4 outcome=DEFEAT rounds=6 neardeath=5 phi_avg=-2.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=6 final_hp=23,22,26,2 first_round=1 guard_events=11 guard_nonzero=10
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=4 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=4 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=8.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=30,20,11,20 first_round=1 guard_events=10 guard_nonzero=9
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=5 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=5 outcome=VICTORY rounds=7 neardeath=1 phi_avg=1.143 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=23,15,14,5,11 first_round=1 guard_events=9 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=5 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=5 outcome=VICTORY rounds=7 neardeath=1 phi_avg=9.143 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=30,20,14,17,10 first_round=1 guard_events=7 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=6 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=6 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=-1.200 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=23,26,4,19 first_round=1 guard_events=10 guard_nonzero=10
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=6 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=6 outcome=VICTORY rounds=7 neardeath=2 phi_avg=8.000 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=20,26,22,7,8 first_round=1 guard_events=10 guard_nonzero=10
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=7 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=7 outcome=VICTORY rounds=6 neardeath=2 phi_avg=-0.333 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=19,3,22,17,9 first_round=1 guard_events=10 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=7 plays=0 rounds_heal_in_hand=0 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=7 outcome=DEFEAT rounds=6 neardeath=5 phi_avg=4.667 raw_outcome=DEFEAT aborted=false reason= phi_samples=6 final_hp=11,16,18,27 first_round=1 guard_events=11 guard_nonzero=10
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=160 guard_nonzero=126
+DONE
+ENGINE EXIT vs05_boss30 flip thr=0: 0
+=== vs05_boss30 flip thr=50 ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v5 build_commit=4c7b92e5522238403327e57c500950bbe1497b3c engine=4.7.1-stable (official) level=2 terrain=res://prototypes/route-c-sweep-2026-12-03/flip/vs05_terrain_flip.txt roster=res://prototypes/route-c-sweep-2026-12-03/flip/vs05_boss30_flip.txt affinity=res://assets/data/affinity/vs05_affinity_links.txt max_rounds=12 cards=res://assets/data/cards/vs05_cards.txt heal_thr=50
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=ignore v=0 round=5 card=card_14 recipient=3 recipient_hp=5->10 hp_changes=3:5->10 cost_kind=NONE cost_amount=0 relation=0
+HEALPLAY arm=ignore v=0 round=8 card=card_25 recipient=4 recipient_hp=4->9 hp_changes=4:4->9 cost_kind=NONE cost_amount=0 relation=0
+HEALSUM arm=ignore v=0 plays=2 rounds_heal_in_hand=8 rounds_heal_in_hand_and_unit_le_thr=6
+RESULT arm=ignore v=0 outcome=VICTORY rounds=8 neardeath=4 phi_avg=-0.250 raw_outcome=VICTORY aborted=false reason= phi_samples=8 final_hp=3,17,2,9,1 first_round=1 guard_events=16 guard_nonzero=9
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=0 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=use v=0 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=10.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=30,26,16,26 first_round=1 guard_events=7 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=1 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=ignore v=1 outcome=VICTORY rounds=6 neardeath=2 phi_avg=1.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=17,26,10,4,10 first_round=1 guard_events=10 guard_nonzero=6
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=1 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=1 outcome=VICTORY rounds=6 neardeath=1 phi_avg=7.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=30,26,11,3,22 first_round=1 guard_events=7 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=2 plays=0 rounds_heal_in_hand=7 rounds_heal_in_hand_and_unit_le_thr=5
+RESULT arm=ignore v=2 outcome=VICTORY rounds=7 neardeath=3 phi_avg=-1.143 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=6,17,6,16,1 first_round=1 guard_events=13 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=use v=2 round=3 card=card_14 recipient=3 recipient_hp=11->16 hp_changes=3:11->16 cost_kind=NONE cost_amount=0 relation=0
+HEALSUM arm=use v=2 plays=1 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=use v=2 outcome=VICTORY rounds=6 neardeath=0 phi_avg=10.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=30,15,10,10,14 first_round=1 guard_events=11 guard_nonzero=11
+DECKSRC default_deck resolved cards=12
+HEALPLAY arm=ignore v=3 round=5 card=card_25 recipient=3 recipient_hp=6->11 hp_changes=3:6->11 cost_kind=NONE cost_amount=0 relation=0
+HEALPLAY arm=ignore v=3 round=5 card=card_14 recipient=3 recipient_hp=11->16 hp_changes=3:11->16 cost_kind=NONE cost_amount=0 relation=0
+HEALSUM arm=ignore v=3 plays=2 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=ignore v=3 outcome=VICTORY rounds=6 neardeath=2 phi_avg=0.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=18,2,8,26,13 first_round=1 guard_events=11 guard_nonzero=7
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=3 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=use v=3 outcome=VICTORY rounds=5 neardeath=0 phi_avg=8.000 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=16,20,17,18,15 first_round=1 guard_events=9 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=4 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=4 outcome=DEFEAT rounds=6 neardeath=5 phi_avg=-2.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=6 final_hp=23,22,26,2 first_round=1 guard_events=11 guard_nonzero=10
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=4 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=4 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=8.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=30,20,11,20 first_round=1 guard_events=10 guard_nonzero=9
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=5 plays=0 rounds_heal_in_hand=7 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=ignore v=5 outcome=VICTORY rounds=7 neardeath=1 phi_avg=1.143 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=23,15,14,5,11 first_round=1 guard_events=9 guard_nonzero=8
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=5 plays=0 rounds_heal_in_hand=7 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=use v=5 outcome=VICTORY rounds=7 neardeath=1 phi_avg=9.143 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=30,20,14,17,10 first_round=1 guard_events=7 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=6 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=ignore v=6 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=-1.200 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=23,26,4,19 first_round=1 guard_events=10 guard_nonzero=10
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=6 plays=0 rounds_heal_in_hand=7 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=use v=6 outcome=VICTORY rounds=7 neardeath=2 phi_avg=8.000 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=20,26,22,7,8 first_round=1 guard_events=10 guard_nonzero=10
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=ignore v=7 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=ignore v=7 outcome=VICTORY rounds=6 neardeath=2 phi_avg=-0.333 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=19,3,22,17,9 first_round=1 guard_events=10 guard_nonzero=5
+DECKSRC default_deck resolved cards=12
+HEALSUM arm=use v=7 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=7 outcome=DEFEAT rounds=6 neardeath=5 phi_avg=4.667 raw_outcome=DEFEAT aborted=false reason= phi_samples=6 final_hp=11,16,18,27 first_round=1 guard_events=11 guard_nonzero=10
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=162 guard_nonzero=127
+DONE
+ENGINE EXIT vs05_boss30 flip thr=50: 0
+ALLDONE
