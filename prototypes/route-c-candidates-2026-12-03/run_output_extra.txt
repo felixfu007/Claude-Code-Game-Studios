@@ -1,0 +1,141 @@
+=== vs05 A_noboss ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v4 build_commit=565679b559d4a4120425b155438406d155f2dd69 engine=4.7.1-stable (official) level=2 terrain=res://assets/data/levels/vs05_terrain.txt roster=res://prototypes/route-c-candidates-2026-12-03/rosters/vs05_A_noboss.txt affinity=res://assets/data/affinity/vs05_affinity_links.txt max_rounds=12
+RESULT arm=ignore v=0 outcome=DEFEAT rounds=3 neardeath=5 phi_avg=3.333 raw_outcome=DEFEAT aborted=false reason= phi_samples=3 final_hp=15,22,26,30 first_round=1 guard_events=5 guard_nonzero=5
+RESULT arm=use v=0 outcome=VICTORY rounds=5 neardeath=2 phi_avg=7.600 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=8,8,14,18,16 first_round=1 guard_events=9 guard_nonzero=8
+RESULT arm=ignore v=1 outcome=VICTORY rounds=5 neardeath=1 phi_avg=3.200 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=3,26,22,16,18 first_round=1 guard_events=7 guard_nonzero=4
+RESULT arm=use v=1 outcome=VICTORY rounds=6 neardeath=1 phi_avg=6.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=9,11,22,17,24 first_round=1 guard_events=7 guard_nonzero=6
+RESULT arm=ignore v=2 outcome=DEFEAT rounds=3 neardeath=5 phi_avg=2.667 raw_outcome=DEFEAT aborted=false reason= phi_samples=3 final_hp=26,22,26,21 first_round=1 guard_events=5 guard_nonzero=5
+RESULT arm=use v=2 outcome=VICTORY rounds=5 neardeath=3 phi_avg=8.400 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=8,26,22,1,10 first_round=1 guard_events=9 guard_nonzero=8
+RESULT arm=ignore v=3 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=1.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=5,22,26,15 first_round=1 guard_events=8 guard_nonzero=4
+RESULT arm=use v=3 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=6.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=14,22,26,21 first_round=1 guard_events=7 guard_nonzero=4
+RESULT arm=ignore v=4 outcome=DEFEAT rounds=7 neardeath=5 phi_avg=2.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=7 final_hp=16,16,5,6 first_round=1 guard_events=11 guard_nonzero=5
+RESULT arm=use v=4 outcome=VICTORY rounds=6 neardeath=2 phi_avg=4.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=1,8,14,26,16 first_round=1 guard_events=9 guard_nonzero=7
+RESULT arm=ignore v=5 outcome=DEFEAT rounds=3 neardeath=5 phi_avg=1.333 raw_outcome=DEFEAT aborted=false reason= phi_samples=3 final_hp=15,22,26,30 first_round=1 guard_events=5 guard_nonzero=5
+RESULT arm=use v=5 outcome=VICTORY rounds=7 neardeath=1 phi_avg=3.714 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=13,15,6,17,19 first_round=1 guard_events=8 guard_nonzero=8
+RESULT arm=ignore v=6 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=3.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=7,22,26,21 first_round=1 guard_events=7 guard_nonzero=3
+RESULT arm=use v=6 outcome=DEFEAT rounds=3 neardeath=5 phi_avg=8.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=3 final_hp=25,26,22,21 first_round=1 guard_events=5 guard_nonzero=5
+RESULT arm=ignore v=7 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=1.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=30,22,16,21 first_round=1 guard_events=5 guard_nonzero=2
+RESULT arm=use v=7 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=5.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=24,14,26,21 first_round=1 guard_events=6 guard_nonzero=6
+SIGSUM arm=ignore distinct=7 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=113 guard_nonzero=85
+DONE
+ENGINE EXIT vs05 A_noboss: 0
+=== vs05 B_noboss ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v4 build_commit=565679b559d4a4120425b155438406d155f2dd69 engine=4.7.1-stable (official) level=2 terrain=res://assets/data/levels/vs05_terrain.txt roster=res://prototypes/route-c-candidates-2026-12-03/rosters/vs05_B_noboss.txt affinity=res://assets/data/affinity/vs05_affinity_links.txt max_rounds=12
+RESULT arm=ignore v=0 outcome=DEFEAT rounds=3 neardeath=5 phi_avg=3.333 raw_outcome=DEFEAT aborted=false reason= phi_samples=3 final_hp=14,22,26,30 first_round=1 guard_events=5 guard_nonzero=5
+RESULT arm=use v=0 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=7.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=17,4,7,12 first_round=1 guard_events=11 guard_nonzero=9
+RESULT arm=ignore v=1 outcome=DEFEAT rounds=3 neardeath=5 phi_avg=3.333 raw_outcome=DEFEAT aborted=false reason= phi_samples=3 final_hp=26,22,15,30 first_round=1 guard_events=5 guard_nonzero=2
+RESULT arm=use v=1 outcome=VICTORY rounds=7 neardeath=2 phi_avg=8.000 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=6,9,13,16,6 first_round=1 guard_events=10 guard_nonzero=8
+RESULT arm=ignore v=2 outcome=DEFEAT rounds=3 neardeath=5 phi_avg=1.333 raw_outcome=DEFEAT aborted=false reason= phi_samples=3 final_hp=26,22,26,20 first_round=1 guard_events=5 guard_nonzero=5
+RESULT arm=use v=2 outcome=VICTORY rounds=7 neardeath=4 phi_avg=9.143 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=21,2,4,7,3 first_round=1 guard_events=11 guard_nonzero=7
+RESULT arm=ignore v=3 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=0.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=4,22,26,10 first_round=1 guard_events=8 guard_nonzero=5
+RESULT arm=use v=3 outcome=VICTORY rounds=6 neardeath=2 phi_avg=5.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=2,3,12,26,13 first_round=1 guard_events=8 guard_nonzero=7
+RESULT arm=ignore v=4 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=1.600 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=14,5,26,13 first_round=1 guard_events=9 guard_nonzero=2
+RESULT arm=use v=4 outcome=DEFEAT rounds=3 neardeath=5 phi_avg=5.333 raw_outcome=DEFEAT aborted=false reason= phi_samples=3 final_hp=24,13,26,30 first_round=1 guard_events=5 guard_nonzero=5
+RESULT arm=ignore v=5 outcome=DEFEAT rounds=3 neardeath=5 phi_avg=1.333 raw_outcome=DEFEAT aborted=false reason= phi_samples=3 final_hp=14,22,26,30 first_round=1 guard_events=5 guard_nonzero=5
+RESULT arm=use v=5 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=4.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=26,22,26,13 first_round=1 guard_events=6 guard_nonzero=6
+RESULT arm=ignore v=6 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=4.400 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=7,3,26,10 first_round=1 guard_events=10 guard_nonzero=8
+RESULT arm=use v=6 outcome=DEFEAT rounds=3 neardeath=5 phi_avg=8.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=3 final_hp=24,26,22,20 first_round=1 guard_events=5 guard_nonzero=5
+RESULT arm=ignore v=7 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=1.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=30,22,15,20 first_round=1 guard_events=5 guard_nonzero=2
+RESULT arm=use v=7 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=5.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=23,13,26,20 first_round=1 guard_events=6 guard_nonzero=6
+SIGSUM arm=ignore distinct=7 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=114 guard_nonzero=87
+DONE
+ENGINE EXIT vs05 B_noboss: 0
+=== vs05 A_boss_ETRACE(variant0,use) ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v4 build_commit=565679b559d4a4120425b155438406d155f2dd69 engine=4.7.1-stable (official) level=2 terrain=res://assets/data/levels/vs05_terrain.txt roster=res://prototypes/route-c-candidates-2026-12-03/rosters/vs05_A.txt affinity=res://assets/data/affinity/vs05_affinity_links.txt max_rounds=12
+ETRACE arm=use v=0 round=1 unit=6 at=(8, 1) move_to=(5, 1) attack=-1 hp=26
+ETRACE arm=use v=0 round=1 unit=7 at=(9, 2) move_to=(6, 1) attack=-1 hp=22
+ETRACE arm=use v=0 round=1 unit=8 at=(10, 2) move_to=(8, 3) attack=-1 hp=20
+ETRACE arm=use v=0 round=1 unit=9 at=(9, 3) move_to=(7, 1) attack=-1 hp=25
+ETRACE arm=use v=0 round=1 unit=10 at=(8, 4) move_to=(5, 4) attack=-1 hp=27
+ETRACE arm=use v=0 round=1 unit=11 at=(10, 3) move_to=(7, 4) attack=-1 hp=36
+ETRACE arm=use v=0 round=1 unit=6 at=(5, 1) move_to=<null> attack=-1 hp=26
+ETRACE arm=use v=0 round=1 unit=7 at=(6, 1) move_to=<null> attack=-1 hp=22
+ETRACE arm=use v=0 round=1 unit=8 at=(8, 3) move_to=<null> attack=-1 hp=20
+ETRACE arm=use v=0 round=1 unit=9 at=(7, 1) move_to=<null> attack=-1 hp=25
+ETRACE arm=use v=0 round=1 unit=10 at=(5, 4) move_to=<null> attack=-1 hp=27
+ETRACE arm=use v=0 round=1 unit=11 at=(7, 4) move_to=<null> attack=-1 hp=36
+ETRACE arm=use v=0 round=2 unit=6 at=(5, 1) move_to=(3, 0) attack=2 hp=11
+ETRACE arm=use v=0 round=2 unit=7 at=(6, 1) move_to=(4, 1) attack=1 hp=22
+ETRACE arm=use v=0 round=2 unit=8 at=(8, 3) move_to=(7, 3) attack=5 hp=20
+ETRACE arm=use v=0 round=2 unit=9 at=(7, 1) move_to=(5, 1) attack=-1 hp=25
+ETRACE arm=use v=0 round=2 unit=10 at=(5, 4) move_to=(4, 3) attack=3 hp=18
+ETRACE arm=use v=0 round=2 unit=11 at=(7, 4) move_to=(5, 4) attack=5 hp=36
+ETRACE arm=use v=0 round=2 unit=9 at=(5, 1) move_to=<null> attack=-1 hp=25
+ETRACE arm=use v=0 round=3 unit=7 at=(4, 1) move_to=(3, 0) attack=2 hp=14
+ETRACE arm=use v=0 round=3 unit=8 at=(7, 3) move_to=(6, 3) attack=-1 hp=20
+ETRACE arm=use v=0 round=3 unit=9 at=(5, 1) move_to=(4, 1) attack=1 hp=25
+ETRACE arm=use v=0 round=3 unit=10 at=(4, 3) move_to=(3, 2) attack=1 hp=3
+ETRACE arm=use v=0 round=3 unit=11 at=(5, 4) move_to=(4, 5) attack=-1 hp=36
+ETRACE arm=use v=0 round=3 unit=8 at=(6, 3) move_to=<null> attack=-1 hp=20
+ETRACE arm=use v=0 round=3 unit=11 at=(4, 5) move_to=<null> attack=-1 hp=36
+ETRACE arm=use v=0 round=4 unit=8 at=(6, 3) move_to=(6, 2) attack=-1 hp=20
+ETRACE arm=use v=0 round=4 unit=9 at=(4, 1) move_to=(4, 0) attack=4 hp=15
+ETRACE arm=use v=0 round=4 unit=11 at=(4, 5) move_to=(3, 5) attack=5 hp=36
+ETRACE arm=use v=0 round=4 unit=8 at=(6, 2) move_to=<null> attack=-1 hp=20
+ETRACE arm=use v=0 round=5 unit=8 at=(6, 2) move_to=(6, 1) attack=4 hp=20
+ETRACE arm=use v=0 round=5 unit=11 at=(3, 5) move_to=(2, 5) attack=2 hp=31
+RESULT arm=use v=0 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=6.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=8,14,9,4 first_round=1 guard_events=12 guard_nonzero=10
+SIGSUM arm=use distinct=1 of 1
+GUARDSUM guard_events=12 guard_nonzero=10
+DONE
+ENGINE EXIT vs05 A_boss_ETRACE(variant0,use): 0
+=== FLIP vs04 base ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v4 build_commit=565679b559d4a4120425b155438406d155f2dd69 engine=4.7.1-stable (official) level=2 terrain=res://prototypes/route-c-candidates-2026-12-03/flip/vs04_terrain_flip.txt roster=res://prototypes/route-c-candidates-2026-12-03/flip/vs04_base_flip.txt affinity=res://assets/data/affinity/vs04_affinity_links.txt max_rounds=12
+RESULT arm=ignore v=0 outcome=VICTORY rounds=4 neardeath=1 phi_avg=3.000 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=23,18,22,17,8 first_round=1 guard_events=7 guard_nonzero=3
+RESULT arm=use v=0 outcome=VICTORY rounds=4 neardeath=1 phi_avg=8.000 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=30,26,10,8,20 first_round=1 guard_events=7 guard_nonzero=6
+RESULT arm=ignore v=1 outcome=VICTORY rounds=4 neardeath=0 phi_avg=3.000 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=30,26,16,19,17 first_round=1 guard_events=5 guard_nonzero=3
+RESULT arm=use v=1 outcome=VICTORY rounds=4 neardeath=0 phi_avg=8.500 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=30,21,22,19,17 first_round=1 guard_events=5 guard_nonzero=4
+RESULT arm=ignore v=2 outcome=VICTORY rounds=5 neardeath=1 phi_avg=0.000 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=8,9,15,26,19 first_round=1 guard_events=9 guard_nonzero=4
+RESULT arm=use v=2 outcome=VICTORY rounds=5 neardeath=1 phi_avg=8.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,21,6,17,23 first_round=1 guard_events=7 guard_nonzero=7
+RESULT arm=ignore v=3 outcome=VICTORY rounds=4 neardeath=1 phi_avg=1.000 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=9,18,22,26,30 first_round=1 guard_events=5 guard_nonzero=0
+RESULT arm=use v=3 outcome=VICTORY rounds=5 neardeath=0 phi_avg=7.600 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,20,16,20,13 first_round=1 guard_events=6 guard_nonzero=3
+RESULT arm=ignore v=4 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=2.800 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=26,26,16,2 first_round=1 guard_events=11 guard_nonzero=6
+RESULT arm=use v=4 outcome=VICTORY rounds=6 neardeath=1 phi_avg=9.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=30,14,16,26,8 first_round=1 guard_events=9 guard_nonzero=8
+RESULT arm=ignore v=5 outcome=VICTORY rounds=6 neardeath=1 phi_avg=2.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=10,26,22,20,14 first_round=1 guard_events=7 guard_nonzero=5
+RESULT arm=use v=5 outcome=VICTORY rounds=5 neardeath=1 phi_avg=5.600 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=9,26,22,26,20 first_round=1 guard_events=6 guard_nonzero=6
+RESULT arm=ignore v=6 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=2.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=26,26,22,26 first_round=1 guard_events=6 guard_nonzero=5
+RESULT arm=use v=6 outcome=VICTORY rounds=6 neardeath=1 phi_avg=9.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=30,20,17,17,7 first_round=1 guard_events=8 guard_nonzero=5
+RESULT arm=ignore v=7 outcome=VICTORY rounds=6 neardeath=0 phi_avg=1.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=24,21,22,26,14 first_round=1 guard_events=5 guard_nonzero=3
+RESULT arm=use v=7 outcome=VICTORY rounds=5 neardeath=0 phi_avg=8.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=26,26,22,13,24 first_round=1 guard_events=4 guard_nonzero=4
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=107 guard_nonzero=72
+DONE
+ENGINE EXIT FLIP vs04 base: 0
+=== FLIP vs04 A ===
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+HEADER tool=protocol2-computer-measure-v4 build_commit=565679b559d4a4120425b155438406d155f2dd69 engine=4.7.1-stable (official) level=2 terrain=res://prototypes/route-c-candidates-2026-12-03/flip/vs04_terrain_flip.txt roster=res://prototypes/route-c-candidates-2026-12-03/flip/vs04_A_flip.txt affinity=res://assets/data/affinity/vs04_affinity_links.txt max_rounds=12
+RESULT arm=ignore v=0 outcome=DEFEAT rounds=3 neardeath=5 phi_avg=2.667 raw_outcome=DEFEAT aborted=false reason= phi_samples=3 final_hp=21,26,22,15 first_round=1 guard_events=6 guard_nonzero=3
+RESULT arm=use v=0 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=6.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=30,26,14,2 first_round=1 guard_events=10 guard_nonzero=10
+RESULT arm=ignore v=1 outcome=VICTORY rounds=6 neardeath=2 phi_avg=3.333 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=14,26,22,8,8 first_round=1 guard_events=8 guard_nonzero=5
+RESULT arm=use v=1 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=5.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=21,18,22,14 first_round=1 guard_events=8 guard_nonzero=8
+RESULT arm=ignore v=2 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=0.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=16,22,26,9 first_round=1 guard_events=8 guard_nonzero=8
+RESULT arm=use v=2 outcome=VICTORY rounds=5 neardeath=0 phi_avg=7.200 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=22,26,15,15,11 first_round=1 guard_events=6 guard_nonzero=5
+RESULT arm=ignore v=3 outcome=VICTORY rounds=5 neardeath=0 phi_avg=1.600 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=14,15,15,17,12 first_round=1 guard_events=7 guard_nonzero=7
+RESULT arm=use v=3 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=7.000 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=24,9,22,30 first_round=1 guard_events=7 guard_nonzero=6
+RESULT arm=ignore v=4 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=3.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=25,26,15,30 first_round=1 guard_events=5 guard_nonzero=5
+RESULT arm=use v=4 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=3.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=22,26,26,24 first_round=1 guard_events=5 guard_nonzero=3
+RESULT arm=ignore v=5 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=1.600 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=23,22,7,22 first_round=1 guard_events=7 guard_nonzero=3
+RESULT arm=use v=5 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=6.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=22,26,22,30 first_round=1 guard_events=4 guard_nonzero=4
+RESULT arm=ignore v=6 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=-0.400 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=30,26,4,26 first_round=1 guard_events=6 guard_nonzero=6
+RESULT arm=use v=6 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=8.800 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=19,26,15,25 first_round=1 guard_events=7 guard_nonzero=7
+RESULT arm=ignore v=7 outcome=DEFEAT rounds=5 neardeath=5 phi_avg=2.400 raw_outcome=DEFEAT aborted=false reason= phi_samples=5 final_hp=22,26,13,30 first_round=1 guard_events=5 guard_nonzero=4
+RESULT arm=use v=7 outcome=DEFEAT rounds=4 neardeath=5 phi_avg=6.500 raw_outcome=DEFEAT aborted=false reason= phi_samples=4 final_hp=17,26,26,30 first_round=1 guard_events=5 guard_nonzero=5
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=104 guard_nonzero=89
+DONE
+ENGINE EXIT FLIP vs04 A: 0
