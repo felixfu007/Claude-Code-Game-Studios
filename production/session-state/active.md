@@ -3,7 +3,7 @@
 <!-- STATUS -->
 Epic: **第一百零八批(2026-12-03,公司)收工。** 提交:009 `0881720`、009 後續 `5a70ea8`、補血卡 story-031 `fe05f68`、營火次數修正 `acf9a1e`、vs05 +5% `b62759d`、文件同步 `bf730e5`、story-032 逐張暗化(見下方第一百零八批節);測試 2790 → 約 2840(全綠)。
 Feature: 🔴 今日裁決 23 項(逐字 `docs/reviews/rulings-2026-12-03.md`):數值承諾先 → 前置驗證(關係有用 38 vs 25/40)→ 管理者指出「無回血=數值互換」→ 關係補血卡入表 + 輸血零代價補 5 ×2 → 電腦對戰 v5 會打補血卡 → C 路線只調 vs05 +5% → 午休截圖 → 營火次數修正、story-030 結案、story-032 逐張暗化。
-Task: 🔴 **下次第一件:git pull + CI;第二件:若 story-032 未提交 → 主目錄 staged 改動 + `C:/tmp/run_s032_main.log` 結果(全綠才提交;worktree `agent-a945f3b99f14f2b36`,排除 5 個 .uid);第三件:午休開窗(先 `--headless --import`;驅動 `prototypes/capture-2026-12-02-lunch/` 需加態:營火次數、逐張暗化收合同形對照、暗化十字 vs 暗化正方、補血卡確認面板)→ art-director 看。之後問管理者:game-concept 核心句措辭、EPIC 009~030 補不補、story-031/032 狀態更新、遊戲總監另兩項(開場結尾、陌生人試玩)。** 全程台灣繁體中文;對管理者用角色姓名;午休外不開窗。
+Task: 🔴 **下次第一件:git pull + CI;第二件:接續 localization story-004 清開發用語(worktree,localization-lead;看 WIP commit 與 `C:/tmp/run_loc004.log`;未完成就續派,改 CSV 一律走 run_tests_with_import,協調者自行重跑驗收、故意改壞;合入用不帶 --index 的 apply);第三件:午休開窗(先 `--headless --import`)跑 `prototypes/capture-2026-12-04-lunch/` 兩支驅動 → art-director 看(營火次數、逐張暗化收合同形/十字正方、輸血確認);之後問管理者:兩句說明文字是否一起做(producer 自行列後續)、game-concept 核心句措辭、開場與結尾何時開始。** story-032 已提交(`09b37e0` 誤一併提交 + `d31a4ee` 補記,主目錄全套 2840 綠)。全程台灣繁體中文;對管理者用角色姓名;午休外不開窗。
 以下為第一百零七批原狀態列。
 Epic: **第一百零七批(2026-12-02,公司)收工(管理者 15:00 開會,14:30 收手)。** 提交:文件同步 `3902126`、015 `b02ec7f`、008 `b0abaea`、007+008 後續 `bb88c49`、騎牆/已選組共用 `95fb334`、工單狀態同步 `b22d419`;測試 2712 → **2790**(全綠);010 營火短句入庫+顯示已提交。
 Feature: 🔴 今日裁決 8 項(逐字 `docs/reviews/campfire-rulings-2026-12-02.md`):文件全提交、「對方會記得」(非推薦)、准改 scene_router、張數規則一份、廢牌提示保留(非推薦)、騎牆+已選組共用、短句顯示在結果畫面、先入庫再在遊戲裡看。
@@ -166,6 +166,8 @@ Task: 🔴 **本機測試一律 `GODOT_BIN=<路徑> bash tools/build/run_tests_w
 - ✅ 開發用語盤點 `f7c9816`(localization-lead:約 34 列 CSV + 2 處程式字串;粗估 1~1.5 天;協調者抽驗 CSV:31 UX-13、36 權威寫入、41 ΔATK、51 Φ、campaign_deck.gd 186/188 屬實)。
 - ✅ UX `docs/reviews/dev-jargon-ux-2026-12-03.md`:唯一需管理者裁決 = CSV:31 提示(改「（好感度強度：—）」vs 整行隱藏)。🔴 協調者查:其第 6 項「TEXT_TOO_FEW/MANY 未被用到」**不成立**(`deck_edit_screen.gd:371/373` 有用,寫死版在 505 另一處)—— 結論「只留一套」仍成立,呈報時更正理由。第 2 項「殼畫面試玩看不到」:`scene_router.gd:21` 仍有 `CAMPFIRE_SHELL_SCENE_PATH` 常數 → 刪殼前須實跑確認。
 - ⏳ narrative-director 措辭建議 → `docs/reviews/dev-jargon-wording-narrative-2026-12-03.md`。明天:兩份合併呈管理者 → 開工單實作(改 CSV 走 run_tests_with_import)。
+- 🔴 裁決 26~28(約 15:32):UX-13 提示改「(好感度強度:—)」;「配合折損」→「默契耗損」(推翻 11-18);數值用詞統一 + 其餘專家首選「照專家首選開工」。producer story `production/epics/localization-infrastructure/story-004-dev-jargon-cleanup.md`(`0ebe541`;producer 自行把兩句說明文字列為後續 → 明天告知管理者)。⏳ localization-lead 實作(worktree;16:40 前須 WIP commit)。
+- ✅ PROJECT-STATUS 補下午項目與疏失說明。16:40 鬧鐘(收工檢查)。
 - ✅(已完成,見上)12:00 午休開窗截圖(驅動①② `prototypes/capture-2026-12-02-lunch/`;先 `--headless --import`;避開主目錄同時跑測試)。
 
 ## 🔴 第一百零七批(2026-12-02,公司,09:03 開工)—— 進行中,位階高於下方
