@@ -1,7 +1,7 @@
 # Story 031:補血卡上線(card_23 / card_24 放入 + 通用輸血改零代價 + card_25)
 
 > **Epic**: `production/epics/skill-card-system/EPIC.md`
-> **Status**: Ready(2026-12-03 管理者核准規格寫入;裁決逐字 `docs/reviews/rulings-2026-12-03.md` 第 7~13 列)
+> **Status**: 程式完成,待 AC-9/AC-10 真人試玩(2026-12-03 `fe05f68`;裁決 `docs/reviews/rulings-2026-12-03.md` 第 25 列)(原狀態:Ready(2026-12-03 管理者核准規格寫入;裁決逐字 `docs/reviews/rulings-2026-12-03.md` 第 7~13 列))
 > **Type**: Logic + Config/Data
 > **Estimate**: M —— 預期 1.5 天(樂觀 1 / 悲觀 3;悲觀情境 = 第 4 節前提 1 或 2 不成立、須改 `src/gameplay/cards/`)。粗估,未驗證
 > **規格(權威)**: `design/quick-specs/healing-cards-rollout.md`(有出入以該檔為準,本單不複述欄位值)

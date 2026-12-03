@@ -1,6 +1,6 @@
 # Story 032:手牌中「打不出去」的卡逐張暗化
 
-> **Status**: Ready(2026-12-03)
+> **Status**: 程式完成,待 AC-10~14 午休人眼(2026-12-03 `09b37e0`,驗收紀錄 `d31a4ee`;裁決 `docs/reviews/rulings-2026-12-03.md` 第 25 列)(原狀態:Ready(2026-12-03))
 > **Epic**: skill-card-system
 > **Type**: UI(證據等級 ADVISORY;見 `.claude/docs/coding-standards.md` Testing Standards)
 > **來源**:`docs/reviews/rulings-2026-12-03.md` 第 16 列(開新需求)、第 19~22 列(設計答案與開工)

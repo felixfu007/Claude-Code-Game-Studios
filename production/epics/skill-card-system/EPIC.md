@@ -72,10 +72,33 @@ grep -rn "append_record\|combat_card\|AffinityPool\|data_pool" src/ --include=*.
 | 006 | [把卡牌接進戰鬥迴圈](story-006-battle-loop-wiring.md) | Integration | ✅ **Complete**(2026-09-10) | M | 001~005 |
 | 007 | [強制棄牌的阻塞閘門](story-007-forced-discard-gate.md) | Integration | ✅ **Complete**(2026-09-10) | M | 006 |
 | 008 | [把「打牌」這個動作接上](story-008-play-session-wiring.md) | Integration | ✅ **Complete**(2026-09-10) | M | 005~007 |
-| 031 | [補血卡上線(card_23/24 放入 + 通用輸血改零代價 + card_25)](story-031-healing-cards-rollout.md) | (依該 story 檔) | 依 story 檔 Status(2026-12-03 為 Ready;程式已提交 `fe05f68`,是否結案待 `/story-done`) | — | 依 story 檔 |
-| 032 | [手牌中「打不出去」的卡逐張暗化](story-032-per-card-unplayable-dimming.md) | (依該 story 檔) | Ready(2026-12-03,裁決第 19~22 列) | — | 依 story 檔 |
+| 009 | [點名角色的卡牌只能給點名者使用](story-009-named-card-target-restriction.md) | Logic | ✅ Done(2026-11-03,`90bb933`;AC3 畫面呈現暫緩) | M | — |
+| 010 | [卡牌確認走 ADR-0001 提交入口(路徑⑥)](story-010-card-confirm-through-commit-entry.md) | Logic | ✅ Done(2026-11-17,`2137de1`) | S~M | — |
+| 011 | [卡牌資料模型擴欄(16 欄、新列舉、confirm 的 else 改 match)](story-011-card-data-model-16-fields.md) | Logic | ✅ Done(2026-11-17,`ec35ee1`) | M | — |
+| 012 | [共用關係狀態判定 `state_of(pair)` + 冷淡區旋鈕(k=0 回歸)](story-012-relation-state-of-pair.md) | Logic | ✅ Done(2026-11-17,`fe29e86`;k=0 先行,正式值待 025) | M | — |
+| 013 | [好感度位置系統改讀關係狀態](story-013-position-chain-reads-relation-state.md) | Logic | ✅ Done(2026-11-17,`32b6460`) | M | — |
+| 014 | [麥子健騎牆改為「場上 4 組全 NONE 才有效」](story-014-lone-guard-follows-relation-state.md) | Logic | ✅ Done(2026-11-17,`62b71b4`) | M | — |
+| 015 | [卡牌代價結算(付血、付好感度折損、PAIR 依當下 S、先驗證後扣款)](story-015-card-cost-settlement.md) | Logic | ✅ Done(2026-11-17,`bf3375c`;生產接線由 026 完成) | L | — |
+| 016 | [折損扣減並肩貢獻(規格 5.1,依 S 分列)](story-016-pair-cost-phi-deduction.md) | Logic | Done(2026-11-18,`24602e5`) | M | — |
+| 017 | [補血卡與雙人甲類(距離過濾、夾限、免選目標路徑)](story-017-heal-and-two-target-buff-cards.md) | Logic | Done(2026-11-18,`26ed7c6`) | M~L | — |
+| 018 | [直傷卡(敵方目標步驟、擊殺鏈、勝負判定掛點)](story-018-direct-damage-card-and-kill-chain.md) | Logic + Integration(控制器鏈) | Done(2026-11-18,`976cc8a`) | L | — |
+| 019 | [合擊直傷卡 c12(雙人各一擊同一敵人、射程交集)](story-019-combo-damage-card.md) | Logic | Done(2026-11-18,`0d64ab2`) | M | — |
+| 020 | [出牌確認面板顯示代價 + 手牌不可打原因 + 選敵](story-020-card-confirm-panel-cost-and-unplayable-reason.md) | UI + Logic | ✅ Done(2026-11-20,`8a1b2c9`、`0bd4ac4`;AC4b 騎牆預告暫緩) | L | — |
+| 021 | [戰場資訊卡/手牌顯示兩人當前關係三態](story-021-relation-state-display-three-state.md) | UI | 程式完成,待 AC 人眼(2026-11-20,`aa126ca`、`227c3d4`) | M | — |
+| 022 | [資料遷移 — 14 張卡牌表 + 牌面文字 + id 一致性測試擴成 5 關](story-022-card-table-migration-14-cards.md) | Config/Data + Logic | ✅ Done(2026-11-19,`1046399`) | M | — |
+| 023 | [營火接口預留 — 卡牌效果值外部覆寫的載入端 seam](story-023-card-effect-value-external-override-seam.md) | Logic | Deferred(2026-11-17 管理者:本批不做) | S | — |
+| 024 | [既有好感度測試中「固定兩對」假設的盤點與改寫](story-024-affinity-tests-fixed-two-pairs-rewrite.md) | Logic(測試重構) | In Progress(2026-11-20) | M | — |
+| 025 | [量測 M9(關係狀態分布)與冷淡區 `k` 的候選值 + 卡牌戰鬥側 M6](story-025-measure-m9-relation-distribution-and-k.md) | Config/Data(量測證據) | Deferred(2026-11-20 管理者:等營火) | M | — |
+| 026 | [代價結算的生產接線](story-026-card-cost-production-wiring.md) | Integration | ✅ Done(2026-11-17,`e2c5c66`) | S~M | — |
+| 027 | [c03 出牌站位條件 —— 付款人 2 格內須有另一名存活我方](story-027-c03-ally-proximity-condition.md) | Logic | ✅ Done(2026-11-19,`3611c49`) | S | — |
+| 028 | [牌面文字支援數字樣板](story-028-card-face-number-templating.md) | Logic + UI(取用處) | ✅ Done(2026-11-19,`d77f537`) | S | — |
+| 029 | [牌面文字表拆成「牌名、效果」兩欄](story-029-card-text-name-and-effect-columns.md) | Logic(解析)+ UI | 程式完成,待 AC5 人眼(2026-11-20,`501cd75`) | M | — |
+| 030 | [手牌縮圖卡類別形狀改為四種](story-030-hand-thumbnail-four-card-kind-shapes.md) | UI | Complete(2026-12-03,AC4 人眼通過) | S~M | — |
+| 031 | [補血卡上線(card_23/24 放入 + 通用輸血改零代價 + card_25)](story-031-healing-cards-rollout.md) | Logic + Config/Data | 程式完成,待 AC-9/AC-10 真人試玩(2026-12-03,`fe05f68`) | M | — |
+| 032 | [手牌中「打不出去」的卡逐張暗化](story-032-per-card-unplayable-dimming.md) | UI | 程式完成,待 AC-10~14 午休人眼(2026-12-03,`09b37e0`;驗收紀錄 `d31a4ee`) | 1.5 天 | — |
 
-> ⚠️ **2026-12-03 加註**:本表只列到 008 與上兩列;story-009~030 已存在於本資料夾但未入表。**補不補 009~030:待管理者決定。**
+> 📌 **2026-12-03 補列 009~030(管理者裁決 `docs/reviews/rulings-2026-12-03.md` 第 25 列)**:各欄取自各 story 檔頭,狀態欄為摘要、全文以 story 檔為準。
+> 「依賴」欄寫「—」表示**檔頭沒有獨立的依賴欄位**,不代表沒有依賴 —— 部分 story 的依序要求寫在其 Status 括號內的原狀態裡。
 
 **001~004 彼此獨立,可任意順序。005 需要前三張。**
 
