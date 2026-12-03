@@ -23,6 +23,12 @@ class _MutantConstantReason extends BattleScreen:
 		return "夥伴不在場"
 
 
+## story-032 mutant:以「原因文字為空」推斷可打(被禁止的寫法)。
+class _MutantPlayableFromReasonText extends BattleScreen:
+	func card_face_playable(card: Card) -> bool:
+		return card_unplayable_reason_text(card) == ""
+
+
 func before_test() -> void:
 	_host_snap = CursorHostSnapshot.capture()
 
@@ -175,6 +181,84 @@ func _scn_playable_blank(script: GDScript = null) -> bool:
 	if s._controller._card_play_session.card_unplayable_reason(card) != CardCostPlan.Reason.NONE:
 		return false
 	return _reason_line(s) == ""
+
+
+## story-032 AC-3:NO_LEGAL_TARGET(點名者陣亡的甲類卡)—— 不可打,但原因行為空。
+## 回傳 [引擎原因是 NO_LEGAL_TARGET, card_faces.playable, 原因行文字]。
+func _scn_no_legal_target(script: GDScript = null) -> Array:
+	var s: BattleScreen = _instance(script)
+	var payer: Unit = _players(s)[0]
+	var card: Card = Card.new_temporary_stat_modifier("t032_nlt", 1, 0, 1, payer.id)
+	_install_card(s, card)
+	_kill(s, payer)
+	var is_nlt: bool = s._controller._card_play_session.card_unplayable_reason(card) \
+		== CardCostPlan.Reason.NO_LEGAL_TARGET
+	var line: String = _reason_line(s)
+	return [is_nlt, s._hand_bar.diagnostic_card_face_playable(0), line]
+
+
+func test_story032_ac3_no_legal_target_is_unplayable_with_empty_reason() -> void:
+	var r: Array = _scn_no_legal_target()
+	assert_bool(r[0]).append_failure_message("前提:引擎原因應為 NO_LEGAL_TARGET").is_true()
+	assert_bool(r[1]).is_false()
+	assert_int((r[2] as String).length()).is_equal(0)
+
+
+func test_sensitivity_proof_story032_playable_from_reason_text_mutant_is_caught() -> void:
+	# 真品:NO_LEGAL_TARGET 的 playable=false;mutant 以「原因文字為空」推斷 → 回 true,斷言抓得到。
+	var real: Array = _scn_no_legal_target()
+	assert_bool(real[0] and not real[1]).is_true()
+	var mutated: Array = _scn_no_legal_target(_MutantPlayableFromReasonText)
+	assert_bool(mutated[1]).append_failure_message("mutant 應把 NO_LEGAL_TARGET 誤判為可打").is_true()
+
+
+## story-032 AC-3 / AC-4:兩張牌(一張永遠可打、一張點名 p1),殺 p1 後同一次重畫內即重算;
+## 只改選中角色則各卡 playable 不變。回傳逐階段的 playable 陣列(依手牌順序)。
+func test_story032_ac4_playable_recomputed_on_state_change_not_on_selection() -> void:
+	var s: BattleScreen = _instance()
+	var p: Array[Unit] = _players(s)
+	var free_card: Card = Card.new_temporary_stat_modifier("t032_free", 1, 0, 1, Card.UNRESTRICTED_TARGET)
+	var named_card: Card = Card.new_temporary_stat_modifier("t032_named", 1, 0, 1, p[1].id)
+	var cards: Array[Card] = [free_card, named_card]
+	var deck: CardDeck = CardDeck.new(cards)
+	s._state.attach_card_deck(deck)
+	deck.deal_opening_hand()
+	var links: Array[AffinityLink] = []
+	var session: CardPlaySession = CardPlaySession.new(deck, s._state, links, NullAffinityWritePort.new())
+	session.attach_affinity_pool(AffinityDataPool.new())
+	s._controller._card_play_session = session
+	s._handle_open_hand_pressed()
+	s._refresh_view()
+	var hand: Array[Card] = s._state.card_deck().hand()
+	assert_int(hand.size()).is_equal(2)
+	# 與引擎逐張一致(AC-3)。
+	for i: int in range(hand.size()):
+		assert_bool(s._hand_bar.diagnostic_card_face_playable(i)).is_equal(session.is_card_playable(hand[i]))
+		assert_bool(s._hand_bar.diagnostic_card_face_playable(i)).is_true()
+	# 只切換選中角色(局面不變)。
+	s._controller.click_tile(s._state.position_of(p[0].id))
+	s._refresh_view()
+	for i: int in range(hand.size()):
+		assert_bool(s._hand_bar.diagnostic_card_face_playable(i)).is_equal(session.is_card_playable(hand[i]))
+		assert_bool(s._hand_bar.diagnostic_card_face_playable(i)).is_true()
+	# 局面改變:p1 陣亡 → 同一次重畫內點名卡變不可打,自由卡不變。
+	_kill(s, p[1])
+	s._refresh_view()
+	for i: int in range(hand.size()):
+		var expect_playable: bool = hand[i].id != "t032_named"
+		assert_bool(s._hand_bar.diagnostic_card_face_playable(i)).is_equal(expect_playable)
+		assert_bool(session.is_card_playable(hand[i])).is_equal(expect_playable)
+
+
+func test_story032_ac3_playable_card_face_is_true() -> void:
+	var s: BattleScreen = _instance()
+	var payer: Unit = _players(s)[0]
+	var card: Card = Card.new_temporary_stat_modifier("t032_ok", 1, 0, 1, payer.id)
+	card.cost_type = Card.CostType.HP
+	card.cost_amount = 1
+	_install_card(s, card)
+	_reason_line(s)
+	assert_bool(s._hand_bar.diagnostic_card_face_playable(0)).is_true()
 
 
 func test_ac3_partner_absent_shows_reason() -> void:

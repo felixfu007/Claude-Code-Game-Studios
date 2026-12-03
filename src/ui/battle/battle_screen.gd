@@ -58,6 +58,10 @@
 class_name BattleScreen
 extends Node
 
+## story-032:玩家對「不可打」的手牌按確認(我方輸入階段)時發出;[param card_index] 為手牌索引。
+## [SfxPlayerHost] 訂閱後請求 [constant SfxCueTable.CUE_CANCEL];閃框由本畫面直接呼叫 HandBar。
+signal card_play_rejected(card_index: int)
+
 ## Level terrain source, read once in [method _ready] via [method
 ## Board.from_ascii] (through [method BattleState.create]).
 const TERRAIN_PATH: String = "res://assets/data/levels/vs01_terrain.txt"
@@ -2499,6 +2503,7 @@ func _ready() -> void:
 	var sfx_host: SfxPlayerHost = get_tree().get_first_node_in_group(SfxPlayerHost.GROUP_NAME) as SfxPlayerHost
 	if sfx_host != null:
 		sfx_host.bind_battle(_controller, _affinity_pool, _battle_menu)
+		card_play_rejected.connect(sfx_host._on_card_play_rejected)
 	# 離開確認框的「回主選單」:選單是 UI,不得持有或改戰役狀態
 	# (.claude/rules/ui-code.md 第一條),所以「回滾本場累積記錄」由戰鬥畫面做,
 	# 選單只呼叫這個 Callable。見 abandon_mission_to_title()。
@@ -4261,6 +4266,14 @@ func _confirm_selected_card() -> void:
 	var index: int = _hand_bar.diagnostic_cursor_index()
 	if index < 0 or index >= hand.size():
 		return
+	# story-032(裁決 21、22):暗化卡按確認 → 「不行」回饋。只在【我方輸入階段】且
+	# 【卡真的不可打】時觸發;其他原因的拒絕(例:非我方輸入階段)不觸發。
+	# 判定取自 is_card_playable,不得以 unplayable_reason 字串是否為空推斷。
+	if _controller.phase() == BattleController.Phase.PLAYER_INPUT \
+			and not _controller._card_play_session.is_card_playable(hand[index]):
+		_hand_bar.flash_card_frame(index)
+		card_play_rejected.emit(index)
+		return
 	if _controller.select_card(hand[index]):
 		_card_selecting_from_hand = false
 		# story-017 (F9) — a card whose face fixes its targets (two-person buff,
@@ -5565,6 +5578,9 @@ func _refresh_view() -> void:
 			"delta_def": card.delta_def,
 			"duration_rounds": card.duration_rounds,
 			"unplayable_reason": card_unplayable_reason_text(card),
+			# story-032: 逐張暗化旗標。必須取自 is_card_playable,不得由
+			# unplayable_reason 是否為空推斷(NO_LEGAL_TARGET 無文案但不可打)。
+			"playable": card_face_playable(card),
 			"relation_state": card_relation_state(card),
 			"pair_names": card_pair_names_text(card),
 		})
@@ -6921,6 +6937,15 @@ func card_unplayable_reason_text(card: Card) -> String:
 		var unreachable_id: int = _controller._card_play_session.combo_unreachable_unit_id(card)
 		return Loc.localize(key) % unit_display_name(_state.unit_by_id(unreachable_id))
 	return Loc.localize(key)
+
+
+## story-032:手牌 [param card] 是否可打(逐張暗化旗標)。唯一來源是
+## [method CardPlaySession.is_card_playable];不得以原因文字是否為空推斷
+## (NO_LEGAL_TARGET 無文案但不可打)。
+func card_face_playable(card: Card) -> bool:
+	if _controller == null or _controller._card_play_session == null:
+		return true
+	return _controller._card_play_session.is_card_playable(card)
 
 
 ## 關係圖面板位置/尺寸(封頂於開關按鈕與手牌列之間)+ 右側詳情浮出卡位置(詳情列數變動時重算)。矩形一律來自 HudLayout。

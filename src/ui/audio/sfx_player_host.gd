@@ -187,6 +187,11 @@ func _on_selection_cleared() -> void:
 	request_cue(SfxCueTable.CUE_CANCEL)
 
 
+## story-032:暗化(不可打)的卡被按確認 → 既有 cancel cue(不新增素材與 cue)。
+func _on_card_play_rejected(_card_index: int) -> void:
+	request_cue(SfxCueTable.CUE_CANCEL)
+
+
 func _on_open_rejected(_result: int, _message: String) -> void:
 	request_cue(SfxCueTable.CUE_CANCEL)
 

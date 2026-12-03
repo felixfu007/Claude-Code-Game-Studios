@@ -181,6 +181,13 @@ const ICON_MARK_MARGIN_FPX_MULTIPLIER: float = 0.25
 ## are the lock glyph and [member _unavailable_label]'s caption.
 const LOCKED_DIM_FACTOR: float = 0.4
 
+## story-032:逐張暗化係數(只乘該張【圖示】alpha;卡框與數字不乘)。美術 §1 裁定 0.55;
+## 看不出差別時備案 0.45(美術 §3)。同 [constant LOCKED_DIM_FACTOR],走繪製時乘色,
+## 不碰 [code]modulate[/code](單一寫入者治理測試)。整條鎖住時該張係數取 1.0(不疊加)。
+const UNPLAYABLE_DIM_FACTOR: float = 0.55
+## story-032:「不行」回饋的卡框閃爍時長(秒;裁決 22)。
+const REJECT_FLASH_SECONDS: float = 0.15
+
 ## Slot outline colour. Deliberately the SAME colour for every category and
 ## for the empty case — per `Component Inventory` ("類別...靠形狀+圖示區分,
 ## 非顏色", `P-F3` 無例外), only alpha (filled vs empty) and shape/rotation
@@ -319,6 +326,11 @@ var _expand_progress: float = 0.0
 ## The in-flight Z1<->Z2 [Tween], if any — see [method render]'s
 ## edge-triggered transition logic and [method _start_expand_tween].
 var _expand_tween: Tween = null
+# story-032 閃框狀態(獨立於卡格節點,_rebuild_slots 重建後仍可套回)。
+var _flash_tween: Tween = null
+var _flash_amount: float = 0.0
+var _flash_index: int = -1
+var _flash_count: int = 0
 
 ## Per-card Z2/Z3 display fields from the most recent [method render] call —
 ## see that method's own [param card_faces] doc for the exact Dictionary
@@ -370,6 +382,7 @@ func _ready() -> void:
 ##   "delta_def": int,          # 甲類 only. default: 0.
 ##   "duration_rounds": int,    # 甲類 only. default: 0.
 ##   "unplayable_reason": String, # story-020b: full reason line; default "" (playable).
+##   "playable": bool,          # story-032: CardPlaySession.is_card_playable; default true. NOT derivable from unplayable_reason (NO_LEGAL_TARGET has no text).
 ##   "relation_state": int,     # story-021: AffinityRelation.RelationState of the card's two named people
 ##                              # (read by the caller via state_of; this file never judges). default -1 = not a two-person card.
 ##   "pair_names": String,      # story-021: Z3 two-name line ("A×B"); default "" (none).
@@ -471,6 +484,15 @@ func _set_expand_progress(value: float) -> void:
 
 
 # ─── diagnostic_* — headless-testable "decision" surface (陷阱十三) ─────────
+
+
+## story-032: the [code]"playable"[/code] flag [method render] last received for card
+## [param index] (default [code]true[/code] when the key or the card is missing).
+## Read-only echo of the caller's decision; this file never judges playability.
+func diagnostic_card_face_playable(index: int) -> bool:
+	if index < 0 or index >= _card_faces.size():
+		return true
+	return bool(_card_faces[index].get("playable", true))
 
 
 ## True if slot [param index] is currently rendered filled (has a card) —
@@ -1108,6 +1130,13 @@ func _position_slots(window_size: Vector2i, fpx: float) -> void:
 
 		_position_relation_marks(panel, fpx)
 
+		var frame: DashedFrame = _slot_frame(i)
+		if frame != null:
+			frame.position = Vector2.ZERO
+			frame.size = panel.size
+			frame.n_px = maxi(1, int(fpx) / HudLayout.GLYPH_PX)
+			frame.local_per_px = 1.0 / maxf(0.0001, scale.x)
+
 
 ## story-021:徽記貼卡內緣右下、2 字在其左側(美術 2026-11-17 第 9 項;換算未驗證,須截圖)。
 func _position_relation_marks(panel: Panel, fpx: float) -> void:
@@ -1209,10 +1238,19 @@ func _rebuild_slots() -> void:
 			icon_mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			icon_mark.color = Color(
 				SLOT_OUTLINE_COLOR.r, SLOT_OUTLINE_COLOR.g, SLOT_OUTLINE_COLOR.b,
-				FILLED_SLOT_BORDER_ALPHA * _current_dim_factor()
+				FILLED_SLOT_BORDER_ALPHA * _current_dim_factor() * _card_dim_factor(i)
 			)
 			panel.add_child(icon_mark)
 			_add_relation_marks(panel, i)
+			if not diagnostic_card_face_playable(i):
+				var frame: DashedFrame = DashedFrame.new()
+				frame.name = &"DashedFrame"
+				frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				frame.color = Color(
+					SLOT_OUTLINE_COLOR.r, SLOT_OUTLINE_COLOR.g, SLOT_OUTLINE_COLOR.b,
+					FILLED_SLOT_BORDER_ALPHA * _current_dim_factor()
+				)
+				panel.add_child(frame)
 
 
 ## story-021:雙人卡的三態(0/1/2 = RelationState),非雙人卡 -1。值由呼叫端經 state_of 取得,本檔不判斷。
@@ -1261,6 +1299,160 @@ func _current_dim_factor() -> float:
 	return LOCKED_DIM_FACTOR if _availability == Availability.LOCKED else 1.0
 
 
+## story-032:第 [param index] 張的逐張圖示係數。不可打 → [constant UNPLAYABLE_DIM_FACTOR];
+## 可打、或整條鎖住(不疊加,UX 問題 4)→ 1.0。只讀 "playable" 旗標,不判斷規則。
+func _card_dim_factor(index: int) -> float:
+	if _availability == Availability.LOCKED:
+		return 1.0
+	return 1.0 if diagnostic_card_face_playable(index) else UNPLAYABLE_DIM_FACTOR
+
+
+## story-032:測試用 —— 第 [param index] 張的逐張圖示係數(讀的是實際畫出的圖示色 alpha 相對基準的比值)。
+func diagnostic_card_dim_factor(index: int) -> float:
+	var icon: HandKindIcon = _slot_icon(index)
+	if icon == null:
+		return 1.0
+	return snappedf(icon.color.a / (FILLED_SLOT_BORDER_ALPHA * _current_dim_factor()), 0.0001)
+
+
+## story-032:測試用 —— 第 [param index] 張的圖示實際 alpha。
+func diagnostic_card_icon_alpha(index: int) -> float:
+	var icon: HandKindIcon = _slot_icon(index)
+	return -1.0 if icon == null else icon.color.a
+
+
+## story-032:測試用 —— 第 [param index] 張是否有虛線卡框。
+func diagnostic_card_has_dashed_frame(index: int) -> bool:
+	return _slot_frame(index) != null
+
+
+## story-032:測試用 —— 第 [param index] 張卡框實際 alpha(虛框存在時取虛框色;否則取外框 StyleBox 邊色)。
+## 卡框 alpha 不得受逐張係數影響,只受整條鎖住係數影響。
+func diagnostic_card_frame_alpha(index: int) -> float:
+	var frame: DashedFrame = _slot_frame(index)
+	if frame != null:
+		return frame.color.a
+	if index < 0 or index >= _slot_nodes.size():
+		return -1.0
+	var style: StyleBoxFlat = _slot_nodes[index].get_theme_stylebox(&"panel") as StyleBoxFlat
+	return -1.0 if style == null else style.border_color.a
+
+
+func _slot_icon(index: int) -> HandKindIcon:
+	if index < 0 or index >= _slot_nodes.size() or index >= _slot_kinds.size():
+		return null
+	var panel: Panel = _slot_nodes[index]
+	if panel.get_child_count() == 0:
+		return null
+	return panel.get_child(0) as HandKindIcon
+
+
+func _slot_frame(index: int) -> DashedFrame:
+	if index < 0 or index >= _slot_nodes.size():
+		return null
+	return _slot_nodes[index].get_node_or_null("DashedFrame") as DashedFrame
+
+
+## story-032(裁決 22):「不行」回饋 —— 第 [param index] 張卡框短暫閃一下(實線、滿 alpha、
+## 較粗,約 [constant REJECT_FLASH_SECONDS] 秒);不做位移晃動。沒有虛框的卡(可打)不閃。
+## 回傳是否真的觸發。
+func flash_card_frame(index: int) -> bool:
+	var frame: DashedFrame = _slot_frame(index)
+	if frame == null:
+		return false
+	_flash_count += 1
+	_flash_index = index
+	if _flash_tween != null and _flash_tween.is_valid():
+		_flash_tween.kill()
+	_set_flash_amount(1.0)
+	_flash_tween = create_tween()
+	_flash_tween.tween_method(_set_flash_amount, 1.0, 0.0, REJECT_FLASH_SECONDS)
+	return true
+
+
+func _set_flash_amount(value: float) -> void:
+	_flash_amount = value
+	var frame: DashedFrame = _slot_frame(_flash_index)
+	if frame != null:
+		frame.flash = value
+
+
+## story-032:測試用 —— 累計觸發過幾次閃框、最近一次閃的是哪一張(未曾觸發為 -1)。
+func diagnostic_flash_count() -> int:
+	return _flash_count
+
+
+func diagnostic_last_flash_index() -> int:
+	return _flash_index if _flash_count > 0 else -1
+
+
+## story-032:一條邊上的虛線實段 [Vector2i(起點, 長度)](螢幕像素)。
+## 2N 實 / 2N 空,從角落起算,角點必為實段(實段由 0 開始);
+## 末端若剩下的空隙小於 N(會與角落那段實段擠成不到 N 的縫),把末段實線延伸到邊尾,避免出現細縫。
+static func dash_segments(edge_len: int, n: int) -> Array[Vector2i]:
+	var segs: Array[Vector2i] = []
+	if edge_len <= 0:
+		return segs
+	var step: int = 4 * maxi(1, n)
+	var dash: int = 2 * maxi(1, n)
+	var start: int = 0
+	while start < edge_len:
+		var length: int = mini(dash, edge_len - start)
+		var after: int = edge_len - (start + length)
+		if after > 0 and after < maxi(1, n):
+			length = edge_len - start
+		segs.append(Vector2i(start, length))
+		start += step
+	return segs
+
+
+## story-032:虛線卡框自繪控制項。1 螢幕像素粗(以父層縮放反推本地座標),實段/空段見
+## [method HandBar.dash_segments];四邊各自從角落起算,四個角點另補一格實心。
+class DashedFrame extends Control:
+	## 繪製色(含透明度;卡框 alpha,不乘逐張暗化係數)。
+	var color: Color = Color.WHITE:
+		set(value):
+			color = value
+			queue_redraw()
+	## 原生像素 N(決定 2N/2N)。
+	var n_px: int = 1:
+		set(value):
+			n_px = maxi(1, value)
+			queue_redraw()
+	## 本地座標每個螢幕像素的長度(= 1 / HandBar 縮放)。
+	var local_per_px: float = 1.0:
+		set(value):
+			local_per_px = maxf(0.0001, value)
+			queue_redraw()
+	## 閃框強度 0..1(>0 時畫實線、滿 alpha、N 像素粗)。
+	var flash: float = 0.0:
+		set(value):
+			flash = value
+			queue_redraw()
+
+	func _draw() -> void:
+		var k: float = local_per_px
+		var w: int = maxi(1, roundi(size.x / k))
+		var h: int = maxi(1, roundi(size.y / k))
+		if flash > 0.0:
+			var t: float = float(n_px) * k
+			var c: Color = Color(color.r, color.g, color.b, 1.0)
+			draw_rect(Rect2(0, 0, size.x, t), c, true)
+			draw_rect(Rect2(0, size.y - t, size.x, t), c, true)
+			draw_rect(Rect2(0, 0, t, size.y), c, true)
+			draw_rect(Rect2(size.x - t, 0, t, size.y), c, true)
+			return
+		var th: float = k
+		for s: Vector2i in HandBar.dash_segments(w, n_px):
+			draw_rect(Rect2(s.x * k, 0, s.y * k, th), color, true)
+			draw_rect(Rect2(s.x * k, size.y - th, s.y * k, th), color, true)
+		for s: Vector2i in HandBar.dash_segments(h, n_px):
+			draw_rect(Rect2(0, s.x * k, th, s.y * k), color, true)
+			draw_rect(Rect2(size.x - th, s.x * k, th, s.y * k), color, true)
+		for corner: Vector2 in [Vector2(0, 0), Vector2(size.x - th, 0), Vector2(0, size.y - th), Vector2(size.x - th, size.y - th)]:
+			draw_rect(Rect2(corner, Vector2(th, th)), color, true)
+
+
 # Outline-only StyleBoxFlat for slot `index` — transparent fill, border alpha
 # is the sole difference between a filled and an empty slot's OWN box (the
 # icon-mark child is the other, see _rebuild_slots()). Hue never differs
@@ -1270,8 +1462,9 @@ func _current_dim_factor() -> float:
 func _slot_style(index: int) -> StyleBoxFlat:
 	var style: StyleBoxFlat = StyleBoxFlat.new()
 	style.bg_color = Color(0.0, 0.0, 0.0, 0.0)
-	style.set_border_width_all(1)
 	var filled: bool = index < _slot_kinds.size()
+	# story-032:不可打的卡改畫虛線框(DashedFrame 子控制項),StyleBox 不畫實線外框。
+	style.set_border_width_all(0 if filled and not diagnostic_card_face_playable(index) else 1)
 	var base_alpha: float = FILLED_SLOT_BORDER_ALPHA if filled else EMPTY_SLOT_BORDER_ALPHA
 	style.border_color = Color(
 		SLOT_OUTLINE_COLOR.r, SLOT_OUTLINE_COLOR.g, SLOT_OUTLINE_COLOR.b,

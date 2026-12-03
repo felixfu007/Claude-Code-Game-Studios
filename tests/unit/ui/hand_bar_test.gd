@@ -400,3 +400,94 @@ func test_count_text_formats_current_over_max() -> void:
 	assert_str(HandBar.count_text(3, 5)).is_equal("3/5")
 	assert_str(HandBar.count_text(0, 5)).is_equal("0/5")
 	assert_str(HandBar.count_text(5, 5)).is_equal("5/5")
+
+
+# ─── story-032 逐張暗化(AC-1 / AC-2 / AC-6 / 虛線)────────────────────────
+# 檔案存取:無。走 diagnostic_* getter,不讀 modulate。
+# 揭露:卡框「不受逐張係數影響」以 diagnostic_card_frame_alpha 比對可打/不可打兩張;
+# 框 alpha 不經 _card_dim_factor,沒有可覆寫的注入點,未另寫 mutant(D 類)。
+
+
+# 常駐 mutant:忽略逐張係數(恆回 1.0)。
+class _SpyHandBarIgnoresPerCardFactor extends HandBar:
+	func _card_dim_factor(_index: int) -> float:
+		return 1.0
+
+
+func _faces_one_playable_one_not() -> Array[Dictionary]:
+	return [{"playable": true}, {"playable": false}]
+
+
+func _two_kinds() -> Array[HandBar.SlotKind]:
+	return [HandBar.SlotKind.TEMPORARY_MODIFIER, HandBar.SlotKind.TEMPORARY_MODIFIER]
+
+
+func _render_two(hand_bar: HandBar, availability: HandBar.Availability, expanded: bool = false) -> void:
+	hand_bar.render(_two_kinds(), MAX_SLOTS, availability, expanded, _faces_one_playable_one_not())
+
+
+func test_story032_ac1_unplayable_card_icon_is_dimmed_playable_is_not() -> void:
+	var hand_bar: HandBar = auto_free(load(SCENE_PATH).instantiate())
+	add_child(hand_bar)
+	_render_two(hand_bar, HandBar.Availability.NORMAL)
+	assert_float(hand_bar.diagnostic_card_dim_factor(0)).is_equal(1.0)
+	assert_float(hand_bar.diagnostic_card_dim_factor(1)).is_equal_approx(0.55, 0.0001)
+	assert_float(HandBar.UNPLAYABLE_DIM_FACTOR).is_equal(0.55)
+	assert_float(hand_bar.diagnostic_card_icon_alpha(1)).is_equal_approx(
+		HandBar.FILLED_SLOT_BORDER_ALPHA * 0.55, 0.0001
+	)
+
+
+func test_story032_ac1_card_frame_alpha_is_not_scaled_by_per_card_factor() -> void:
+	var hand_bar: HandBar = auto_free(load(SCENE_PATH).instantiate())
+	add_child(hand_bar)
+	_render_two(hand_bar, HandBar.Availability.NORMAL)
+	assert_float(hand_bar.diagnostic_card_frame_alpha(0)).is_equal_approx(HandBar.FILLED_SLOT_BORDER_ALPHA, 0.0001)
+	assert_float(hand_bar.diagnostic_card_frame_alpha(1)).is_equal_approx(HandBar.FILLED_SLOT_BORDER_ALPHA, 0.0001)
+	assert_bool(hand_bar.diagnostic_card_has_dashed_frame(0)).is_false()
+	assert_bool(hand_bar.diagnostic_card_has_dashed_frame(1)).is_true()
+
+
+func test_story032_ac2_locked_bar_does_not_stack_per_card_factor_but_keeps_dashed_frame() -> void:
+	var hand_bar: HandBar = auto_free(load(SCENE_PATH).instantiate())
+	add_child(hand_bar)
+	_render_two(hand_bar, HandBar.Availability.LOCKED)
+	assert_float(hand_bar.diagnostic_card_dim_factor(0)).is_equal_approx(1.0, 0.0001)
+	assert_float(hand_bar.diagnostic_card_dim_factor(1)).is_equal_approx(1.0, 0.0001)
+	assert_float(hand_bar.diagnostic_card_icon_alpha(1)).is_equal_approx(
+		HandBar.FILLED_SLOT_BORDER_ALPHA * HandBar.LOCKED_DIM_FACTOR, 0.0001
+	)
+	assert_bool(hand_bar.diagnostic_card_has_dashed_frame(1)).is_true()
+	assert_bool(hand_bar.diagnostic_card_has_dashed_frame(0)).is_false()
+
+
+func test_story032_ac6_focused_unplayable_card_keeps_dim_factor() -> void:
+	var hand_bar: HandBar = auto_free(load(SCENE_PATH).instantiate())
+	add_child(hand_bar)
+	_render_two(hand_bar, HandBar.Availability.NORMAL, true)
+	hand_bar.move_cursor(1)
+	assert_int(hand_bar.diagnostic_cursor_index()).is_equal(1)
+	assert_float(hand_bar.diagnostic_card_dim_factor(1)).is_equal_approx(0.55, 0.0001)
+
+
+func test_story032_dash_segments_follow_2n_on_2n_off_from_corner() -> void:
+	for n: int in [2, 4]:
+		var segs: Array[Vector2i] = HandBar.dash_segments(60, n)
+		assert_int(segs[0].x).append_failure_message("角點必為實段").is_equal(0)
+		for i: int in range(segs.size() - 1):
+			assert_int(segs[i].y).is_equal(2 * n)
+			assert_int(segs[i + 1].x - (segs[i].x + segs[i].y)).is_equal(2 * n)
+		var last: Vector2i = segs[segs.size() - 1]
+		assert_int(last.x + last.y).is_less_equal(60)
+	# 末端空隙不得小於 N:長度 18、N=2 時最後一段實線延伸到邊尾。
+	var tail: Array[Vector2i] = HandBar.dash_segments(18, 2)
+	assert_int(tail[tail.size() - 1].x + tail[tail.size() - 1].y).is_equal(18)
+
+
+func test_sensitivity_proof_story032_per_card_factor_mutant_is_caught() -> void:
+	var spy: _SpyHandBarIgnoresPerCardFactor = auto_free(_SpyHandBarIgnoresPerCardFactor.new())
+	_attach_bare_labels(spy)
+	add_child(spy)
+	_render_two(spy, HandBar.Availability.NORMAL)
+	var would_have_passed: bool = is_equal_approx(spy.diagnostic_card_dim_factor(1), 0.55)
+	assert_bool(would_have_passed).append_failure_message("AC-1 斷言未能分辨忽略逐張係數的實作").is_false()
