@@ -110,6 +110,10 @@ Task: 🔴 **本機測試一律 `GODOT_BIN=<路徑> bash tools/build/run_tests_w
 - 🔴 裁決(約 08:56):「C 混合(專家推薦)」「先做驗證再動數值(推薦)」(rulings 第 5、6 列)。
 - ⏳ ai-programmer 前置驗證(用/不用關係勝率,只寫 `prototypes/affinity-ab-check-2026-12-03/`,不 import)。
 - ⏳ gdscript 009 後續(worktree,log `C:/tmp/run_009f.log`):CampaignProgress 唯讀入口 + router;營火卡取名共用三處。
+- ✅ 前置驗證交件 `d592657`:protocol2 runner 兩臂 ignore 25/40、use 38/40(協調者 awk 重數逐場一致:vs01 6→8、vs02 5→8、vs03 2→6、vs04 7→8、vs05 5→8)→ 關係有實質優勢,C 前提成立。限制:8 局為旋鈕變體非獨立樣本、未做翻轉、忽視臂仍保留引擎關係加成、非完整宿主鏈。
+- ⏳ game-designer 寫 C 路線數值候選 → `design/quick-specs/route-c-late-game-pressure.md`(目標勝率範圍待管理者確認;候選 2~3 組;首領一列)。之後:ai-programmer 在 prototypes 套候選量測 → 呈管理者選。
+- ✅ game-designer 交 `design/quick-specs/route-c-late-game-pressure.md`:目標(提案,待確認)vs04 ignore ≤4/8 use ≥6/8;vs05 ignore ≤3/8 use ≥5/8;差 ≥3。候選 A(+10% 兩場)/B(+20% 兩場)/C(vs04 用 A、vs05 用 B+首領 `11,首領,ENEMY,40,19,8,4,1,1,10,3,,melee`)。直接改名冊、不呼叫 enemy_stat。🔴 敘事文件 `enemy-monsters-concept-2026-11-13.md` 第 19 行「沒有 boss」→ 首領需管理者確認(協調者已 grep 屬實)。首領文案草稿歸 narrative-director。
+- ⏳ ai-programmer 量三組候選 → `prototypes/route-c-candidates-2026-12-03/`。之後一次呈管理者:目標範圍 + 選哪組 + 首領要不要。
 - 📅 12:00 午休開窗截圖(驅動①② `prototypes/capture-2026-12-02-lunch/`;先 `--headless --import`;避開主目錄同時跑測試)。
 
 ## 🔴 第一百零七批(2026-12-02,公司,09:03 開工)—— 進行中,位階高於下方
