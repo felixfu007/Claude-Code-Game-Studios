@@ -109,7 +109,16 @@ Task: 🔴 **本機測試一律 `GODOT_BIN=<路徑> bash tools/build/run_tests_w
 - ⏳ lead-programmer:coding-standards 瘦身 → `production/session-state/slim-2026-12-04/coding-standards/`(slim + history + MAPPING)。
 - ⏳ technical-director:technical-preferences 瘦身 → `production/session-state/slim-2026-12-04/technical-preferences/`。
 - ⏳ ai-programmer:裁決 39 → `prototypes/protocol2-computer-measure-v6/`(加局數、打攻擊卡、全關時與 v5 逐局相同)。
-- 協調者:擬裁決 34/36 的 CLAUDE.md 稿;裁決 38 交接檔封存。
+- ✅ 裁決 38 封存 `23be8f3`(13791 → 235 行)。✅ 裁決 34/36 寫入 CLAUDE.md `a8db17a`(裁決 40 照稿、41 總監範圍放寬含已核准範圍內數值取捨)。
+- ✅ lead-programmer 瘦身交件(66570 → 26740 位元組;協調者 30 項關鍵字抽驗皆在)。等 technical-director 一起呈管理者。
+- ⏳ creative-director:核心句措辭選項 → `docs/reviews/core-promise-wording-options-2026-12-04.md`。
+- ✅ 瘦身替換 `3d0640e`(裁決 42;歷史封存 `docs/archive/`;technical-preferences 加類別③更正:本人繪製不成立、48 格已後挪)。
+- ✅ loc-004 合入 `d55e447`(協調者 worktree 全套 `ENGINE EXIT = 0` / `2848 … 0 failures` / `(274/274)`;mutant 徽章 5 字 → 紅已還原;主目錄與受測內容 git diff 相同)。主目錄已 `--import`。
+- ✅ 核心句 B + 驗證義務改綁名冊 `4fa9cab`(裁決 43~45,一次性破例超修訂上限)。
+- ✅ v6 `8ba7a4b`(96 局/臂;協調者 awk 重數 18 組一致)。重點:原方向用關係明顯較好;翻轉後差距常消失,vs05 翻轉 ignore 26→76 —— 結果極受地形走位影響。
+- 🔴 裁決 46(非推薦):下半天主線「先做開場與結尾」;47:兩句說明文字併入試玩前置。
+- ⏳ narrative-director → `docs/reviews/opening-ending-world-facts-2026-12-04.md`(世界事實選項 ≤4 題 + 開場/結尾大綱)。⏳ ux-designer → `docs/reviews/two-explanations-ux-2026-12-04.md`。📌 協調者查:`src/ui/shell/SupportConversationScreen.tscn` 可能可沿用為開場/結尾文字畫面(待程式專家確認)。
+- 🔴 12:00 午休:跑 `prototypes/capture-2026-12-04-lunch/` 兩支驅動(主目錄已 import)→ art-director 看。
 
 ## 🔴 第一百零八批(2026-12-03,公司,08:39 開工)—— 進行中,位階高於下方
 管理者指示同前(推進到 17:00 收工;專業派專家、協調者監督;卡住出選項列優缺點;每小時看時間;context 多就落檔 compact 後讀本節續做)。🔴 午休 12:00~13:00 以外不開窗;🔴 11:45 先看時間。
