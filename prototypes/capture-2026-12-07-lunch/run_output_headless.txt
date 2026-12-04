@@ -1,0 +1,51 @@
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+STORY label=s1_opening_first seq=opening window=(960, 540) page=1/13 speaker_visible=false speaker='' lines=2 visible_lines=2 min_h=63.0 rect=[P: (96.0, 162.0), S: (768.0, 243.0)] rect_inside_window=true text_head='霧很濃。|濃到分不清，現在是' text_chars=21
+STORY_OVERFLOW label=s1_opening_first overflow=false (lines>visible_lines or min_h>rect.h)
+HEADLESS: skip capture s1_opening_first (960, 540)
+STORY label=s2_opening_doll_p10 seq=opening window=(960, 540) page=10/13 speaker_visible=true speaker='人偶' lines=2 visible_lines=2 min_h=63.0 rect=[P: (96.0, 162.0), S: (768.0, 243.0)] rect_inside_window=true text_head='「別怕，受傷了我會幫忙。|這' text_chars=36
+STORY_OVERFLOW label=s2_opening_doll_p10 overflow=false (lines>visible_lines or min_h>rect.h)
+HEADLESS: skip capture s2_opening_doll_p10 (960, 540)
+STORY label=s3_opening_last_p13 seq=opening window=(960, 540) page=13/13 speaker_visible=false speaker='' lines=2 visible_lines=2 min_h=63.0 rect=[P: (96.0, 162.0), S: (768.0, 243.0)] rect_inside_window=true text_head='只要有一個人倒下，這一場就得' text_chars=29
+STORY_OVERFLOW label=s3_opening_last_p13 overflow=false (lines>visible_lines or min_h>rect.h)
+HEADLESS: skip capture s3_opening_last_p13 (960, 540)
+STORY label=s4_ending_doll_p05 seq=ending window=(960, 540) page=5/10 speaker_visible=true speaker='人偶' lines=1 visible_lines=1 min_h=30.0 rect=[P: (96.0, 162.0), S: (768.0, 243.0)] rect_inside_window=true text_head='「到這裡就好。聽見的那些，多' text_chars=23
+STORY_OVERFLOW label=s4_ending_doll_p05 overflow=false (lines>visible_lines or min_h>rect.h)
+HEADLESS: skip capture s4_ending_doll_p05 (960, 540)
+STORY label=s5_ending_last_p10 seq=ending window=(960, 540) page=10/10 speaker_visible=false speaker='' lines=3 visible_lines=3 min_h=96.0 rect=[P: (96.0, 162.0), S: (768.0, 243.0)] rect_inside_window=true text_head='我們沒有贏過祂，祂只是玩膩了' text_chars=50
+STORY_OVERFLOW label=s5_ending_last_p10 overflow=false (lines>visible_lines or min_h>rect.h)
+HEADLESS: skip capture s5_ending_last_p10 (960, 540)
+SET_TARGET result=0 cell=(0, 1)
+HOSTCHAIN scn=b1_battle_topleft_cursor_unit1 res=(960, 540) window=(960, 540) WVC.pos=(0.0, 0.0) WVC.size=(960.0, 540.0) stretch_shrink=2 WV.size=(480, 270) cursor_cell=(0, 1) unit_at=1 relation_btn_text='關係圖 [R]' btn_visible=true btn_rect=[P: (48.0, 158.0), S: (71.5, 22.0)] cursor_hp_band=[P: (64.0, 142.0), S: (64.0, 16.0)] intersect_any_band_cells=[]
+HEADLESS: skip capture b1_battle_topleft_cursor_unit1 (960, 540)
+HOSTCHAIN scn=b2_card14_zero_cost_confirm_panel res=(960, 540) window=(960, 540) WVC.pos=(0.0, 0.0) WVC.size=(960.0, 540.0) stretch_shrink=2 WV.size=(480, 270) after_confirm_key selecting_target=true legal_targets=[1] select_target(1)=true confirming=true PANEL caster='施放者：徐培恩' cost='代價：無' cost_detail='' cost_note='' button='確認'
+HEADLESS: skip capture b2_card14_zero_cost_confirm_panel (960, 540)
+HOSTCHAIN scn=b3_card14_no_legal_target_reason res=(960, 540) window=(960, 540) WVC.pos=(0.0, 0.0) WVC.size=(960.0, 540.0) stretch_shrink=2 WV.size=(480, 270) caster=2(徐培恩) (0, 2)->(1, 0) move_result={ "action": &"moved", "unit_id": 2, "from": (0, 2), "to": (1, 0) } reason=9 NO_LEGAL_TARGET=9 reason_text='沒有可選的對象' | AFTER_TWEEN expanded=true prog=1.0 z3_vis=true z3_text='輸血|徐培恩讓 1 格內缺血的一名隊友（不含自己）最多回復 5 點血，不需付出代價' z3_reason='沒有可選的對象'
+HEADLESS: skip capture b3_card14_no_legal_target_reason (960, 540)
+STORY label=s1_opening_first seq=opening window=(1920, 1080) page=1/13 speaker_visible=false speaker='' lines=2 visible_lines=2 min_h=91.0 rect=[P: (192.0, 324.0), S: (1536.0, 486.0)] rect_inside_window=true text_head='霧很濃。|濃到分不清，現在是' text_chars=21
+STORY_OVERFLOW label=s1_opening_first overflow=false (lines>visible_lines or min_h>rect.h)
+HEADLESS: skip capture s1_opening_first (1920, 1080)
+STORY label=s2_opening_doll_p10 seq=opening window=(1920, 1080) page=10/13 speaker_visible=true speaker='人偶' lines=2 visible_lines=2 min_h=91.0 rect=[P: (192.0, 324.0), S: (1536.0, 486.0)] rect_inside_window=true text_head='「別怕，受傷了我會幫忙。|這' text_chars=36
+STORY_OVERFLOW label=s2_opening_doll_p10 overflow=false (lines>visible_lines or min_h>rect.h)
+HEADLESS: skip capture s2_opening_doll_p10 (1920, 1080)
+STORY label=s3_opening_last_p13 seq=opening window=(1920, 1080) page=13/13 speaker_visible=false speaker='' lines=2 visible_lines=2 min_h=91.0 rect=[P: (192.0, 324.0), S: (1536.0, 486.0)] rect_inside_window=true text_head='只要有一個人倒下，這一場就得' text_chars=29
+STORY_OVERFLOW label=s3_opening_last_p13 overflow=false (lines>visible_lines or min_h>rect.h)
+HEADLESS: skip capture s3_opening_last_p13 (1920, 1080)
+STORY label=s4_ending_doll_p05 seq=ending window=(1920, 1080) page=5/10 speaker_visible=true speaker='人偶' lines=1 visible_lines=1 min_h=44.0 rect=[P: (192.0, 324.0), S: (1536.0, 486.0)] rect_inside_window=true text_head='「到這裡就好。聽見的那些，多' text_chars=23
+STORY_OVERFLOW label=s4_ending_doll_p05 overflow=false (lines>visible_lines or min_h>rect.h)
+HEADLESS: skip capture s4_ending_doll_p05 (1920, 1080)
+STORY label=s5_ending_last_p10 seq=ending window=(1920, 1080) page=10/10 speaker_visible=false speaker='' lines=2 visible_lines=2 min_h=91.0 rect=[P: (192.0, 324.0), S: (1536.0, 486.0)] rect_inside_window=true text_head='我們沒有贏過祂，祂只是玩膩了' text_chars=50
+STORY_OVERFLOW label=s5_ending_last_p10 overflow=false (lines>visible_lines or min_h>rect.h)
+HEADLESS: skip capture s5_ending_last_p10 (1920, 1080)
+SET_TARGET result=0 cell=(0, 1)
+HOSTCHAIN scn=b1_battle_topleft_cursor_unit1 res=(1920, 1080) window=(1920, 1080) WVC.pos=(0.0, 0.0) WVC.size=(1920.0, 1080.0) stretch_shrink=4 WV.size=(480, 270) cursor_cell=(0, 1) unit_at=1 relation_btn_text='關係圖 [R]' btn_visible=true btn_rect=[P: (96.0, 316.0), S: (214.5, 52.79999)] cursor_hp_band=[P: (128.0, 284.0), S: (128.0, 32.0)] intersect_any_band_cells=[]
+HEADLESS: skip capture b1_battle_topleft_cursor_unit1 (1920, 1080)
+HOSTCHAIN scn=b2_card14_zero_cost_confirm_panel res=(1920, 1080) window=(1920, 1080) WVC.pos=(0.0, 0.0) WVC.size=(1920.0, 1080.0) stretch_shrink=4 WV.size=(480, 270) after_confirm_key selecting_target=true legal_targets=[1] select_target(1)=true confirming=true PANEL caster='施放者：徐培恩' cost='代價：無' cost_detail='' cost_note='' button='確認'
+HEADLESS: skip capture b2_card14_zero_cost_confirm_panel (1920, 1080)
+HOSTCHAIN scn=b3_card14_no_legal_target_reason res=(1920, 1080) window=(1920, 1080) WVC.pos=(0.0, 0.0) WVC.size=(1920.0, 1080.0) stretch_shrink=4 WV.size=(480, 270) caster=2(徐培恩) (0, 2)->(1, 0) move_result={ "action": &"moved", "unit_id": 2, "from": (0, 2), "to": (1, 0) } reason=9 NO_LEGAL_TARGET=9 reason_text='沒有可選的對象' | AFTER_TWEEN expanded=true prog=1.0 z3_vis=true z3_text='輸血|徐培恩讓 1 格內缺血的一名隊友（不含自己）最多回復 5 點血，不需付出代價' z3_reason='沒有可選的對象'
+HEADLESS: skip capture b3_card14_no_legal_target_reason (1920, 1080)
+DONE (headless=true)
+WARNING: 137 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 22 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
