@@ -382,7 +382,7 @@ func _ready() -> void:
 ##   "delta_def": int,          # 甲類 only. default: 0.
 ##   "duration_rounds": int,    # 甲類 only. default: 0.
 ##   "unplayable_reason": String, # story-020b: full reason line; default "" (playable).
-##   "playable": bool,          # story-032: CardPlaySession.is_card_playable; default true. NOT derivable from unplayable_reason (NO_LEGAL_TARGET has no text).
+##   "playable": bool,          # story-032: CardPlaySession.is_card_playable; default true. NOT derivable from unplayable_reason (an empty reason text does not mean playable).
 ##   "relation_state": int,     # story-021: AffinityRelation.RelationState of the card's two named people
 ##                              # (read by the caller via state_of; this file never judges). default -1 = not a two-person card.
 ##   "pair_names": String,      # story-021: Z3 two-name line ("A×B"); default "" (none).

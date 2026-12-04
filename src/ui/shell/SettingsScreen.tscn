@@ -32,6 +32,11 @@ offset_bottom = 150.0
 
 [node name="EgmToggleRow" type="CheckButton" parent="Panel/ContentMargin/Rows"]
 
+[node name="EgmHintLabel" type="Label" parent="Panel/ContentMargin/Rows"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+autowrap_mode = 3
+
 [node name="HideAffinityRow" type="CheckButton" parent="Panel/ContentMargin/Rows"]
 
 [node name="MasterRow" type="HBoxContainer" parent="Panel/ContentMargin/Rows"]

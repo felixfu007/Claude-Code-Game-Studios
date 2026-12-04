@@ -39,10 +39,12 @@ extends Control
 const TEXT_EGM_TOGGLE: StringName = &"shell.settings.egm_toggle"
 const TEXT_HIDE_AFFINITY_TOGGLE: StringName = &"shell.settings.hide_affinity_toggle"
 const TEXT_BACK: StringName = &"shell.settings.back"
+const TEXT_EGM_HINT: StringName = &"shell.settings.egm_hint"
 
 ## 場景路徑的單一出處是 [SceneRouter](story-005),本檔不再持有任何場景路徑常數。
 
 @onready var _egm_toggle_row: CheckButton = $Panel/ContentMargin/Rows/EgmToggleRow
+@onready var _egm_hint_label: Label = $Panel/ContentMargin/Rows/EgmHintLabel
 @onready var _hide_affinity_row: CheckButton = $Panel/ContentMargin/Rows/HideAffinityRow
 @onready var _back_row: Button = $Panel/ContentMargin/Rows/BackRow
 @onready var _master_label: Label = $Panel/ContentMargin/Rows/MasterRow/Label
@@ -61,6 +63,7 @@ const TEXT_MUTE_TOGGLE: StringName = &"shell.settings.mute_toggle"
 
 func _ready() -> void:
 	_egm_toggle_row.text = Loc.localize(TEXT_EGM_TOGGLE)
+	_egm_hint_label.text = Loc.localize(TEXT_EGM_HINT)
 	_hide_affinity_row.text = Loc.localize(TEXT_HIDE_AFFINITY_TOGGLE)
 	_back_row.text = Loc.localize(TEXT_BACK)
 

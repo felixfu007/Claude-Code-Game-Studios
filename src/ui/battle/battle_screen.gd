@@ -5585,7 +5585,7 @@ func _refresh_view() -> void:
 			"duration_rounds": card.duration_rounds,
 			"unplayable_reason": card_unplayable_reason_text(card),
 			# story-032: 逐張暗化旗標。必須取自 is_card_playable,不得由
-			# unplayable_reason 是否為空推斷(NO_LEGAL_TARGET 無文案但不可打)。
+			# unplayable_reason 是否為空推斷(原因文案可能為空,例如某原因尚無 UX 文案)。
 			"playable": card_face_playable(card),
 			"relation_state": card_relation_state(card),
 			"pair_names": card_pair_names_text(card),
@@ -6958,7 +6958,7 @@ func card_unplayable_reason_text(card: Card) -> String:
 
 ## story-032:手牌 [param card] 是否可打(逐張暗化旗標)。唯一來源是
 ## [method CardPlaySession.is_card_playable];不得以原因文字是否為空推斷
-## (NO_LEGAL_TARGET 無文案但不可打)。
+## (原因文字可能為空,不代表可打;結論不變:以引擎旗標為準)。
 func card_face_playable(card: Card) -> bool:
 	if _controller == null or _controller._card_play_session == null:
 		return true
