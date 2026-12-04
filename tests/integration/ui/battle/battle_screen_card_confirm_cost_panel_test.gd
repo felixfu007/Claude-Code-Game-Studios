@@ -322,3 +322,74 @@ func test_sensitivity_proof_mutant_always_enabled_turns_ac2_red() -> void:
 	assert_bool(_scn_ac2_unaffordable(_MutantAlwaysEnabled)).append_failure_message(
 		"mutant ② 付不起時鈕仍可用,AC2 偵測器必須判 false;若為 true 代表抓不到"
 	).is_false()
+
+
+# ---- 午休發現 B(2026-12-04):零代價卡面板列「施放者」「代價：無」 -------------------------
+
+## 零代價補血卡(輸血形狀):點名施放者、不固定夥伴、範圍內任選一位隊友。
+func _free_heal(caster_id: int) -> Card:
+	var card: Card = Card.new()
+	card.id = "t_b_free_heal"
+	card.category = Card.Category.HEAL
+	card.cost_type = Card.CostType.NONE
+	card.effect_value = 2
+	card.named_unit_id = caster_id
+	card.partner_unit_id = -1
+	card.target_range = _WIDE_RANGE
+	return card
+
+
+func _confirm_free_heal(caster_named: bool, script: GDScript = null) -> Array:
+	var s: BattleScreen = _instance(script)
+	var units: Array[Unit] = s._state.units_of(Unit.Faction.PLAYER)
+	var caster: Unit = units[0]
+	var recipient: Unit = units[1]
+	_wound_to(s, recipient, recipient.hp - 4)
+	_install_card(s, _free_heal(caster.id if caster_named else Card.UNRESTRICTED_TARGET))
+	_enter_confirming(s, recipient.id)
+	var panel: CardConfirmPanel = s._card_confirm_panel
+	return [s._card_confirming, panel.diagnostic_caster_text(), panel.diagnostic_cost_text(), _name_of(caster)]
+
+
+func test_free_heal_confirm_panel_shows_caster_and_cost_none() -> void:
+	var r: Array = _confirm_free_heal(true)
+	assert_bool(r[0]).append_failure_message("前提:應進入確認面板").is_true()
+	assert_str(r[1] as String).is_equal("施放者：%s" % (r[3] as String))
+	assert_str(r[2] as String).is_equal("代價：無")
+
+
+func test_free_heal_without_named_caster_shows_cost_none_but_no_caster_row() -> void:
+	# AC-B4:沒有點名者 -> 只顯示「代價：無」,不顯示空名字的施放者列。
+	var s: BattleScreen = _instance()
+	var units: Array[Unit] = s._state.units_of(Unit.Faction.PLAYER)
+	var block: CardConfirmPanel.CostBlock = s._build_cost_block(_free_heal(Card.UNRESTRICTED_TARGET), units[0].id)
+	var panel: CardConfirmPanel = CardConfirmPanel.new()
+	auto_free(panel)
+	add_child(panel)
+	panel.show_temporary_modifier_confirmation("c", "", "x", 0, 0, 0, [], 0, 0, block, false, false)
+	assert_str(panel.diagnostic_caster_text()).is_equal("")
+	assert_str(panel.diagnostic_cost_text()).is_equal("代價：無")
+
+
+func test_paid_cost_confirm_panel_has_no_caster_row() -> void:
+	# AC-B2:付血卡面板不新增施放者列。
+	var s: BattleScreen = _instance()
+	var payer: Unit = s._state.units_of(Unit.Faction.PLAYER)[0]
+	_install_card(s, _hp_card(2))
+	_enter_confirming(s, payer.id)
+	assert_bool(s._card_confirming).is_true()
+	assert_str(s._card_confirm_panel.diagnostic_caster_text()).is_equal("")
+	assert_str(s._card_confirm_panel.diagnostic_cost_text()).contains("付出")
+
+
+func test_sensitivity_proof_free_heal_caster_row_mutant_is_caught() -> void:
+	# mutant:零代價區塊不帶施放者 -> 施放者列消失,斷言抓得到。
+	var r: Array = _confirm_free_heal(true, _MutantNoCaster)
+	assert_str(r[1] as String).append_failure_message("mutant 應讓施放者列消失").is_equal("")
+
+
+class _MutantNoCaster extends BattleScreen:
+	func _build_cost_block(card: Card, caster_id: int) -> CardConfirmPanel.CostBlock:
+		var block: CardConfirmPanel.CostBlock = super(card, caster_id)
+		block.caster_name = ""
+		return block

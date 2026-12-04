@@ -276,12 +276,27 @@ func _request_restart(action: Callable) -> void:
 ## 可被覆寫(測試變種):清掉本次進度並從教學開始。
 func _start_fresh_campaign() -> void:
 	CampaignProgress.reset_campaign()
-	start_tutorial()
+	# story-014:先播開場,播畢/略過後才開始教學(TutorialProgress 為記憶體內 static,
+	# 不跨啟動持久化,延後 begin() 只是避免開場期間處於「教學已開始」狀態)。
+	SceneRouter.go_to_story_pages(get_tree(), "opening", TitleScreen._begin_tutorial_after_opening.bind(get_tree()))
 
 
 func _start_fresh_campaign_skipping_tutorial() -> void:
 	CampaignProgress.reset_campaign()
-	start_battle()
+	# story-014(裁決 58):略過教學也播開場,播畢進戰役第 1 場。
+	SceneRouter.go_to_story_pages(get_tree(), "opening", TitleScreen._begin_campaign_after_opening.bind(get_tree()))
+
+
+## story-014:開場播畢的去向。刻意是 static + 綁 tree:標題畫面在換場後會被釋放,
+## 綁在標題實例上的 Callable 在 story_finished 發出時已失效。
+## 🔴 開場只掛在標題的新遊戲入口,不得移進 SceneRouter.enter_battle()/enter_tutorial_battle()。
+static func _begin_tutorial_after_opening(tree: SceneTree) -> void:
+	TutorialProgress.begin()
+	SceneRouter.enter_tutorial_battle(tree)
+
+
+static func _begin_campaign_after_opening(tree: SceneTree) -> void:
+	SceneRouter.enter_battle(tree)
 
 
 func _unhandled_input(event: InputEvent) -> void:

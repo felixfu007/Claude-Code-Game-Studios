@@ -133,6 +133,9 @@ const TEXT_STRENGTH_LABEL_FORMAT: StringName = &"battle.card_confirm.strength_la
 ## story-020a 代價區塊文案鍵(鍵名表 `docs/reviews/card-rework-loc-keys-2026-11-19.md` 1.3/1.4;
 ## 文案逐字出自 `design/ux/card-rework-ui-2026-11-17.md` 1.1/1.2,不得自改)。
 const TEXT_COST_HP_FORMAT: StringName = &"battle.card_confirm.cost_hp_format"
+## 2026-12-04 午休發現 B:零代價卡的「施放者」與「代價：無」兩列。
+const TEXT_CASTER_FORMAT: StringName = &"battle.card_confirm.caster_format"
+const TEXT_COST_NONE: StringName = &"battle.card_confirm.cost_none"
 const TEXT_HP_CHANGE_FORMAT: StringName = &"battle.card_confirm.hp_change_format"
 const TEXT_COST_FRAY_FORMAT: StringName = &"battle.card_confirm.cost_fray_format"
 const TEXT_FRAY_PROGRESS_FORMAT: StringName = &"battle.card_confirm.fray_progress_format"
@@ -180,6 +183,8 @@ class CostBlock extends RefCounted:
 	var wear_cap: int = 0
 	## UNAFFORDABLE:付不起者姓名。
 	var unaffordable_names: Array[String] = []
+	## NONE(零代價)專用:施放者姓名;空字串 = 不顯示施放者列(卡沒有點名者時,空名字比不顯示更糟)。
+	var caster_name: String = ""
 
 
 var _category: Category = Category.NONE
@@ -188,6 +193,7 @@ var _mask: ColorRect
 var _background: ColorRect
 var _content: VBoxContainer
 var _title_label: Label
+var _caster_label: Label
 var _target_label: Label
 var _delta_atk_label: Label
 var _delta_def_label: Label
@@ -599,7 +605,7 @@ func diagnostic_narrative_text() -> String:
 ## 前綴 `✕` + 文字(不靠顏色)、不顯示代價數字(015 的拒絕結果不帶數字)。
 func _apply_cost_block(block: CostBlock) -> void:
 	_confirm_enabled = true
-	for label: Label in [_relation_label, _cost_label, _cost_detail_label, _cost_note_label, _unaffordable_label]:
+	for label: Label in [_caster_label, _relation_label, _cost_label, _cost_detail_label, _cost_note_label, _unaffordable_label]:
 		label.visible = false
 		label.text = ""
 	if block != null:
@@ -626,6 +632,13 @@ func _apply_cost_block(block: CostBlock) -> void:
 				_confirm_enabled = false
 			CostBlock.Kind.BLOCKED:
 				_confirm_enabled = false
+			CostBlock.Kind.NONE:
+				# 午休發現 B:零代價明說「代價：無」(缺席不表態原因);有點名者才顯示施放者列。
+				_cost_label.text = Loc.localize(TEXT_COST_NONE)
+				_cost_label.visible = true
+				if block.caster_name != "":
+					_caster_label.text = Loc.localize(TEXT_CASTER_FORMAT) % block.caster_name
+					_caster_label.visible = true
 			_:
 				pass
 	_button_label.text = Loc.localize(TEXT_BUTTON_CONFIRM if _confirm_enabled else TEXT_BUTTON_UNPLAYABLE)
@@ -700,6 +713,11 @@ func diagnostic_relation_text() -> String:
 	return _relation_label.text if _relation_label.visible else ""
 
 
+## 零代價卡的施放者列(`施放者：<姓名>`);列隱藏時為 ""。
+func diagnostic_caster_text() -> String:
+	return _caster_label.text if _caster_label.visible else ""
+
+
 func diagnostic_cost_text() -> String:
 	return _cost_label.text if _cost_label.visible else ""
 
@@ -756,6 +774,7 @@ func _ensure_nodes() -> void:
 	_background.add_child(_content)
 
 	_title_label = _build_label()
+	_caster_label = _build_label()
 	_target_label = _build_label()
 	_delta_atk_label = _build_label()
 	_delta_def_label = _build_label()
@@ -778,7 +797,7 @@ func _ensure_nodes() -> void:
 	_button_label = _build_label()
 
 	_labels = [
-		_title_label, _target_label, _strike_label, _strike_note_label,
+		_title_label, _caster_label, _target_label, _strike_label, _strike_note_label,
 		_relation_label, _cost_label, _cost_detail_label, _cost_note_label, _unaffordable_label,
 		_delta_atk_label, _delta_def_label,
 		_duration_label, _existing_modifiers_label, _effective_label,

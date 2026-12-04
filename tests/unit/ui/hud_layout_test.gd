@@ -321,3 +321,54 @@ func test_phase_banner_rect_centered_same_row_as_status_and_font_multiples() -> 
 		assert_float(rect.size.x).is_equal(fpx * HudLayout.PHASE_BANNER_WIDTH_MULTIPLIER)
 		assert_float(rect.size.y).is_equal(fpx * HudLayout.LABEL_HEIGHT_MULTIPLIER)
 		assert_float(rect.get_center().x).is_equal_approx(float(ws.x) / 2.0, 0.5)
+
+
+# ---- 午休發現 D(2026-12-04):關係圖按鈕不得蓋住任何一格的血量帶 ----------------------
+
+const _HP_BAND_WINDOWS: Array[Vector2i] = [
+	Vector2i(960, 540), Vector2i(1366, 768), Vector2i(1920, 1080), Vector2i(2560, 1440),
+]
+
+
+func test_relation_toggle_never_intersects_any_hp_band() -> void:
+	# AC-D1:四種視窗,按鈕矩形與棋盤每一格血量帶的相交面積為 0(真實矩形函式,不抄座標)。
+	for ws: Vector2i in _HP_BAND_WINDOWS:
+		var toggle: Rect2 = HudLayout.relation_minimap_toggle_rect(ws)
+		for row: int in range(BoardCoords.BOARD_ROWS):
+			for col: int in range(BoardCoords.BOARD_COLS):
+				var band: Rect2 = HudLayout.hp_band_window_rect(Vector2i(col, row), ws)
+				assert_float(toggle.intersection(band).get_area()).is_equal(0.0)
+
+
+func test_relation_toggle_unchanged_when_natural_rect_misses_bands() -> void:
+	# AC-D2:自然矩形本來就不與任何帶相交的視窗(超寬螢幕,棋盤離左緣很遠),位置與修改前一致。
+	var ws: Vector2i = Vector2i(3440, 1440)
+	var counter: Rect2 = HudLayout.consistency_counter_rect(ws)
+	var gap: float = float(HudLayout.font_size(ws)) * HudLayout.LABEL_GAP_MULTIPLIER
+	var toggle: Rect2 = HudLayout.relation_minimap_toggle_rect(ws)
+	assert_float(toggle.position.y).is_equal(counter.position.y + counter.size.y + gap)
+	assert_float(toggle.position.x).is_equal(counter.position.x)
+
+
+func test_relation_toggle_pushed_down_only_in_y_and_keeps_size() -> void:
+	# 960x540:自然矩形會壓到血量帶 -> 只下推頂邊,寬高與左緣不變,且確實比自然位置低。
+	var ws: Vector2i = Vector2i(960, 540)
+	var counter: Rect2 = HudLayout.consistency_counter_rect(ws)
+	var fpx: float = float(HudLayout.font_size(ws))
+	var small: float = float(HudLayout.small_font_size(ws))
+	var natural_top: float = counter.position.y + counter.size.y + fpx * HudLayout.LABEL_GAP_MULTIPLIER
+	var toggle: Rect2 = HudLayout.relation_minimap_toggle_rect(ws)
+	assert_float(toggle.position.y).is_greater(natural_top)
+	assert_float(toggle.position.x).is_equal(counter.position.x)
+	assert_float(toggle.size.x).is_equal_approx(small * HudLayout.RELATION_TOGGLE_WIDTH_MULTIPLIER, 0.01)
+	assert_float(toggle.size.y).is_equal_approx(small * HudLayout.RELATION_TOGGLE_HEIGHT_MULTIPLIER, 0.01)
+
+
+func test_relation_minimap_panel_still_clear_of_toggle_and_hand_bar_after_push() -> void:
+	# AC-D3:下推後面板仍在按鈕之下、手牌列之上。
+	for ws: Vector2i in _HP_BAND_WINDOWS:
+		var toggle: Rect2 = HudLayout.relation_minimap_toggle_rect(ws)
+		var panel: Rect2 = HudLayout.relation_minimap_rect(ws)
+		assert_float(panel.size.y).is_greater(0.0)
+		assert_float(toggle.intersection(panel).get_area()).is_equal(0.0)
+		assert_float(panel.intersection(HandBar.slot_bar_rect(ws, 1)).get_area()).is_equal(0.0)

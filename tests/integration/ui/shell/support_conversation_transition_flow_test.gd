@@ -209,6 +209,13 @@ func test_ac4_campaign_complete_returns_to_title() -> void:
 	battle._on_result_display_finished()
 	await _wait_swap()
 
+	# game-shell story-013(裁決 61):戰役完成後先播結尾,略過後才回標題。
+	var ending: StoryPagesScreen = get_tree().current_scene as StoryPagesScreen
+	assert_object(ending).append_failure_message("戰役完成應先進結尾,實得 %s" % _scene_name()).is_not_null()
+	if ending != null:
+		ending.skip()
+		await _wait_swap()
+
 	assert_str(_scene_name()).append_failure_message(
 		"戰役完成應回標題(戰役完成顯示後)"
 	).is_equal("TitleScreen")
@@ -263,6 +270,12 @@ func test_story007_ac4_mission_5_victory_is_campaign_complete_back_to_title() ->
 	battle._on_result_display_finished()
 	await _wait_swap()
 	assert_bool(get_tree().current_scene is SupportConversationScreen).is_false()
+	# game-shell story-013(裁決 61):戰役完成後先播結尾,略過後才回標題。
+	var ending: StoryPagesScreen = get_tree().current_scene as StoryPagesScreen
+	assert_object(ending).append_failure_message("戰役完成應先進結尾,實得 %s" % _scene_name()).is_not_null()
+	if ending != null:
+		ending.skip()
+		await _wait_swap()
 	assert_str(_scene_name()).is_equal("TitleScreen")
 	await _release_current(original)
 

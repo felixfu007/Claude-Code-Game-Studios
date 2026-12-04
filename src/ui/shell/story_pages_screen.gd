@@ -269,6 +269,9 @@ func _build_nodes() -> void:
 
 
 func _apply_layout() -> void:
+	# 換場後下一個場景觸發 size_changed 時本畫面已離樹,get_viewport() 為 null(比照 TitleScreen 的守衛)。
+	if not is_inside_tree():
+		return
 	var win: Vector2 = get_viewport().get_visible_rect().size
 	var font_size: int = SupportConversationScreen.dialogue_font_size(Vector2i(int(win.x), int(win.y)))
 	var themed: Array[Control] = [_speaker_label, _text_label, _next_label, _skip_button]

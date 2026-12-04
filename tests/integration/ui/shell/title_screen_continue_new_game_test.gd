@@ -70,6 +70,15 @@ func _wait_swap() -> void:
 	await get_tree().process_frame
 
 
+## game-shell story-014(裁決 61):新遊戲先播開場;取得開場畫面並略過,之後才是原本斷言的去向。
+func _skip_opening() -> void:
+	var opening: StoryPagesScreen = get_tree().current_scene as StoryPagesScreen
+	assert_object(opening).append_failure_message("新遊戲應先進開場").is_not_null()
+	if opening != null:
+		opening.skip()
+		await _wait_swap()
+
+
 ## 掛上標題(可指定變種腳本),設為 current_scene。
 func _mount_title(mutant: Script = null) -> TitleScreen:
 	var title: Node = load(_TITLE_SCENE_PATH).instantiate()
@@ -238,6 +247,7 @@ func test_new_game_without_progress_starts_tutorial_directly_without_confirm() -
 
 	_row(title, "StartBattleRow").pressed.emit()
 	await _wait_swap()
+	await _skip_opening()
 
 	var battle: Node = get_tree().current_scene
 	assert_str(battle.name if battle != null else "null").is_equal("BattleScreen")
@@ -298,6 +308,7 @@ func test_confirm_restart_resets_campaign_and_enters_tutorial() -> void:
 
 	title.get_node("ConfirmOverlay/Panel/ContentMargin/Content/RestartButton").pressed.emit()
 	await _wait_swap()
+	await _skip_opening()
 
 	assert_int(CampaignProgress.current_mission()).append_failure_message("AC3:場次回起點").is_equal(1)
 	assert_int(_ledger_count()).append_failure_message("AC3:累積記錄為空").is_equal(0)

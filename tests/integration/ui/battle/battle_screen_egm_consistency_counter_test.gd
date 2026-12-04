@@ -127,8 +127,17 @@ func _func_body(src: String, func_name: String) -> String:
 	assert_int(start).append_failure_message("找不到函式 %s" % func_name).is_greater_equal(0)
 	if start < 0:
 		return ""
-	var end: int = src.find("\nfunc ", start + 1)
-	return src.substr(start, (end if end > start else src.length()) - start)
+	# 2026-12-04 裁決 63:函式本體止於下一個「不縮排的非空行」(下一個 func / static func / ## 文件註解 / 常數)。
+	# 原寫法只找 "\nfunc ",遇到全是 static func 的檔(hud_layout.gd)會一路讀到檔尾,把後面別的函式算進來。
+	var end: int = src.length()
+	var line_start: int = src.find("\n", start)
+	while line_start >= 0 and line_start + 1 < src.length():
+		var c: String = src[line_start + 1]
+		if c != "\t" and c != " " and c != "\n" and c != "\r":
+			end = line_start
+			break
+		line_start = src.find("\n", line_start + 1)
+	return src.substr(start, end - start)
 
 
 # ---- AC1 有計數器 ------------------------------------------------------------

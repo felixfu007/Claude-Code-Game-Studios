@@ -35,6 +35,8 @@ class _MutantConversationFirst extends BattleScreen:
 class _MutantLastMissionStillCampfire extends BattleScreen:
 	func _on_result_display_finished() -> void:
 		_proceed_to_next_mission = true
+		# story-013:結尾旗標優先於 _proceed_to_next_mission;變種要重現的是「舊行為」,故一併清掉。
+		_campaign_just_completed = false
 		super()
 
 
@@ -186,6 +188,13 @@ func test_campfire_flow_last_mission_victory_skips_campfire() -> void:
 	_win(battle)
 	battle._on_result_display_finished()
 	await _wait_swap()
+	assert_bool(get_tree().current_scene is CampfireScreen).is_false()
+	# game-shell story-013(裁決 61):戰役完成後先播結尾,略過後才回標題。
+	var ending: StoryPagesScreen = get_tree().current_scene as StoryPagesScreen
+	assert_object(ending).append_failure_message("最後一場勝利應先進結尾,實得 %s" % _scene_name()).is_not_null()
+	if ending != null:
+		ending.skip()
+		await _wait_swap()
 	assert_bool(get_tree().current_scene is CampfireScreen).is_false()
 	assert_str(_scene_name()).is_equal("TitleScreen")
 	await _release_current(original)

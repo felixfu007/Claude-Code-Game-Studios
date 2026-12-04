@@ -24,9 +24,25 @@ class _MutantConstantReason extends BattleScreen:
 
 
 ## story-032 mutant:以「原因文字為空」推斷可打(被禁止的寫法)。
+## 2026-12-04 午休發現 A 起,NO_LEGAL_TARGET 有文案,真實程式裡已不存在「不可打卻沒文字」的情境,
+## 故單獨「以文字為空推斷」的 mutant 在此情境與真品等價(抓不到)。mutant 因此同時還原
+## 舊行為(NO_LEGAL_TARGET 文字清空),這才重現當年被禁止的寫法會誤判的那個情境。
 class _MutantPlayableFromReasonText extends BattleScreen:
+	func card_unplayable_reason_text(card: Card) -> String:
+		if _controller._card_play_session.card_unplayable_reason(card) == CardCostPlan.Reason.NO_LEGAL_TARGET:
+			return ""
+		return super(card)
+
 	func card_face_playable(card: Card) -> bool:
 		return card_unplayable_reason_text(card) == ""
+
+
+## 2026-12-04 mutant:NO_LEGAL_TARGET 的原因文字被清空(舊行為)。新斷言必須抓到。
+class _MutantBlankNoLegalTargetText extends BattleScreen:
+	func card_unplayable_reason_text(card: Card) -> String:
+		if _controller._card_play_session.card_unplayable_reason(card) == CardCostPlan.Reason.NO_LEGAL_TARGET:
+			return ""
+		return super(card)
 
 
 func before_test() -> void:
@@ -183,7 +199,7 @@ func _scn_playable_blank(script: GDScript = null) -> bool:
 	return _reason_line(s) == ""
 
 
-## story-032 AC-3:NO_LEGAL_TARGET(點名者陣亡的甲類卡)—— 不可打,但原因行為空。
+## story-032 AC-3:NO_LEGAL_TARGET(點名者陣亡的甲類卡)—— 不可打;2026-12-04 午休發現 A 起原因行為「沒有可選的對象」。
 ## 回傳 [引擎原因是 NO_LEGAL_TARGET, card_faces.playable, 原因行文字]。
 func _scn_no_legal_target(script: GDScript = null) -> Array:
 	var s: BattleScreen = _instance(script)
@@ -197,11 +213,12 @@ func _scn_no_legal_target(script: GDScript = null) -> Array:
 	return [is_nlt, s._hand_bar.diagnostic_card_face_playable(0), line]
 
 
-func test_story032_ac3_no_legal_target_is_unplayable_with_empty_reason() -> void:
+func test_story032_ac3_no_legal_target_is_unplayable_with_reason_text() -> void:
 	var r: Array = _scn_no_legal_target()
 	assert_bool(r[0]).append_failure_message("前提:引擎原因應為 NO_LEGAL_TARGET").is_true()
 	assert_bool(r[1]).is_false()
-	assert_int((r[2] as String).length()).is_equal(0)
+	assert_str(r[2] as String).is_equal(Loc.localize(&"battle.card_reason.no_legal_target"))
+	assert_str(r[2] as String).is_equal("沒有可選的對象")
 
 
 func test_sensitivity_proof_story032_playable_from_reason_text_mutant_is_caught() -> void:
@@ -210,6 +227,14 @@ func test_sensitivity_proof_story032_playable_from_reason_text_mutant_is_caught(
 	assert_bool(real[0] and not real[1]).is_true()
 	var mutated: Array = _scn_no_legal_target(_MutantPlayableFromReasonText)
 	assert_bool(mutated[1]).append_failure_message("mutant 應把 NO_LEGAL_TARGET 誤判為可打").is_true()
+
+
+func test_sensitivity_proof_no_legal_target_blank_text_mutant_is_caught() -> void:
+	# 真品:原因行 = 「沒有可選的對象」;mutant 清空文字(舊行為)→ 原因行為空,AC-A3 斷言抓得到。
+	var real: Array = _scn_no_legal_target()
+	assert_str(real[2] as String).is_equal("沒有可選的對象")
+	var mutated: Array = _scn_no_legal_target(_MutantBlankNoLegalTargetText)
+	assert_str(mutated[2] as String).append_failure_message("mutant 應讓原因行變空").is_equal("")
 
 
 ## story-032 AC-3 / AC-4:兩張牌(一張永遠可打、一張點名 p1),殺 p1 後同一次重畫內即重算;

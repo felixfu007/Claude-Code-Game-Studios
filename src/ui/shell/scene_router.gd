@@ -20,6 +20,8 @@ const CAMPFIRE_SCENE_PATH: String = "res://src/ui/campfire/CampfireScreen.tscn"
 ## campfire story-006 的最小殼層(story-007 起不再被路由載入,僅留作其文字測試)。
 const CAMPFIRE_SHELL_SCENE_PATH: String = "res://src/ui/shell/CampfireShellScreen.tscn"
 const DECK_EDIT_SCENE_PATH: String = "res://src/ui/deck/DeckEditScreen.tscn"
+## game-shell story-012/013:開場/結尾頁面畫面。
+const STORY_PAGES_SCENE_PATH: String = "res://src/ui/shell/StoryPagesScreen.tscn"
 
 
 ## 載入並切換到指定場景。
@@ -174,6 +176,22 @@ static func go_to_deck_edit(tree: SceneTree, pre_configure: Callable = Callable(
 
 static func _enter_battle_after_deck_confirmed(tree: SceneTree) -> void:
 	enter_battle(tree)
+
+
+## game-shell story-013/014:進開場/結尾頁面畫面([StoryPagesScreen])。
+## [param sequence_id] 為 `opening` / `ending`;翻完或略過([signal StoryPagesScreen.story_finished],
+## 只發一次)後呼叫 [param next]。兩張工單共用本函式,只此一份。
+## 🔴 呼叫端只能是「一次性事件」的入口(標題的新遊戲、戰役完成),不得掛進 [method enter_battle]。
+static func go_to_story_pages(tree: SceneTree, sequence_id: String, next: Callable) -> Node:
+	var configure: Callable = func(instance: Node) -> void:
+		var screen: StoryPagesScreen = instance as StoryPagesScreen
+		if screen == null:
+			push_error("SceneRouter: go_to_story_pages target is not a StoryPagesScreen")
+			return
+		screen.sequence_id = sequence_id
+		if next.is_valid():
+			screen.story_finished.connect(next, CONNECT_ONE_SHOT)
+	return switch_to(tree, STORY_PAGES_SCENE_PATH, configure)
 
 
 ## 回到標題畫面。

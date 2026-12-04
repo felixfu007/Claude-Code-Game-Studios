@@ -4810,6 +4810,12 @@ func _build_cost_block(card: Card, caster_id: int) -> CardConfirmPanel.CostBlock
 			block.wear_cap = _card_cost_tuning.pair_cost_cap()
 		_:
 			block.kind = CardConfirmPanel.CostBlock.Kind.NONE
+			# 午休發現 B:零代價卡面板另列施放者(來源 = card.named_unit_id,UI 不自己猜);
+			# 沒有點名者(< 1)就留空 = 不顯示該列。
+			if card.named_unit_id >= 1:
+				var caster: Unit = _state.unit_by_id(card.named_unit_id)
+				if caster != null:
+					block.caster_name = unit_display_name(caster)
 	return block
 
 
@@ -6179,6 +6185,7 @@ func _on_battle_ended(outcome: BattleState.Outcome) -> void:
 				if advance_result == CampaignProgress.AdvanceResult.CAMPAIGN_COMPLETE:
 					_result_label.text = Loc.localize(TEXT_RESULT_CAMPAIGN_COMPLETE)
 					CampaignProgress.reset_campaign()
+					_campaign_just_completed = true
 			# total_missions == 0 代表讀取/解析失敗,campaign_total_missions() 自己
 			# 已經 push_error() 記錄原因——這裡不前進,不得默默假設任何場次數。
 		else:
@@ -6248,6 +6255,10 @@ func _on_result_display_finished() -> void:
 	# -> begin_mission()),不得就地重置。須在 _proceed_to_next_mission 判斷之前處理。
 	if _retry_same_mission:
 		SceneRouter.enter_battle(get_tree())
+		return
+	# game-shell story-013:剛打完最後一場 -> 先播結尾,翻完/略過後回標題。
+	if _campaign_just_completed:
+		SceneRouter.go_to_story_pages(get_tree(), "ending", SceneRouter.go_to_title.bind(get_tree()))
 		return
 	if not _proceed_to_next_mission:
 		return_to_title_screen()
@@ -6485,6 +6496,9 @@ var _pending_support_writes: Dictionary = {}
 var _proceed_to_next_mission: bool = false
 ## story-056:戰役戰敗時為 true(結果顯示後重打同一場而非回標題)。與 [member _proceed_to_next_mission] 並列、互斥。
 var _retry_same_mission: bool = false
+## game-shell story-013:剛打完最後一場(CAMPAIGN_COMPLETE)時為 true(結果顯示後播結尾再回標題)。
+## 與 [member _proceed_to_next_mission]、[member _retry_same_mission] 並列、互斥,不得併入前者。
+var _campaign_just_completed: bool = false
 
 ## game-shell story-008:教學場結果後的去向。NONE = 非教學(或教學資料讀取失敗 -> 回標題)。
 enum TutorialNext { NONE, TUTORIAL_BATTLE, CAMPAIGN }
@@ -6897,7 +6911,8 @@ func _tick_phase_banner(delta: float) -> void:
 ## [method CardPlaySession.card_unplayable_reason];本表只把引擎回傳的 [enum CardCostPlan.Reason]
 ## 翻成 UX 指定的鍵,不自行判斷任何原因。優先序(UX 1.3「多原因顯示最高者」)由引擎單一回傳值
 ## 的檢查順序決定,UI 不重排。回 &"" = 該原因沒有 UX 文案(不顯示任何行)。
-## story-020d:UX 1.3 #6~#9 已由引擎各回獨立 Reason,本表補齊。NO_LEGAL_TARGET 仍無文案(UX 表沒有對應列)。
+## story-020d:UX 1.3 #6~#9 已由引擎各回獨立 Reason,本表補齊。
+## 2026-12-04 午休發現 A:NO_LEGAL_TARGET 補文案「沒有可選的對象」(UX 規格 lunch-findings-ux 第二節)。
 static func unplayable_reason_key(reason: CardCostPlan.Reason) -> StringName:
 	match reason:
 		CardCostPlan.Reason.PARTNER_ABSENT:
@@ -6918,6 +6933,8 @@ static func unplayable_reason_key(reason: CardCostPlan.Reason) -> StringName:
 			return &"battle.card_reason.cannot_reach_format"
 		CardCostPlan.Reason.TARGET_HP_FULL:
 			return &"battle.card_reason.target_hp_full"
+		CardCostPlan.Reason.NO_LEGAL_TARGET:
+			return &"battle.card_reason.no_legal_target"
 	return &""
 
 

@@ -306,10 +306,13 @@ battle.card_hand.pair_names_format,%s×%s
 battle.card_reason.no_enemy_in_range,射程內沒有敵人
 battle.card_reason.cannot_reach_format,%s打不到
 battle.card_reason.target_hp_full,對象血量已滿
+battle.card_reason.no_legal_target,沒有可選的對象
 battle.relation.straddle.will_lose_format,%s將失去騎牆
 battle.card_confirm.effective_pair_row_format,%s　疊加後：攻擊 %d／防禦 %d
 battle.card_confirm.heal_preview_format,回復：血量 %d → %d
 battle.card_confirm.heal_preview_capped_format,回復：血量 %d → %d（已達上限）
+battle.card_confirm.caster_format,施放者：%s
+battle.card_confirm.cost_none,代價：無
 shell.title.continue,繼續
 shell.title.continue_no_progress,繼續（尚無進度）
 shell.title.new_game,新遊戲

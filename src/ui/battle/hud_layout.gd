@@ -367,15 +367,42 @@ static func consistency_counter_rect(window_size: Vector2i) -> Rect2:
 ## 2026-10-28 管理者試玩回饋:「會一直不小心按到關係圖,把按鈕做小一點」。
 ## 原本與一致率計數器同寬(安全區 30%)、同高;改為以小一級字級
 ## ([method small_font_size])為基準的小按鈕,左上角位置不變。
+##
+## 2026-12-04 午休發現 D:自然矩形若與棋盤任一格的血量帶([method hp_band_window_rect])
+## 相交,頂邊往下推到該帶下緣(寬高、左緣不變);不相交時與原位置逐字相同。
+## 血量帶由世界層畫在每格最上緣,介面層按鈕壓上去會蓋住血量讀數(游標不在該格時
+## 淡化也不會觸發)。倍率一律來自 [method WorldLayout.compute_scale](經 [method hp_band_window_rect])。
 static func relation_minimap_toggle_rect(window_size: Vector2i) -> Rect2:
 	var counter: Rect2 = consistency_counter_rect(window_size)
 	var fpx: float = float(font_size(window_size))
 	var small: float = float(small_font_size(window_size))
 	var gap: float = fpx * LABEL_GAP_MULTIPLIER
-	return Rect2(
+	var rect: Rect2 = Rect2(
 		Vector2(counter.position.x, counter.position.y + counter.size.y + gap),
 		Vector2(small * RELATION_TOGGLE_WIDTH_MULTIPLIER, small * RELATION_TOGGLE_HEIGHT_MULTIPLIER)
 	)
+	# 每次推到「相交到的最下一條帶」的下緣;列由上而下,至多推 BOARD_ROWS 次即穩定。
+	for _pass: int in range(BoardCoords.BOARD_ROWS + 1):
+		var pushed: bool = false
+		for row: int in range(BoardCoords.BOARD_ROWS):
+			for col: int in range(BoardCoords.BOARD_COLS):
+				var band: Rect2 = hp_band_window_rect(Vector2i(col, row), window_size)
+				if rect.intersects(band, false) and band.end.y > rect.position.y:
+					rect.position.y = band.end.y
+					pushed = true
+		if not pushed:
+			break
+	return rect
+
+
+## 午休發現 D:棋盤 [param cell] 的血量讀數帶在視窗像素中的矩形。
+## 位置取 [method BoardView.hp_text_rect_in_cell](單一出處),經與 [method cell_window_rect]
+## 同一條 [method WorldLayout.canvas_to_window_transform] 路徑放大,不重刻縮放公式。
+static func hp_band_window_rect(cell: Vector2i, window_size: Vector2i) -> Rect2:
+	var xf: Transform2D = WorldLayout.canvas_to_window_transform(window_size)
+	var band: Rect2 = BoardView.hp_text_rect_in_cell()
+	var scale: float = float(WorldLayout.compute_scale(window_size))
+	return Rect2(xf * (BoardCoords.grid_to_local(cell) + band.position), band.size * scale)
 
 
 ## 比 HUD 字級小一級:少一個像素字型基準 [constant GLYPH_PX],仍是它的整數倍(像素字不糊),
@@ -414,7 +441,11 @@ static func relation_minimap_rect(window_size: Vector2i) -> Rect2:
 static func relation_detail_rect(window_size: Vector2i, detail_height: float) -> Rect2:
 	var panel: Rect2 = relation_minimap_rect(window_size)
 	var gap: float = float(font_size(window_size)) * LABEL_GAP_MULTIPLIER
-	return Rect2(Vector2(panel.end.x + gap, panel.position.y), Vector2(panel.size.x, detail_height))
+	# 2026-12-04 午休發現 D 連帶:開關按鈕下推後面板頂邊跟著下移,固定高度的浮出卡底緣會壓到手牌列;
+	# 頂邊取「與面板頂齊」與「手牌列頂 - 間隙 - 卡高」中較高者(下界與 [method relation_minimap_rect] 同源)。
+	var bar_top: float = HandBar.slot_bar_rect(window_size, 1).position.y - gap
+	var top: float = minf(panel.position.y, bar_top - detail_height)
+	return Rect2(Vector2(panel.end.x + gap, top), Vector2(panel.size.x, detail_height))
 
 
 ## story-053:最左那顆底部按鈕(目前是 index 2 的「結束角色行動」)的矩形。

@@ -49,6 +49,16 @@ func _mount_at_root(node: Node) -> void:
 	await get_tree().process_frame
 
 
+## game-shell story-014(裁決 61):標題的新遊戲/略過教學先播開場;取得開場畫面並略過。
+func _skip_opening() -> void:
+	var opening: StoryPagesScreen = get_tree().current_scene as StoryPagesScreen
+	assert_object(opening).append_failure_message("新遊戲/略過教學應先進開場").is_not_null()
+	if opening != null:
+		opening.skip()
+		await get_tree().process_frame
+		await get_tree().process_frame
+
+
 ## 讓 TutorialProgress 停在第 [param index] 場(只用公開 API)。
 func _set_tutorial_index(index: int) -> void:
 	TutorialProgress.begin()
@@ -139,6 +149,7 @@ func test_title_start_row_enters_tutorial_mission_1() -> void:
 	title.get_node("Panel/ContentMargin/Rows/StartBattleRow").pressed.emit()
 	await get_tree().process_frame
 	await get_tree().process_frame
+	await _skip_opening()
 
 	var battle: BattleScreen = _current_battle()
 	assert_object(battle).is_not_null()
@@ -161,6 +172,7 @@ func test_title_skip_row_enters_campaign_mission_1_and_ends_tutorial() -> void:
 	skip.pressed.emit()
 	await get_tree().process_frame
 	await get_tree().process_frame
+	await _skip_opening()
 
 	var battle: BattleScreen = _current_battle()
 	assert_object(battle).is_not_null()

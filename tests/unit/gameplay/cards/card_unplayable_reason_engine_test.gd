@@ -162,3 +162,4 @@ func test_battle_screen_maps_new_reasons_to_ux_keys() -> void:
 	assert_str(String(BattleScreen.unplayable_reason_key(CardCostPlan.Reason.LOS_BLOCKED))).is_equal("battle.tile_info.attack_reason_los_blocked")
 	assert_str(String(BattleScreen.unplayable_reason_key(CardCostPlan.Reason.COMBO_CANNOT_REACH))).is_equal("battle.card_reason.cannot_reach_format")
 	assert_str(String(BattleScreen.unplayable_reason_key(CardCostPlan.Reason.TARGET_HP_FULL))).is_equal("battle.card_reason.target_hp_full")
+	assert_str(String(BattleScreen.unplayable_reason_key(CardCostPlan.Reason.NO_LEGAL_TARGET))).is_equal("battle.card_reason.no_legal_target")
