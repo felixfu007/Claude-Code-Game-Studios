@@ -123,6 +123,10 @@ Task: 🔴 **本機測試一律 `GODOT_BIN=<路徑> bash tools/build/run_tests_w
 - ✅ 管理者問「會不會都刷正好感」→ 總監 `all-positive-affinity-risk-2026-12-04.md` → 裁決 52 恢復 M8/M9 量測、53 結局聚合原則寫入 `endings.md` 未定事項第 7 項(`905412e`)。
 - ⏳ writer → `design/narrative/opening-ending-draft-2026-12-04.md`;⏳ systems-designer → `docs/reviews/m8-m9-measure-spec-2026-12-04.md`;⏳ lead-programmer(只查)→ `docs/reviews/opening-ending-tech-2026-12-04.md`。
 - ✅ 11:35 午休驅動 headless 重驗兩支 EXIT 0(loc-004 合入後)。11:58 背景鬧鐘。
+- ✅ 12:01 午休開窗 14 張(EXIT 0、SAVED 14、0 錯誤)→ art-director `production/qa/evidence/lunch-capture-review-2026-12-04.md`:營火次數修好;story-032 AC-10~13 通過、AC-14 待人工操作;開發用語 14 張皆無殘留。問題 A(暗化卡詳情無原因,可能驅動)/B(輸血面板無零代價與施放者)/C(確認面板大片空白)/D(左上血量讀數與「關係圖 [R]」重疊)→ ⏳ lead-programmer 分診 `docs/reviews/lunch-findings-triage-2026-12-04.md`。
+- 🔴 裁決 57~59:人偶全作兩句(開場 O-10 保留「受傷了我會幫忙」+ 結尾 E-05);略過教學也播開場;略過不確認。
+- ✅ producer:game-shell story-011~014(`fdfe89a`);campfire story-012、skill-card story-025 狀態改 Ready —— producer 依規則拒改既有檔,協調者依裁決 36 套用暫存副本(📌 收工時列給管理者);EPIC 表補 010~014(010 原漏列)。
+- ⏳ gdscript(worktree)實作 011→012;⏳ ai-programmer M8/M9 工具 `prototypes/m8-m9-campaign-measure-2026-12-04/`(D1~D4 協調者採規格提案值 —— 📌 收工列給管理者);⏳ writer 改寫 E-05(裁決 54)→ 之後協調者改 strings 對應列。
 - 🔴 12:00 午休:跑 `prototypes/capture-2026-12-04-lunch/` 兩支驅動(主目錄已 import)→ art-director 看。
 
 ## 🔴 第一百零八批(2026-12-03,公司,08:39 開工)—— 進行中,位階高於下方
