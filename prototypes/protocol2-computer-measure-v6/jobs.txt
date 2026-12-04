@@ -1,0 +1,18 @@
+vs01_orig 50 --level=1 --r2=yes
+vs01_flip 50 --terrain=res://prototypes/protocol2-computer-measure-v6/flip/vs01_terrain_flip.txt --roster=res://prototypes/protocol2-computer-measure-v6/flip/vs01_roster_flip.txt --affinity=res://assets/data/affinity/vs01_affinity_links.txt --cards=res://assets/data/cards/vs01_cards.txt
+vs02_orig_atk0 0 --level=2 --deck=default
+vs02_flip_atk0 0 --terrain=res://prototypes/heal-ab-check-2026-12-03/flip/vs02_terrain_flip.txt --roster=res://prototypes/heal-ab-check-2026-12-03/flip/vs02_roster_flip.txt --affinity=res://assets/data/affinity/vs02_affinity_links.txt --cards=res://assets/data/cards/vs02_cards.txt --deck=default
+vs02_orig_atk50 50 --level=2 --deck=default
+vs02_flip_atk50 50 --terrain=res://prototypes/heal-ab-check-2026-12-03/flip/vs02_terrain_flip.txt --roster=res://prototypes/heal-ab-check-2026-12-03/flip/vs02_roster_flip.txt --affinity=res://assets/data/affinity/vs02_affinity_links.txt --cards=res://assets/data/cards/vs02_cards.txt --deck=default
+vs03_orig_atk0 0 --level=3 --deck=default
+vs03_flip_atk0 0 --terrain=res://prototypes/heal-ab-check-2026-12-03/flip/vs03_terrain_flip.txt --roster=res://prototypes/heal-ab-check-2026-12-03/flip/vs03_roster_flip.txt --affinity=res://assets/data/affinity/vs03_affinity_links.txt --cards=res://assets/data/cards/vs02_cards.txt --deck=default
+vs03_orig_atk50 50 --level=3 --deck=default
+vs03_flip_atk50 50 --terrain=res://prototypes/heal-ab-check-2026-12-03/flip/vs03_terrain_flip.txt --roster=res://prototypes/heal-ab-check-2026-12-03/flip/vs03_roster_flip.txt --affinity=res://assets/data/affinity/vs03_affinity_links.txt --cards=res://assets/data/cards/vs02_cards.txt --deck=default
+vs04_orig_atk0 0 --level=4 --deck=default
+vs04_flip_atk0 0 --terrain=res://prototypes/heal-ab-check-2026-12-03/flip/vs04_terrain_flip.txt --roster=res://prototypes/heal-ab-check-2026-12-03/flip/vs04_roster_flip.txt --affinity=res://assets/data/affinity/vs04_affinity_links.txt --cards=res://assets/data/cards/vs02_cards.txt --deck=default
+vs04_orig_atk50 50 --level=4 --deck=default
+vs04_flip_atk50 50 --terrain=res://prototypes/heal-ab-check-2026-12-03/flip/vs04_terrain_flip.txt --roster=res://prototypes/heal-ab-check-2026-12-03/flip/vs04_roster_flip.txt --affinity=res://assets/data/affinity/vs04_affinity_links.txt --cards=res://assets/data/cards/vs02_cards.txt --deck=default
+vs05_orig_atk0 0 --level=5 --deck=default
+vs05_flip_atk0 0 --terrain=res://prototypes/heal-ab-check-2026-12-03/flip/vs05_terrain_flip.txt --roster=res://prototypes/heal-ab-check-2026-12-03/flip/vs05_roster_flip.txt --affinity=res://assets/data/affinity/vs05_affinity_links.txt --cards=res://assets/data/cards/vs02_cards.txt --deck=default
+vs05_orig_atk50 50 --level=5 --deck=default
+vs05_flip_atk50 50 --terrain=res://prototypes/heal-ab-check-2026-12-03/flip/vs05_terrain_flip.txt --roster=res://prototypes/heal-ab-check-2026-12-03/flip/vs05_roster_flip.txt --affinity=res://assets/data/affinity/vs05_affinity_links.txt --cards=res://assets/data/cards/vs02_cards.txt --deck=default
