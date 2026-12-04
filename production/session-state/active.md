@@ -127,6 +127,11 @@ Task: 🔴 **本機測試一律 `GODOT_BIN=<路徑> bash tools/build/run_tests_w
 - 🔴 裁決 57~59:人偶全作兩句(開場 O-10 保留「受傷了我會幫忙」+ 結尾 E-05);略過教學也播開場;略過不確認。
 - ✅ producer:game-shell story-011~014(`fdfe89a`);campfire story-012、skill-card story-025 狀態改 Ready —— producer 依規則拒改既有檔,協調者依裁決 36 套用暫存副本(📌 收工時列給管理者);EPIC 表補 010~014(010 原漏列)。
 - ⏳ gdscript(worktree)實作 011→012;⏳ ai-programmer M8/M9 工具 `prototypes/m8-m9-campaign-measure-2026-12-04/`(D1~D4 協調者採規格提案值 —— 📌 收工列給管理者);⏳ writer 改寫 E-05(裁決 54)→ 之後協調者改 strings 對應列。
+- ✅ 裁決 60(人偶外觀不具體「看不清它的臉」);總監自決:E-06 保留、E-10 不顯示引號。
+- ✅ 分診 `lunch-findings-triage-2026-12-04.md`:A 驅動造成(+設計空缺 NO_LEGAL_TARGET 無文案)、B/C 設計如此、D 真缺陷(第 2~5 場開局必撞)。UX `lunch-findings-ux-2026-12-04.md`(按鈕下移到血量帶下、「沒有可選的對象」、零代價面板加施放者/代價:無)—— 三項不需管理者。📌 UX 說 `card-rework-ui-2026-11-17.md` 1.1/1.3 需補列(既有文件,待問)。⏳ ui-programmer(worktree)實作 D/A/B。
+- ✅ **011+012 合入 `e5dc816`**(協調者 worktree 全套 `ENGINE EXIT = 0` / `2874 … 0 failures` / `(276/276)`;mutant `_finish` 守衛 → `test_skip_via_menu_action_emits_once` 紅已還原)。協調者先改 p09(裁決 60)、p05(裁決 54)字串。
+- ⏳ gdscript(worktree)實作 013+014 接線。⏳ ai-programmer M8/M9(撞 40 回合上限但有背景工作在跑,等它自己回報)。
+- 📌 教訓:派工時協調者 cwd 停在某 worktree → 子代理把檔寫進那個 worktree(UX 規格)。派工前先 cd 回主目錄。
 - 🔴 12:00 午休:跑 `prototypes/capture-2026-12-04-lunch/` 兩支驅動(主目錄已 import)→ art-director 看。
 
 ## 🔴 第一百零八批(2026-12-03,公司,08:39 開工)—— 進行中,位階高於下方
