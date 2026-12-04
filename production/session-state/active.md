@@ -132,6 +132,12 @@ Task: 🔴 **本機測試一律 `GODOT_BIN=<路徑> bash tools/build/run_tests_w
 - ✅ **011+012 合入 `e5dc816`**(協調者 worktree 全套 `ENGINE EXIT = 0` / `2874 … 0 failures` / `(276/276)`;mutant `_finish` 守衛 → `test_skip_via_menu_action_emits_once` 紅已還原)。協調者先改 p09(裁決 60)、p05(裁決 54)字串。
 - ⏳ gdscript(worktree)實作 013+014 接線。⏳ ai-programmer M8/M9(撞 40 回合上限但有背景工作在跑,等它自己回報)。
 - 📌 教訓:派工時協調者 cwd 停在某 worktree → 子代理把檔寫進那個 worktree(UX 規格)。派工前先 cd 回主目錄。
+- ✅ 013+014 與午休 D/A/B 合併在主目錄驗收 → **`c60b00c` + `97fe492`**(協調者主目錄全套 `ENGINE EXIT = 0` / `2901 … 0 failures` / `(278/278)`;mutant:按鈕下推 range(0) → `test_relation_toggle_never_intersects_any_hp_band` 紅;結尾旗標 false → `test_last_mission_victory_plays_ending_then_title_after_paging_through` 紅;皆還原)。🔴 `git apply --3way` 會加入暫存區 → 協調者當場 `git reset -q` 退出暫存,驗完才 add(避免 12-03 那次誤提交)。
+- 🔴 裁決 61~63:舊測試補略過步驟 + story_pages_screen 離樹守衛;下放第②類擴充寫入 CLAUDE.md(`7ba78f0`);egm 計數器測試 `_func_body` 讀到檔尾的漏洞改為止於下一個不縮排行。
+- ✅ M8/M9 量測 `edce90a`(ai-programmer 在主目錄提交,只動自己資料夾):判定「量不出」(G2 未過:B0 已九成勝);反向訊號全質問最強。⚠️ 協調者未能獨立重數(原始輸出多組共用策略名)。🔴 **裁決 64(管理者逐字):質問較強是刻意的力量誘惑、引向 BAD END,「請你務必了解這件事」** → 已存長期記憶 + 總監評估加註(`fdb381a`)。規格假設「每次 +0.5 疊加」被實測推翻(單次約 0.29~0.50),k 要用實測 v 訂。
+- ✅ game-shell 011~014 → Done-pending-visual(`cd34635`)。
+- ⏳ ux-designer 補 `design/ux/card-rework-ui-2026-11-17.md`(裁決 65);⏳ godot-specialist 下次午休驅動 `prototypes/capture-2026-12-07-lunch/`;⏳ game-designer 核對兩句說明(裁決 47)→ 之後派實作。
+- 📝 `production/PROJECT-STATUS.md` 已重寫草稿(未提交;收工時依最新狀態定稿)。
 - 🔴 12:00 午休:跑 `prototypes/capture-2026-12-04-lunch/` 兩支驅動(主目錄已 import)→ art-director 看。
 
 ## 🔴 第一百零八批(2026-12-03,公司,08:39 開工)—— 進行中,位階高於下方
