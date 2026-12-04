@@ -1,0 +1,19 @@
+block            atk      | ign win      use win      | distinct  distinct  |                           | atk plays ign/use  kills ign/use  games_with_atk ign/use
+vs01_flip        atk_floor=50 |   88/96   91.7%   88/96   91.7% | 24 / 24 | plays 0/0 kills 0/0 games 0/0
+vs01_orig        atk_floor=50 |   84/96   87.5%   92/96   95.8% | 24 / 24 | plays 0/0 kills 0/0 games 0/0
+vs02_flip_atk0   atk_floor=0 |   88/96   91.7%   76/96   79.2% | 26 / 23 | plays 0/0 kills 0/0 games 0/0
+vs02_flip_atk50  atk_floor=50 |   90/96   93.8%   85/96   88.5% | 50 / 77 | plays 70/147 kills 20/49 games 49/87
+vs02_orig_atk0   atk_floor=0 |   68/96   70.8%   96/96   100.0% | 26 / 30 | plays 0/0 kills 0/0 games 0/0
+vs02_orig_atk50  atk_floor=50 |   69/96   71.9%   94/96   97.9% | 57 / 76 | plays 94/155 kills 18/36 games 53/86
+vs03_flip_atk0   atk_floor=0 |   76/96   79.2%   76/96   79.2% | 26 / 27 | plays 0/0 kills 0/0 games 0/0
+vs03_flip_atk50  atk_floor=50 |   74/96   77.1%   92/96   95.8% | 73 / 66 | plays 140/146 kills 47/54 games 81/87
+vs03_orig_atk0   atk_floor=0 |   51/96   53.1%   84/96   87.5% | 30 / 29 | plays 0/0 kills 0/0 games 0/0
+vs03_orig_atk50  atk_floor=50 |   60/96   62.5%   84/96   87.5% | 70 / 54 | plays 127/107 kills 48/52 games 65/61
+vs04_flip_atk0   atk_floor=0 |   72/96   75.0%   96/96   100.0% | 27 / 27 | plays 0/0 kills 0/0 games 0/0
+vs04_flip_atk50  atk_floor=50 |   74/96   77.1%   94/96   97.9% | 58 / 74 | plays 113/145 kills 44/62 games 63/85
+vs04_orig_atk0   atk_floor=0 |   77/96   80.2%   92/96   95.8% | 28 / 27 | plays 0/0 kills 0/0 games 0/0
+vs04_orig_atk50  atk_floor=50 |   73/96   76.0%   90/96   93.8% | 59 / 68 | plays 81/127 kills 28/51 games 51/81
+vs05_flip_atk0   atk_floor=0 |   76/96   79.2%   88/96   91.7% | 30 / 26 | plays 0/0 kills 0/0 games 0/0
+vs05_flip_atk50  atk_floor=50 |   88/96   91.7%   87/96   90.6% | 68 / 59 | plays 148/120 kills 39/50 games 73/64
+vs05_orig_atk0   atk_floor=0 |   26/96   27.1%   74/96   77.1% | 30 / 26 | plays 0/0 kills 0/0 games 0/0
+vs05_orig_atk50  atk_floor=50 |   29/96   30.2%   87/96   90.6% | 60 / 55 | plays 91/108 kills 31/49 games 56/56
