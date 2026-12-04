@@ -308,3 +308,4 @@ Corrosion_Total = Σ Corrosion(character_i),  i = 1..5
 | 4 | 腐蝕總和門檻 `THRESHOLD_BAD` 的**具體數值** | 待可玩版本量測後定案 |
 | 5 | 對立結局第九關示意台詞、收尾文案 | `writer`（本檔僅提供情感基調要求） |
 | 6 | 🔴 **範例卡名「我們來比賽」與對立卡的新情感 register 不符，需要一組新範例卡名** | `writer`／`game-designer`（**本檔只登記缺口、不自行命名**） |
+| 7 | 🔴 **`AggregatePolarity()` 聚合原則已定(2026-12-04 管理者裁決,`docs/reviews/rulings-2026-12-03.md` 第 53 列)**:**結局看關係「怎麼走過來」,不看十組正負加總** —— 理由:加總制會讓「全刷正」或「全刷負」成為固定打法(`docs/reviews/all-positive-affinity-risk-2026-12-04.md`)。資料面可行:好感度數值池保留每筆變化歷程(`game-concept.md`「資料結構與軌跡範圍裁決」)。**具體算法仍未定** | `game-designer`(算法)/ 管理者(原則已定) |
