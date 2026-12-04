@@ -1,0 +1,35 @@
+# 開場/結尾頁面順序表 — 固定欄位順序:
+# sequence_id,seq,speaker,text_key
+#
+# sequence_id   頁面序列識別碼:opening(開場)/ ending(結尾)。
+# seq           該序列內的頁序(整數,同一序列內不得重複;依小到大播放,不必連號)。
+# speaker       說話者。合法值只有兩種:空 = 旁白、doll = 人偶(顯示 story.speaker.doll)。
+#               角色對白頁的角色名寫在正文裡,speaker 欄仍留空。
+# text_key      strings.csv 的鍵。
+#
+# 解析器:src/gameplay/narrative/story_pages_script.gd。改說話者、增刪一頁只動本檔與 strings.csv。
+# 正文草稿(Provisional):design/narrative/opening-ending-draft-2026-12-04.md
+# 人偶全作兩句:開場 O-10(opening seq 10)+ 結尾 E-05(ending seq 5),裁決 57。
+opening,1,,story.opening.p01
+opening,2,,story.opening.p02
+opening,3,,story.opening.p03
+opening,4,,story.opening.p04
+opening,5,,story.opening.p05
+opening,6,,story.opening.p06
+opening,7,,story.opening.p07
+opening,8,,story.opening.p08
+opening,9,,story.opening.p09
+opening,10,doll,story.opening.p10
+opening,11,,story.opening.p11
+opening,12,,story.opening.p12
+opening,13,,story.opening.p13
+ending,1,,story.ending.p01
+ending,2,,story.ending.p02
+ending,3,,story.ending.p03
+ending,4,,story.ending.p04
+ending,5,doll,story.ending.p05
+ending,6,,story.ending.p06
+ending,7,,story.ending.p07
+ending,8,,story.ending.p08
+ending,9,,story.ending.p09
+ending,10,,story.ending.p10
