@@ -1,6 +1,10 @@
 # Active Session State
 
 <!-- STATUS -->
+Epic: **第一百零九批(2026-12-04,公司)收工。** 提交:loc-004 清開發用語 `d55e447`、開場/結尾頁面 `e5dc816`、接進流程 + 午休三修 `c60b00c`、先猜後看說明 `f9ad8f1`、默契耗損說明 `6ae7444`;文件:瘦身 `3d0640e`、CLAUDE.md 裁決 34/36/62、核心句 `4fa9cab`;測試 2840 → 2913(全綠)。
+Feature: 🔴 今日裁決 40~65(逐字 `docs/reviews/rulings-2026-12-03.md`「2026-12-04 續」):核心句改「靠數值有機會贏,靠關係才贏得穩」;開場結尾世界事實(人偶全作兩句、不講為何被帶來、結尾揭曉敵人是祂造、完整沿用定稿醫院+讀心、人偶外觀「看不清它的臉」、「受傷了我會幫忙」保留並將來加人偶幫忙機制);🔴 **裁決 64:質問/對立較強是刻意的力量誘惑、引向 BAD END —— 不得修平**;測試分兩層、決定權下放(含總監可決定已核准範圍內數值、舊測試補到達步驟)。
+Task: 🔴 **下次第一件:git pull + CI;第二件:午休 12:00 開窗(先 `--headless --import`)跑 `prototypes/capture-2026-12-07-lunch/` → art-director 審(開場/結尾頁、左上按鈕、零代價面板、無合法對象原因;另看默契耗損說明句一行是否成立);第三件:問管理者陌生人試玩前置(UX 實機全畫面走查 + 12 條門檻)何時開始;另:待登記/待辦 —— 人偶幫忙機制(裁決 56,未設計)、腐蝕與結局判定未實作(壞結局代價需讓玩家感覺得到,裁決 64 連帶)、確認面板「高度貼內容」小單(午休問題 C)、確認面板焦點樣式(C 後半,無障礙)、甲類臨時修正 ≥3 條時面板仍超出(實際能否疊到 3 條未查)、M9 k 值要用實測 v 訂(規格假設被推翻)、`NO_LEGAL_TARGET` 資料錯誤路徑會誤顯示「沒有可選的對象」。** 全程台灣繁體中文;對管理者用角色姓名;午休外不開窗;派工前先 cd 回主目錄(子代理會寫進協調者當下 cwd 的 worktree)。
+以下為第一百零八批原狀態列。
 Epic: **第一百零八批(2026-12-03,公司)收工。** 提交:009 `0881720`、009 後續 `5a70ea8`、補血卡 story-031 `fe05f68`、營火次數修正 `acf9a1e`、vs05 +5% `b62759d`、文件同步 `bf730e5`、story-032 逐張暗化(見下方第一百零八批節);測試 2790 → 約 2840(全綠)。
 Feature: 🔴 今日裁決 23 項(逐字 `docs/reviews/rulings-2026-12-03.md`):數值承諾先 → 前置驗證(關係有用 38 vs 25/40)→ 管理者指出「無回血=數值互換」→ 關係補血卡入表 + 輸血零代價補 5 ×2 → 電腦對戰 v5 會打補血卡 → C 路線只調 vs05 +5% → 午休截圖 → 營火次數修正、story-030 結案、story-032 逐張暗化。
 Task: 🔴 **下次第一件:git pull + CI;第二件:接續 localization story-004 清開發用語(worktree `agent-afdd34a3f3767aa99` 最後 `69140f4`;全套 18 failures —— 9 條舊字面值機械更新、2 條衝突已裁決(rulings 第 29、30 列):徽章 `deck.badge.maybe_dead` =「恐打不出」、`deck.detail.maybe_dead` =「本場可能打不出這張牌（相關角色未出戰）」(第 31 列;loc_dev_jargon_cleanup_test 字數上限 4 維持);劇本原稿 `design/narrative/support-conversations-script.md` 也改全形(只換標點不改字,依裁決 30 可直接改);詳見第一百零八批節;未完成就續派,改 CSV 一律走 run_tests_with_import,協調者自行重跑驗收、故意改壞;合入用不帶 --index 的 apply);第三件:午休開窗(先 `--headless --import`)跑 `prototypes/capture-2026-12-04-lunch/` 兩支驅動 → art-director 看(營火次數、逐張暗化收合同形/十字正方、輸血確認);另:🔴 流程改善裁決 33~39(rulings 末節):33 已做(5 位實作專家 maxTurns 40);34 測試分兩層、36 決定權下放 + 部分決策可問遊戲總監 → 擬 CLAUDE.md 稿給管理者看;35 語系表列數測試改不鎖總數(派工);38 交接檔 >7 天批次封存(併入瘦身);39 電腦對戰加局數 + 會打攻擊卡(派 ai-programmer);37 不同意 —— 17:30 關機、公司下班遠端關機,截圖只能午休。🔴 裁決第 32 列 —— 派專家(lead-programmer 管 coding-standards、technical-director 管 technical-preferences)逐段標「規則/歷史」,瘦身版放暫存區 + 對照表(規則一條不少),管理者核准後才替換;之後問管理者:兩句說明文字是否一起做(producer 自行列後續)、game-concept 核心句措辭、開場與結尾何時開始。** story-032 已提交(`09b37e0` 誤一併提交 + `d31a4ee` 補記,主目錄全套 2840 綠)。全程台灣繁體中文;對管理者用角色姓名;午休外不開窗。
@@ -138,6 +142,9 @@ Task: 🔴 **本機測試一律 `GODOT_BIN=<路徑> bash tools/build/run_tests_w
 - ✅ game-shell 011~014 → Done-pending-visual(`cd34635`)。
 - ⏳ ux-designer 補 `design/ux/card-rework-ui-2026-11-17.md`(裁決 65);⏳ godot-specialist 下次午休驅動 `prototypes/capture-2026-12-07-lunch/`;⏳ game-designer 核對兩句說明(裁決 47)→ 之後派實作。
 - 📝 `production/PROJECT-STATUS.md` 已重寫草稿(未提交;收工時依最新狀態定稿)。
+- ✅ UX 確認面板規格補列 `a5f5289`(裁決 65,純新增)。✅ 下次午休驅動 `prototypes/capture-2026-12-07-lunch/`(16 張;headless 讀數:兩解析度按鈕與血量帶零交集、施放者徐培恩、原因「沒有可選的對象」;全部真實場景+真實規則到達,未竄改資料)。
+- ✅ 兩句說明:「先猜後看」設定說明 + 三處過時註解合入 `f9ad8f1`(協調者主目錄全套 `ENGINE EXIT = 0` / `2905 … 0 failures` / `(279/279)`;mutant 說明句改空 → `test_hint_text_is_localized_and_visible` 紅已還原)。
+- ✅ 「默契耗損」說明句合入 `6ae7444`(總監縮短版一行 + 甲類攻防兩列合併;6 組合不超出;協調者主目錄全套 `ENGINE EXIT = 0` / `2913 … 0 failures` / `(280/280)`;mutant 說明句改空 → `test_wear_shows_hint_every_time` 紅已還原)。原:960×540 甲類面板超出 13~43px。已知 3 條以上修正仍超出。UX 解法 `fray-hint-overflow-ux-2026-12-04.md`(三步階梯);總監定稿縮短版「耗損讓好感加成變差，滿了不能搭檔出牌。」(19 字;不得刪「出牌」)。⏳ ui-programmer 在同 worktree 實作(16:20 前 commit)。
 - 🔴 12:00 午休:跑 `prototypes/capture-2026-12-04-lunch/` 兩支驅動(主目錄已 import)→ art-director 看。
 
 ## 🔴 第一百零八批(2026-12-03,公司,08:39 開工)—— 進行中,位階高於下方
