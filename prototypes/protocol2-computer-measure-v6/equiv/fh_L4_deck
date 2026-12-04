@@ -1,0 +1,39 @@
+
+HEALSUM arm=ignore v=0 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=0 outcome=VICTORY rounds=4 neardeath=0 phi_avg=3.000 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=15,26,22,26,22 first_round=1 guard_events=5 guard_nonzero=3
+HEALSUM arm=use v=0 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=use v=0 outcome=VICTORY rounds=4 neardeath=1 phi_avg=6.500 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=30,26,16,6,19 first_round=1 guard_events=6 guard_nonzero=4
+HEALPLAY arm=ignore v=1 round=5 card=card_25 recipient=4 recipient_hp=11->16 hp_changes=4:11->16 cost_kind=NONE cost_amount=0 relation=0
+HEALSUM arm=ignore v=1 plays=1 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=1 outcome=VICTORY rounds=5 neardeath=0 phi_avg=0.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=23,19,16,16,22 first_round=1 guard_events=7 guard_nonzero=4
+HEALSUM arm=use v=1 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=use v=1 outcome=VICTORY rounds=5 neardeath=1 phi_avg=6.400 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=24,11,11,6,30 first_round=1 guard_events=8 guard_nonzero=5
+HEALSUM arm=ignore v=2 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=4
+RESULT arm=ignore v=2 outcome=VICTORY rounds=6 neardeath=1 phi_avg=0.667 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=13,2,12,18,17 first_round=1 guard_events=11 guard_nonzero=5
+HEALSUM arm=use v=2 plays=0 rounds_heal_in_hand=4 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=2 outcome=VICTORY rounds=4 neardeath=1 phi_avg=8.500 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=30,21,22,5,30 first_round=1 guard_events=4 guard_nonzero=4
+HEALSUM arm=ignore v=3 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=ignore v=3 outcome=VICTORY rounds=5 neardeath=0 phi_avg=0.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=24,10,9,26,30 first_round=1 guard_events=5 guard_nonzero=4
+HEALSUM arm=use v=3 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=use v=3 outcome=VICTORY rounds=5 neardeath=0 phi_avg=6.400 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=23,26,22,26,14 first_round=1 guard_events=5 guard_nonzero=5
+HEALSUM arm=ignore v=4 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=ignore v=4 outcome=VICTORY rounds=7 neardeath=1 phi_avg=3.143 raw_outcome=VICTORY aborted=false reason= phi_samples=7 final_hp=21,26,22,18,8 first_round=1 guard_events=7 guard_nonzero=1
+HEALSUM arm=use v=4 plays=0 rounds_heal_in_hand=3 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=use v=4 outcome=VICTORY rounds=4 neardeath=0 phi_avg=6.500 raw_outcome=VICTORY aborted=false reason= phi_samples=4 final_hp=23,20,16,20,27 first_round=1 guard_events=5 guard_nonzero=5
+HEALSUM arm=ignore v=5 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=5 outcome=VICTORY rounds=5 neardeath=0 phi_avg=2.000 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=17,17,22,18,24 first_round=1 guard_events=5 guard_nonzero=4
+HEALSUM arm=use v=5 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=use v=5 outcome=VICTORY rounds=5 neardeath=1 phi_avg=8.800 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=9,26,22,26,30 first_round=1 guard_events=6 guard_nonzero=6
+HEALSUM arm=ignore v=6 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=3
+RESULT arm=ignore v=6 outcome=DEFEAT rounds=6 neardeath=5 phi_avg=1.667 raw_outcome=DEFEAT aborted=false reason= phi_samples=6 final_hp=5,26,22,9 first_round=1 guard_events=12 guard_nonzero=6
+HEALSUM arm=use v=6 plays=0 rounds_heal_in_hand=5 rounds_heal_in_hand_and_unit_le_thr=1
+RESULT arm=use v=6 outcome=VICTORY rounds=5 neardeath=0 phi_avg=7.600 raw_outcome=VICTORY aborted=false reason= phi_samples=5 final_hp=30,18,12,11,30 first_round=1 guard_events=5 guard_nonzero=4
+HEALSUM arm=ignore v=7 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=0
+RESULT arm=ignore v=7 outcome=VICTORY rounds=6 neardeath=0 phi_avg=-1.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=24,18,14,26,16 first_round=1 guard_events=7 guard_nonzero=7
+HEALSUM arm=use v=7 plays=0 rounds_heal_in_hand=6 rounds_heal_in_hand_and_unit_le_thr=2
+RESULT arm=use v=7 outcome=VICTORY rounds=6 neardeath=0 phi_avg=5.000 raw_outcome=VICTORY aborted=false reason= phi_samples=6 final_hp=17,12,22,26,20 first_round=1 guard_events=6 guard_nonzero=6
+SIGSUM arm=ignore distinct=8 of 8
+SIGSUM arm=use distinct=8 of 8
+GUARDSUM guard_events=104 guard_nonzero=73
+DONE
+ENGINE EXIT=0
