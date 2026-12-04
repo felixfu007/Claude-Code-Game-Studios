@@ -1,0 +1,22 @@
+CA_S1_m0_nocards --strategy=S1 --dir=orig --m=0 --cards=no
+B0_orig --strategy=B0 --dir=orig --levels=1,2,3,4,5
+B0_flip --strategy=B0 --dir=flip --levels=1,2,3,4,5
+S1_orig --strategy=S1 --dir=orig
+S1_flip --strategy=S1 --dir=flip
+S2_orig --strategy=S2 --dir=orig
+S2_flip --strategy=S2 --dir=flip
+S3_orig --strategy=S3 --dir=orig
+S3_flip --strategy=S3 --dir=flip
+S4_orig --strategy=S4 --dir=orig
+S4_flip --strategy=S4 --dir=flip
+S5_orig --strategy=S5 --dir=orig
+S5_flip --strategy=S5 --dir=flip
+S1cap_orig --strategy=S1 --dir=orig --deckmax=99
+S1cap_flip --strategy=S1 --dir=flip --deckmax=99
+S2cap_orig --strategy=S2 --dir=orig --deckmax=99
+S2cap_flip --strategy=S2 --dir=flip --deckmax=99
+CB_S1_m0_cards --strategy=S1 --dir=orig --m=0
+CB_S2_m0_cards --strategy=S2 --dir=orig --m=0
+CC_S1_nocards --strategy=S1 --dir=orig --cards=no
+CC_S2_nocards --strategy=S2 --dir=orig --cards=no
+CN_B0_seed4 --strategy=B0 --dir=orig --seedoff=4

@@ -1,0 +1,41 @@
+CELL win% (n=96 each)
+B0  orig L2= 97.9(n=96) L3= 87.5(n=96) L4= 93.8(n=96) L5= 90.6(n=96)
+B0  flip L2= 88.5(n=96) L3= 95.8(n=96) L4= 97.9(n=96) L5= 90.6(n=96)
+S1  orig L2= 93.8(n=96) L3= 92.7(n=96) L4= 82.3(n=96) L5= 75.0(n=96)
+S1  flip L2= 94.8(n=96) L3= 90.6(n=96) L4= 92.7(n=96) L5= 88.5(n=96)
+S2  orig L2= 97.9(n=96) L3= 96.9(n=96) L4=100.0(n=96) L5=100.0(n=96)
+S2  flip L2= 76.0(n=96) L3=100.0(n=96) L4=100.0(n=96) L5=100.0(n=96)
+S3  orig L2= 99.0(n=96) L3= 79.2(n=96) L4= 96.9(n=96) L5= 86.5(n=96)
+S3  flip L2= 90.6(n=96) L3= 94.8(n=96) L4= 99.0(n=96) L5= 87.5(n=96)
+S4  orig L2= 93.8(n=96) L3= 68.8(n=96) L4= 91.7(n=96) L5= 83.3(n=96)
+S4  flip L2= 94.8(n=96) L3= 86.5(n=96) L4= 96.9(n=96) L5= 95.8(n=96)
+S5  orig L2= 97.9(n=96) L3=100.0(n=96) L4=100.0(n=96) L5=100.0(n=96)
+S5  flip L2= 76.0(n=96) L3= 94.8(n=96) L4=100.0(n=96) L5=100.0(n=96)
+Dmean(S1,B0) = -4.04
+Dmean(S2,B0) = +3.52
+Dmean(S3,B0) = -1.17
+Dmean(S4,B0) = -3.91
+Dmean(S5,B0) = +3.26
+mean(S1)=88.80
+mean(S3)=91.67
+mean(S4)=88.93
+mean(S2)=96.35
+mean(S5)=96.09
+P*=S3 N*=S2 G=-4.69
+cell orig L2: P*=99.0 N*=97.9 dcell=+1.0 informative=no S1_campplays=1.23 S2_campplays=1.18 G3ok=yes
+cell orig L3: P*=79.2 N*=96.9 dcell=-17.7 informative=yes S1_campplays=1.21 S2_campplays=0.65 G3ok=yes
+cell orig L4: P*=96.9 N*=100.0 dcell=-3.1 informative=no S1_campplays=1.04 S2_campplays=0.58 G3ok=yes
+cell orig L5: P*=86.5 N*=100.0 dcell=-13.5 informative=yes S1_campplays=1.35 S2_campplays=0.89 G3ok=yes
+cell flip L2: P*=90.6 N*=76.0 dcell=+14.6 informative=yes S1_campplays=1.26 S2_campplays=1.17 G3ok=yes
+cell flip L3: P*=94.8 N*=100.0 dcell=-5.2 informative=yes S1_campplays=1.21 S2_campplays=0.53 G3ok=yes
+cell flip L4: P*=99.0 N*=100.0 dcell=-1.0 informative=no S1_campplays=1.12 S2_campplays=0.55 G3ok=yes
+cell flip L5: P*=87.5 N*=100.0 dcell=-12.5 informative=yes S1_campplays=1.34 S2_campplays=0.86 G3ok=yes
+informative(after G3)=5  frac(dcell>=10)=0.20  any(dcell<=-10)=1  G3-excluded=0
+G2: max|Dmean(S,B0)|=4.04  (need >=5) -> FAIL
+NOISE: Dmean(CN_B0_seed4,B0_orig; 4 orig cells)=-1.56 (need |.|<7) -> PASS
+G (pre-gate color) = GREEN
+SEC1 (vs B0, >=20 flag):
+SEC2 Dmean(S4,S1)=+0.13 (>=10 flags McKenzie cost)
+SEC3 Dmean(S3,S1)=+2.86 (report only)
+SEC5 cap arm Dmean(S1cap,S2cap)=-5.86 color=GREEN (main G color=GREEN)
+SEC6 (orig 4 cells) Dmean(S1,S2): full=-12.76  C-B pure-card=-3.91  C-C pure-relation=-15.10

@@ -22,9 +22,9 @@ END{
   g2max=0; for(i=2;i<=6;i++){ if(absv(dm[SS[i]])>g2max) g2max=absv(dm[SS[i]]) }
   # P*, N*
   best=-1e9; for(s in W){}
-  split("S1 S3 S4", PF, " "); split("S2 S5", NF, " ")
+  split("S1 S3 S4", PF, " "); split("S2 S5", NFA, " ")
   bp=-1e9; for(i=1;i<=3;i++){ m=mean_cells(PF[i]); printf "mean(%s)=%.2f\n", PF[i], m; if(m>bp){bp=m; P=PF[i]} }
-  bn=-1e9; for(i=1;i<=2;i++){ m=mean_cells(NF[i]); printf "mean(%s)=%.2f\n", NF[i], m; if(m>bn){bn=m; Nn=NF[i]} }
+  bn=-1e9; for(i=1;i<=2;i++){ m=mean_cells(NFA[i]); printf "mean(%s)=%.2f\n", NFA[i], m; if(m>bn){bn=m; Nn=NFA[i]} }
   G=delta_mean(P,Nn); printf "P*=%s N*=%s G=%+.2f\n", P, Nn, G
   # informative cells + G3
   ninfo=0; npos=0; anyrev=0; g3fail=0
