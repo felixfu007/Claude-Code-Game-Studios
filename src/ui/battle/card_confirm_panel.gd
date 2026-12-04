@@ -116,6 +116,9 @@ const TEXT_TITLE_FALLBACK: StringName = &"battle.card_confirm.title_fallback"
 const TEXT_TARGET_FORMAT_SINGLE: StringName = &"battle.card_confirm.target_format_single"
 const TEXT_DELTA_ATK_FORMAT: StringName = &"battle.card_confirm.delta_atk_format"
 const TEXT_DELTA_DEF_FORMAT: StringName = &"battle.card_confirm.delta_def_format"
+## 甲類攻防變化併成一列顯示(UX 規格 fray-hint-overflow 步驟 2)。上面兩個單項 key 仍用於
+## [method diagnostic_delta_atk_text] / [method diagnostic_delta_def_text] 的單項文字。
+const TEXT_DELTA_BOTH_FORMAT: StringName = &"battle.card_confirm.delta_both_format"
 const TEXT_DURATION_FORMAT: StringName = &"battle.card_confirm.duration_format"
 ## 丙類「作用對象」雙目標格式(「A ↔ B」)——與 [constant TEXT_TARGET_FORMAT_SINGLE]
 ## 分開宣告,不共用一個 key:前者只有一個 [code]%s[/code],本常數有兩個
@@ -138,6 +141,7 @@ const TEXT_CASTER_FORMAT: StringName = &"battle.card_confirm.caster_format"
 const TEXT_COST_NONE: StringName = &"battle.card_confirm.cost_none"
 const TEXT_HP_CHANGE_FORMAT: StringName = &"battle.card_confirm.hp_change_format"
 const TEXT_COST_FRAY_FORMAT: StringName = &"battle.card_confirm.cost_fray_format"
+const TEXT_FRAY_HINT: StringName = &"battle.card_confirm.fray_hint"
 const TEXT_FRAY_PROGRESS_FORMAT: StringName = &"battle.card_confirm.fray_progress_format"
 const TEXT_COST_BOTH_FORMAT: StringName = &"battle.card_confirm.cost_both_format"
 const TEXT_COST_BOTH_ROW_FORMAT: StringName = &"battle.card_confirm.cost_both_row_format"
@@ -197,6 +201,8 @@ var _caster_label: Label
 var _target_label: Label
 var _delta_atk_label: Label
 var _delta_def_label: Label
+## 實際顯示的併列(攻擊變化 + 防禦變化);_delta_atk_label / _delta_def_label 只保存單項文字、永遠不可見。
+var _delta_both_label: Label
 var _duration_label: Label
 var _existing_modifiers_label: Label
 var _effective_label: Label
@@ -275,6 +281,7 @@ func show_temporary_modifier_confirmation(
 	_target_label.text = Loc.localize(TEXT_TARGET_FORMAT_SINGLE) % target_name
 	_delta_atk_label.text = Loc.localize(TEXT_DELTA_ATK_FORMAT) % format_signed(delta_atk)
 	_delta_def_label.text = Loc.localize(TEXT_DELTA_DEF_FORMAT) % format_signed(delta_def)
+	_delta_both_label.text = Loc.localize(TEXT_DELTA_BOTH_FORMAT) % [format_signed(delta_atk), format_signed(delta_def)]
 	_duration_label.text = Loc.localize(TEXT_DURATION_FORMAT) % duration_rounds
 
 	_existing_modifier_lines = []
@@ -296,8 +303,7 @@ func show_temporary_modifier_confirmation(
 
 	_set_row_visibility(true)
 	# story-020a:補血卡沒有 ΔATK/ΔDEF/存續/既有修正/合併值,不得再顯示 0/0 佔位。
-	_delta_atk_label.visible = show_stat_rows
-	_delta_def_label.visible = show_stat_rows
+	_delta_both_label.visible = show_stat_rows
 	_duration_label.visible = show_stat_rows
 	_existing_modifiers_label.visible = show_stat_rows and show_merged_rows
 	_effective_label.visible = show_stat_rows and show_merged_rows
@@ -380,7 +386,7 @@ func show_strike_confirmation(
 	_strike_note_label.text = Loc.localize(TEXT_COST_NOT_REFUNDED)
 
 	_set_row_visibility(true)
-	for label: Label in [_target_label, _delta_atk_label, _delta_def_label, _duration_label, _existing_modifiers_label, _effective_label]:
+	for label: Label in [_target_label, _delta_both_label, _duration_label, _existing_modifiers_label, _effective_label]:
 		label.visible = false
 	_strike_label.visible = true
 	_strike_note_label.visible = any_skipped
@@ -622,6 +628,9 @@ func _apply_cost_block(block: CostBlock) -> void:
 				]
 				_cost_label.visible = true
 				_cost_detail_label.visible = true
+				# 裁決 47:默契耗損是玩家第一次遇到的陌生詞,每次都在既有空槽說明(UI 不持有「看過沒」狀態)。
+				_cost_note_label.text = Loc.localize(TEXT_FRAY_HINT)
+				_cost_note_label.visible = true
 			CostBlock.Kind.UNAFFORDABLE:
 				var rows: Array[String] = []
 				var row_format: String = Loc.localize(TEXT_UNAFFORDABLE_ROW_FORMAT)
@@ -743,8 +752,9 @@ func diagnostic_button_text() -> String:
 func _set_row_visibility(is_temporary_modifier: bool) -> void:
 	_strike_label.visible = false
 	_strike_note_label.visible = false
-	_delta_atk_label.visible = is_temporary_modifier
-	_delta_def_label.visible = is_temporary_modifier
+	_delta_atk_label.visible = false
+	_delta_def_label.visible = false
+	_delta_both_label.visible = is_temporary_modifier
 	_duration_label.visible = is_temporary_modifier
 	_existing_modifiers_label.visible = is_temporary_modifier
 	_effective_label.visible = is_temporary_modifier
@@ -778,6 +788,7 @@ func _ensure_nodes() -> void:
 	_target_label = _build_label()
 	_delta_atk_label = _build_label()
 	_delta_def_label = _build_label()
+	_delta_both_label = _build_label()
 	_duration_label = _build_label()
 	_existing_modifiers_label = _build_label()
 	_effective_label = _build_label()
@@ -799,7 +810,7 @@ func _ensure_nodes() -> void:
 	_labels = [
 		_title_label, _caster_label, _target_label, _strike_label, _strike_note_label,
 		_relation_label, _cost_label, _cost_detail_label, _cost_note_label, _unaffordable_label,
-		_delta_atk_label, _delta_def_label,
+		_delta_atk_label, _delta_def_label, _delta_both_label,
 		_duration_label, _existing_modifiers_label, _effective_label,
 		_permanent_warning_label, _strength_label, _narrative_label,
 		_button_label,

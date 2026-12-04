@@ -478,3 +478,5 @@ story.speaker.doll,人偶
 story.ui.next,繼續
 story.ui.skip,略過
 shell.settings.egm_hint,移動前先標記你預期的效果，事後對照實際結果。
+battle.card_confirm.fray_hint,耗損讓好感加成變差，滿了不能搭檔出牌。
+battle.card_confirm.delta_both_format,攻擊變化：%s　防禦變化：%s

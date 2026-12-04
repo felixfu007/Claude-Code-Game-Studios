@@ -271,7 +271,8 @@ func test_ac1_pair_relation_pos_shows_fray_and_matches_actual_wear() -> void:
 	assert_str(detail_text).is_equal(
 		Loc.localize(&"battle.card_confirm.fray_progress_format") % [_name_of(a), _name_of(b), wear_before, cap]
 	)
-	assert_str(note_text).is_equal("")
+	# 裁決 47:默契耗損(WEAR)每次顯示說明句(原斷言為空字串)。
+	assert_str(note_text).is_equal(Loc.localize(&"battle.card_confirm.fray_hint"))
 	assert_int(wear_after).append_failure_message("折損實際增加量應等於面板代價").is_equal(mini(wear_before + 1, cap))
 
 
