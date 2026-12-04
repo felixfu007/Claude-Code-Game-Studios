@@ -118,6 +118,11 @@ Task: 🔴 **本機測試一律 `GODOT_BIN=<路徑> bash tools/build/run_tests_w
 - ✅ v6 `8ba7a4b`(96 局/臂;協調者 awk 重數 18 組一致)。重點:原方向用關係明顯較好;翻轉後差距常消失,vs05 翻轉 ignore 26→76 —— 結果極受地形走位影響。
 - 🔴 裁決 46(非推薦):下半天主線「先做開場與結尾」;47:兩句說明文字併入試玩前置。
 - ⏳ narrative-director → `docs/reviews/opening-ending-world-facts-2026-12-04.md`(世界事實選項 ≤4 題 + 開場/結尾大綱)。⏳ ux-designer → `docs/reviews/two-explanations-ux-2026-12-04.md`。📌 協調者查:`src/ui/shell/SupportConversationScreen.tscn` 可能可沿用為開場/結尾文字畫面(待程式專家確認)。
+- ✅ ux 兩句說明規格交件(待決:默契耗損說明每次顯示 A(UX 推薦)/只一次 B —— 協調者依裁決 36 採 A,事後列出;實作前 game-designer 須核「默契耗損」規則範圍;960×540 確認面板高度風險需開窗)。
+- ✅ narrative 世界事實 4 題 → 🔴 裁決 48~51:人偶說話(=人偶是祂的臉,非推薦)、完全不講為何被帶來(非推薦)、結尾揭曉敵人是祂造(推薦)、完整沿用定稿醫院+讀心(非推薦)。
+- ✅ 管理者問「會不會都刷正好感」→ 總監 `all-positive-affinity-risk-2026-12-04.md` → 裁決 52 恢復 M8/M9 量測、53 結局聚合原則寫入 `endings.md` 未定事項第 7 項(`905412e`)。
+- ⏳ writer → `design/narrative/opening-ending-draft-2026-12-04.md`;⏳ systems-designer → `docs/reviews/m8-m9-measure-spec-2026-12-04.md`;⏳ lead-programmer(只查)→ `docs/reviews/opening-ending-tech-2026-12-04.md`。
+- ✅ 11:35 午休驅動 headless 重驗兩支 EXIT 0(loc-004 合入後)。11:58 背景鬧鐘。
 - 🔴 12:00 午休:跑 `prototypes/capture-2026-12-04-lunch/` 兩支驅動(主目錄已 import)→ art-director 看。
 
 ## 🔴 第一百零八批(2026-12-03,公司,08:39 開工)—— 進行中,位階高於下方
