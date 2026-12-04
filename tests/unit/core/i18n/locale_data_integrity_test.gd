@@ -240,6 +240,10 @@ func test_sensitivity_proof_empty_value_detector_flags_injected_empty_value() ->
 # 📌 它今天（2026-10-19，game-shell story-001）第三次被撞紅，前兩次是 2026-10-15
 #    同一天內的 story-012（+23）與 story-013（+7）。三次都不是該 story 做錯事，
 #    只是新增了 key。**下一張新增字串的工作單仍然要改一次這個數字，這是裁決接受的代價。**
+# 下限刻意低於現值(2026-12-04 為 420),只防整段資料消失;調高它不是每張工單的義務。
+const MIN_EXPECTED_DATA_ROWS: int = 400
+
+
 func test_strings_csv_parses_to_known_data_row_count_with_two_columns() -> void:
 	# Arrange / Act
 	var data_rows: Array[PackedStringArray] = _load_real_data_rows()
@@ -309,11 +313,16 @@ func test_strings_csv_parses_to_known_data_row_count_with_two_columns() -> void:
 	# 2026-12-02 campfire story-010 營火短句 40 + campfire.result.line_format 1 = +41(campfire.title 改值不加列),375 → 416(實施者手算,待協調者複驗)
 	# story-046:新增 11 列(battle.objective.* 5、battle.result.* 6),211 → 222 → 224(選單加「目標」「圖例」兩列)。
 	# 兩處測試的數字此後預期會持續分道，不應再被當成需要互相同步的同一個數字。
+	# 🔴 2026-12-04 管理者裁決(rulings-2026-12-03 第 35 列):不再鎖總列數。每張新增字串的工單
+	# 都要手算改上面那個數字、合併時一再算錯,而它要防的「資料列意外消失」由下限擋住即可;
+	# 重複 key / 空值另有獨立測試。上方的逐次更新紀錄保留作歷史,不再續寫。
+	# 擋得住:整段資料被誤刪/截斷(列數掉到下限以下)、任何一列欄數不是 2(引號沒收尾)。
+	# 擋不住:只少幾列(下限以上)、整批列被換成別的列;這類由各 story 自己的字面值測試負責。
 	assert_int(data_rows.size()).append_failure_message(
-		"strings.csv 資料列數應為 419（CSV 目前實際列數——與 i18n_migrated_strings_test.gd 的 " +
-		"test_total_migrated_key_count_is_forty_five 是兩個刻意不再同步的不同數字，見上方註解），" +
-		"實得 %d" % data_rows.size()
-	).is_equal(419)
+		"strings.csv 資料列數低於下限 %d(整段資料疑似被刪除或截斷),實得 %d" % [
+			MIN_EXPECTED_DATA_ROWS, data_rows.size()
+		]
+	).is_greater_equal(MIN_EXPECTED_DATA_ROWS)
 
 	for row: PackedStringArray in data_rows:
 		assert_int(row.size()).append_failure_message(

@@ -179,16 +179,6 @@ func restore(snap: Dictionary) -> bool:
 	return true
 
 
-## [enum ConfirmResult] 的人可讀原因(OK 回空字串)。
-func rejection_reason(result: ConfirmResult) -> String:
-	match result:
-		ConfirmResult.TOO_FEW:
-			return "牌組至少需要 %d 張" % _min
-		ConfirmResult.TOO_MANY:
-			return "牌組最多只能有 %d 張" % _max
-	return ""
-
-
 ## 解析 default_deck 資料文字;任何問題回 null(已 push_error),不回預設值。
 static func from_text(text: String) -> CampaignDeck:
 	var d: CampaignDeck = CampaignDeck.new()

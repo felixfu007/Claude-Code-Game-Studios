@@ -207,7 +207,6 @@ func test_confirm_rejection_has_readable_reason_and_changes_nothing() -> void:
 	d.move_to_collection("d1")
 	var r: CampaignDeck.ConfirmResult = d.confirm()
 	assert_int(r).is_equal(CampaignDeck.ConfirmResult.TOO_FEW)
-	assert_str(d.rejection_reason(r)).contains("8")
 	assert_int(d.confirmed_deck_ids().size()).is_equal(8)
 	d.cancel_edit()
 	d.move_to_deck("c1")
@@ -219,8 +218,7 @@ func test_confirm_rejection_has_readable_reason_and_changes_nothing() -> void:
 	d.move_to_deck("c7")
 	var r2: CampaignDeck.ConfirmResult = d.confirm()
 	assert_int(r2).is_equal(CampaignDeck.ConfirmResult.TOO_MANY)
-	assert_str(d.rejection_reason(r2)).contains("14")
-	assert_str(d.rejection_reason(CampaignDeck.ConfirmResult.OK)).is_empty()
+	# loc story-004:人可讀文字改由 deck_edit_screen 走語系表(deck.reason.*),此處只驗結果代碼。
 
 
 # ---- AC3 ----

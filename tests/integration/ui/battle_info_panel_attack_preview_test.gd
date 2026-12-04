@@ -106,9 +106,9 @@ func test_hover_attackable_enemy_shows_five_fields() -> void:
 	_hover(instance, instance._state.position_of(enemy.id))
 	assert_bool(instance._tile_info_panel_bg.visible).is_true()
 	var text: String = _text(instance)
-	assert_str(text).contains("ATK：%d" % int(bd["atk"]))
-	assert_str(text).contains("DEF：%d" % int(bd["def"]))
-	assert_str(text).contains("Φ：%+d" % int(bd["phi"]))
+	assert_str(text).contains("攻擊：%d" % int(bd["atk"]))
+	assert_str(text).contains("防禦：%d" % int(bd["def"]))
+	assert_str(text).contains("好感加成：%+d" % int(bd["phi"]))
 	assert_str(text).contains("結果傷害：%d" % int(bd["damage"]))
 	assert_str(text).contains("目標血量：%d → %d" % [enemy.hp, int(bd["target_hp_after"])])
 
@@ -123,7 +123,7 @@ func test_phi_zero_still_shown_as_signed_zero() -> void:
 		"PRECONDITION: 用沒有任何好感度連線的單位(戊),Φ 應為 0"
 	).is_equal(0)
 	_hover(instance, instance._state.position_of(enemy.id))
-	assert_str(_text(instance)).contains("Φ：+0")
+	assert_str(_text(instance)).contains("好感加成：+0")
 
 
 # AC3:預覽傷害 == 隨後實際扣血。

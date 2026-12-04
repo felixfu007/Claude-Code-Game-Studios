@@ -199,7 +199,7 @@ func test_direct_damage_enemy_pick_goes_through_confirm_panel_then_settles_to_pr
 	assert_bool(instance._card_confirming).is_true()
 	assert_int(_enemy(instance, 9).hp).is_equal(20)
 	var panel_text: String = instance._card_confirm_panel.diagnostic_strike_text()
-	assert_str(panel_text).contains("−6").contains("HP 20 → 14")
+	assert_str(panel_text).contains("−6").contains("血量 20 → 14")
 	_press_confirm(instance)
 	assert_int(_enemy(instance, 9).hp).is_equal(14)
 
@@ -240,7 +240,7 @@ func _combo_scenario(enemy_hp: int, script: GDScript = null) -> Dictionary:
 func test_combo_panel_two_strikes_and_settlement_equals_preview() -> void:
 	var r: Dictionary = _combo_scenario(14)
 	assert_bool(r["picked"]).is_true()
-	assert_str(r["text"]).contains("第一擊").contains("HP 14 → 8").contains("第二擊").contains("HP 8 → 2")
+	assert_str(r["text"]).contains("第一擊").contains("血量 14 → 8").contains("第二擊").contains("血量 8 → 2")
 	assert_str(r["note"]).is_empty()
 	assert_int(r["actual_total"]).is_equal(r["preview_total"])
 	assert_int(r["actual_total"]).is_equal(12)

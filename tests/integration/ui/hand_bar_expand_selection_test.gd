@@ -253,7 +253,7 @@ func test_detail_panel_shows_temporary_card_effect_summary_at_cursor() -> void:
 	assert_str(hand_bar.diagnostic_detail_panel_text()).is_equal("甲的鼓勵讓乙站得更穩")
 	assert_str(hand_bar.diagnostic_detail_effect_text()).append_failure_message(
 		"甲類效果摘要格式跑掉:實得 '%s'" % hand_bar.diagnostic_detail_effect_text()
-	).is_equal("ATK+0 · DEF+2 · 剩2回合")
+	).is_equal("攻擊+0　防禦+2　剩2回合")
 
 
 func test_detail_panel_shows_permanent_mark_for_permanent_write_card() -> void:

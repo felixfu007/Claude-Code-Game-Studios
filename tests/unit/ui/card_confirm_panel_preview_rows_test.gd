@@ -30,12 +30,12 @@ func _scn_capped(script: GDScript = null) -> bool:
 func test_heal_preview_uncapped_text() -> void:
 	var panel: CardConfirmPanel = _panel()
 	panel.show_heal_preview(12, 18, false)
-	assert_str(panel.diagnostic_effective_text()).is_equal("回復：HP 12 → 18")
+	assert_str(panel.diagnostic_effective_text()).is_equal("回復：血量 12 → 18")
 
 
 func test_heal_preview_capped_text() -> void:
 	assert_bool(_scn_capped()).is_true()
-	assert_str(_panel().diagnostic_effective_text()).is_not_equal("回復：HP 12 → 20")
+	assert_str(_panel().diagnostic_effective_text()).is_not_equal("回復：血量 12 → 20")
 
 
 func test_pair_effective_rows_one_line_per_person_in_order() -> void:
@@ -45,7 +45,7 @@ func test_pair_effective_rows_one_line_per_person_in_order() -> void:
 		{"name": "乙", "atk": 6, "def": 5},
 	]
 	panel.show_pair_effective_rows(rows)
-	assert_str(panel.diagnostic_effective_text()).is_equal("甲　合併後：ATK 7／DEF 4\n乙　合併後：ATK 6／DEF 5")
+	assert_str(panel.diagnostic_effective_text()).is_equal("甲　疊加後：攻擊 7／防禦 4\n乙　疊加後：攻擊 6／防禦 5")
 
 
 func test_sensitivity_proof_capped_flag_mutant_is_caught() -> void:

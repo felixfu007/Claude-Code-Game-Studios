@@ -365,12 +365,15 @@ func _update_header_state() -> void:
 	_count_label.text = Loc.localize(count_key) % [count, deck.deck_max()]
 	_confirm_button.disabled = not enabled
 	_confirm_button.text = Loc.localize(TEXT_CONFIRM if enabled else TEXT_CONFIRM_DISABLED)
-	if enabled:
-		_reason_label.text = ""
-	elif result == CampaignDeck.ConfirmResult.TOO_FEW:
-		_reason_label.text = Loc.localize(TEXT_TOO_FEW) % [deck.deck_min(), count]
-	else:
-		_reason_label.text = Loc.localize(TEXT_TOO_MANY) % [deck.deck_max(), count]
+	_reason_label.text = "" if enabled else _size_reason_text(result, count)
+
+
+## 張數不合的玩家可見原因,只走語系表(deck.reason.*)這一套。
+## 原先 CampaignDeck.rejection_reason() 回傳寫死中文,與語系表兩套並存,已移除(loc story-004)。
+func _size_reason_text(result: CampaignDeck.ConfirmResult, count: int) -> String:
+	if result == CampaignDeck.ConfirmResult.TOO_FEW:
+		return Loc.localize(TEXT_TOO_FEW) % [deck.deck_min(), count]
+	return Loc.localize(TEXT_TOO_MANY) % [deck.deck_max(), count]
 
 
 func _apply_font_size() -> void:
@@ -502,4 +505,4 @@ func _on_confirm_pressed() -> void:
 		confirmed.emit()
 		return
 	# 理論上鈕已停用而按不到;防守:按到了就以 004 的回報為準顯示原因,不離開。
-	_reason_label.text = deck.rejection_reason(result)
+	_reason_label.text = _size_reason_text(result, deck.working_deck_ids().size())

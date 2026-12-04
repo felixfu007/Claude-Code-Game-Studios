@@ -61,13 +61,13 @@ const _EXPECTED_BATTLE_SCREEN: Dictionary[StringName, String] = {
 	&"battle.hud.affinity_current_format": "好感度 %+d",
 	&"battle.hud.damage_preview_format": "打擊 %d　血量 %d→%d",
 	&"battle.load_error.failure_format": (
-		"遊戲資料載入失敗,無法開始戰鬥。\n\n%s\n檔案:%s\n\n請重新下載完整的安裝檔案。\n回報問題時請附上這個畫面。"
+		"遊戲資料載入失敗，無法開始戰鬥。\n\n%s\n檔案：%s\n\n請重新下載完整的安裝檔案。\n回報問題時請附上這個畫面。"
 	),
 	&"battle.load_error.reason_missing": "找不到必要的資料檔案。",
-	&"battle.load_error.reason_unreadable": "資料檔案存在,但無法讀取。",
+	&"battle.load_error.reason_unreadable": "資料檔案存在，但無法讀取。",
 	&"battle.load_error.reason_empty_content": "資料檔案是空的。",
 	&"battle.load_error.reason_parsed_empty": "資料檔案沒有可用的內容。",
-	&"battle.load_error.reason_parse_error": "資料檔案內容格式錯誤,其中一列資料無法辨識。",
+	&"battle.load_error.reason_parse_error": "資料檔案內容格式錯誤，其中一列資料無法辨識。",
 	# 🔴 2026-10-15:story-011 U-T8（提交 3b1dfea）合法新增「結束單一單位行動」操作後，
 	# 此字面值跟著變更（assets/data/locales/strings.csv 第 23 列結尾加上「　結束單位
 	# Q/Back」）——這不是遷移時漏改，是內容本身在遷移完成之後被正常地改了。本檔的斷言
@@ -90,7 +90,7 @@ const _EXPECTED_HAND_BAR: Dictionary[StringName, String] = {
 	&"battle.hand_bar.unavailable": "不可用",
 	&"battle.hand_bar.permanent_mark": "永久",
 	&"battle.hand_bar.forced_discard": "手牌已滿，請選一張棄掉",
-	&"battle.hand_bar.temporary_effect_summary_format": "ATK%s · DEF%s · 剩%d回合",
+	&"battle.hand_bar.temporary_effect_summary_format": "攻擊%s　防禦%s　剩%d回合",
 }
 
 func test_hand_bar_migrated_keys_resolve_to_original_literals() -> void:
@@ -102,16 +102,16 @@ func test_hand_bar_migrated_keys_resolve_to_original_literals() -> void:
 const _EXPECTED_CARD_CONFIRM_PANEL: Dictionary[StringName, String] = {
 	&"battle.card_confirm.permanent_warning": "⚠ 永久效果，無法復原",
 	&"battle.card_confirm.narrative": "敘事影響小於戰場影響",
-	&"battle.card_confirm.strength_unavailable": "（好感度數值尚未提供 — 見 UX-13）",
-	&"battle.card_confirm.no_existing_modifiers": "（此對象目前無生效中修正）",
+	&"battle.card_confirm.strength_unavailable": "（好感度強度：—）",
+	&"battle.card_confirm.no_existing_modifiers": "（目前沒有增益或減益）",
 	&"battle.card_confirm.arrow_glyph": " → ",
 	&"battle.card_confirm.target_format_single": "作用對象：%s",
-	&"battle.card_confirm.delta_atk_format": "ΔATK：%s",
-	&"battle.card_confirm.delta_def_format": "ΔDEF：%s",
-	&"battle.card_confirm.duration_format": "存續回合：%d",
-	&"battle.card_confirm.existing_modifier_line_format": "%s：ATK %s／DEF %s，剩 %d 回合",
-	# 2026-10-29 試玩:「ATK_eff」是開發用變數名,玩家看不懂,改為「ATK/DEF」。
-	&"battle.card_confirm.effective_format": "合併後：ATK %d／DEF %d",
+	&"battle.card_confirm.delta_atk_format": "攻擊變化：%s",
+	&"battle.card_confirm.delta_def_format": "防禦變化：%s",
+	&"battle.card_confirm.duration_format": "持續 %d 回合",
+	&"battle.card_confirm.existing_modifier_line_format": "%s：攻擊 %s／防禦 %s，剩 %d 回合",
+	# 2026-10-29 試玩:「ATK_eff」是開發用變數名,玩家看不懂;story-004 再改為中文「攻擊／防禦」。
+	&"battle.card_confirm.effective_format": "疊加後：攻擊 %d／防禦 %d",
 	&"battle.card_confirm.target_format_pair": "作用對象：%s ↔ %s",
 	&"battle.card_confirm.strength_label_format": "好感度：%s",
 }
@@ -124,9 +124,9 @@ func test_card_confirm_panel_migrated_keys_resolve_to_original_literals() -> voi
 #      + 1 個優先序 2 追加 — 加上 5 個 story-002 續批從 BattleMenu.tscn 遷入的按鈕文字)----
 
 const _EXPECTED_BATTLE_MENU: Dictionary[StringName, String] = {
-	&"battle.menu.leave_confirm_title": "離開這場戰鬥?",
-	&"battle.menu.leave_confirm_body": "目前沒有存檔功能,離開後這場\n戰鬥的進度會消失。",
-	&"battle.menu.rejection_authoritative_write": "（權威寫入進行中，暫時無法開啟選單）",
+	&"battle.menu.leave_confirm_title": "離開這場戰鬥？",
+	&"battle.menu.leave_confirm_body": "目前沒有存檔功能，離開後這場\n戰鬥的進度會消失。",
+	&"battle.menu.rejection_authoritative_write": "（正在結算，暫時無法開啟選單）",
 	&"battle.menu.rejection_forced_discard": "請先完成棄牌",
 	&"battle.menu.reason_card_play_in_progress": "請先完成或取消打牌",
 	&"battle.menu.reason_not_player_turn": "現在不是你的回合",

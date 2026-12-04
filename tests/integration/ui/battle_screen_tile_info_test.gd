@@ -116,7 +116,7 @@ func test_faction_line_player_and_enemy() -> void:
 
 
 func test_hp_line_format() -> void:
-	assert_str(BattleScreen.format_tile_info_hp_line(7, 20)).is_equal("HP：7/20")
+	assert_str(BattleScreen.format_tile_info_hp_line(7, 20)).is_equal("血量：7/20")
 
 
 func test_state_line_format() -> void:
@@ -130,7 +130,7 @@ func test_weapon_range_line_format() -> void:
 
 
 func test_mp_line_format() -> void:
-	assert_str(BattleScreen.format_tile_info_mp_line(5)).is_equal("MP：5")
+	assert_str(BattleScreen.format_tile_info_mp_line(5)).is_equal("移動力：5")
 
 
 # ---- build_tile_info_text() —— 完整面板文字組裝（Visual/Audio §1.4 正交性） ------
@@ -148,7 +148,7 @@ func test_build_tile_info_text_empty_tile_shows_three_terrain_lines_and_occupant
 	assert_str(lines[0]).is_equal("地形：密林")
 	assert_str(lines[1]).is_equal("移動成本：3")
 	assert_str(lines[2]).is_equal("擋視線：是")
-	assert_str(lines[3]).is_equal("（無佔位單位）")
+	assert_str(lines[3]).is_equal("（這格沒有人）")
 
 
 func test_build_tile_info_text_with_occupant_appends_five_more_lines() -> void:
@@ -165,7 +165,7 @@ func test_build_tile_info_text_with_occupant_appends_five_more_lines() -> void:
 	assert_str(lines[1]).is_equal("移動成本：1")
 	assert_str(lines[2]).is_equal("擋視線：否")
 	assert_str(lines[3]).is_equal("陣營：敵方")
-	assert_str(lines[4]).is_equal("HP：12/30")
+	assert_str(lines[4]).is_equal("血量：12/30")
 	assert_str(lines[5]).is_equal("狀態：只剩攻擊")
 	assert_str(lines[6]).is_equal("武器射程：2–4")
-	assert_str(lines[7]).is_equal("MP：3")
+	assert_str(lines[7]).is_equal("移動力：3")

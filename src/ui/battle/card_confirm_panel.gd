@@ -112,6 +112,7 @@ const ARROW_GLYPH: StringName = &"battle.card_confirm.arrow_glyph"
 ## 函式本體內原本直接內嵌(非 `const` 宣告)的繁體中文格式化字串,不在原始 30 個
 ## 常數清單裡,也因此沒有被「零殘留」grep(只抓 `^const [A-Z_]+: String = "`)
 ## 抓到過。性質與上面 5 個常數相同:玩家看得到、該走 key 系統。
+const TEXT_TITLE_FALLBACK: StringName = &"battle.card_confirm.title_fallback"
 const TEXT_TARGET_FORMAT_SINGLE: StringName = &"battle.card_confirm.target_format_single"
 const TEXT_DELTA_ATK_FORMAT: StringName = &"battle.card_confirm.delta_atk_format"
 const TEXT_DELTA_DEF_FORMAT: StringName = &"battle.card_confirm.delta_def_format"
@@ -493,7 +494,9 @@ static func _looks_like_signed_int(token: String) -> bool:
 ## 玩家看不懂。有牌面文字就只顯示牌面文字;沒有時才退回編號,避免標題整列空白。
 static func _format_title(card_id: String, flavor_text: String) -> String:
 	if flavor_text.is_empty():
-		return card_id
+		# loc story-004:不再退回內部編號;改中性詞,card_id 只進警告供開發者查。
+		push_warning("CardConfirmPanel: card %s has no face text; showing neutral title" % card_id)
+		return Loc.localize(TEXT_TITLE_FALLBACK)
 	return flavor_text
 
 

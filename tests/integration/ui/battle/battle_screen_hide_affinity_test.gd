@@ -158,16 +158,16 @@ func _breakdown_text(hide: bool, mutant: Script = null) -> Dictionary:
 
 func test_breakdown_phi_row_present_when_setting_off() -> void:
 	var r: Dictionary = _breakdown_text(false)
-	assert_str(r["text"]).append_failure_message("對照組:關閉時應有 Φ 列").contains("Φ：")
+	assert_str(r["text"]).append_failure_message("對照組:關閉時應有 Φ 列").contains("好感加成：")
 
 
 func test_breakdown_phi_row_hidden_but_damage_unchanged_when_setting_on() -> void:
 	var r: Dictionary = _breakdown_text(true)
 	var text: String = r["text"]
-	assert_str(text).append_failure_message("AC3③:開啟時拆解不得出現 Φ 列;實得:" + text).not_contains("Φ")
+	assert_str(text).append_failure_message("AC3③:開啟時拆解不得出現好感加成列;實得:" + text).not_contains("好感加成")
 	assert_str(text).append_failure_message("AC3③:傷害總數照常顯示").contains("結果傷害：%d" % int(r["bd"]["damage"]))
-	assert_str(text).contains("ATK：%d" % int(r["bd"]["atk"]))
-	assert_str(text).contains("DEF：%d" % int(r["bd"]["def"]))
+	assert_str(text).contains("攻擊：%d" % int(r["bd"]["atk"]))
+	assert_str(text).contains("防禦：%d" % int(r["bd"]["def"]))
 
 
 func test_breakdown_damage_value_identical_on_and_off() -> void:
@@ -222,7 +222,7 @@ func test_sensitivity_proof_phi_row_detector_catches_unhidden() -> void:
 	var setup: Dictionary = _setup_attacker_in_range(instance)
 	var enemy: Unit = setup["enemy"]
 	_hover(instance, instance._state.position_of(enemy.id))
-	assert_str(instance._tile_info_panel_label.text).contains("Φ：")
+	assert_str(instance._tile_info_panel_label.text).contains("好感加成：")
 
 
 # ---- AC2 設定畫面列 ------------------------------------------------------------
