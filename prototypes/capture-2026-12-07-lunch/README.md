@@ -15,7 +15,7 @@
 | `s3_opening_last_p13` | opening 最後一頁 | 版面同上;最後一頁無特殊遺漏 |
 | `s4_ending_doll_p05` | ending 第 5 頁(E-05) | 「人偶」標示 + 單行正文 |
 | `s5_ending_last_p10` | ending 最後一頁(E-10 長段) | 換行位置自然、不溢出、不被右下提示壓住(headless 量:960×540 3 行、1920×1080 2 行,皆未溢出) |
-| `b1_battle_topleft_cursor_unit1` | 戰鬥,游標在 (0,1) 第一位我方單位 | 「關係圖 [R]」按鈕在血量讀數下方、不重疊(c60b00c 修正);headless 量按鈕矩形與全棋盤 60 格血量帶 `intersect_any_band_cells=[]` |
+| `b1_battle_topleft_cursor_unit1` | 戰鬥,游標在 (0,1) 第一位我方單位 | 「關係圖 [R]」按鈕在血量讀數下方、不重疊(c60b00c 修正);headless 量按鈕矩形與全棋盤每一格的血量帶 `intersect_any_band_cells=[]` |
 | `b2_card14_zero_cost_confirm_panel` | 輸血 card_14 選目標後的確認面板 | 「施放者：徐培恩」「代價：無」兩列都在、版面不擠 |
 | `b3_card14_no_legal_target_reason` | 手牌展開、游標在 card_14,暗化 | Z3 詳情有原因列「沒有可選的對象」、卡面暗化+虛框 |
 
