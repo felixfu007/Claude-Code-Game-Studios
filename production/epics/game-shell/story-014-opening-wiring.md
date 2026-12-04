@@ -1,7 +1,8 @@
 # Story 014:新遊戲先播開場,再進教學(S-4)
 
 > **Epic**: `production/epics/game-shell/EPIC.md`
-> **Status**: Ready(2026-12-04,待 011、012 完成)—— 「略過教學要不要看開場」已決:要播(`rulings-2026-12-03.md` 第 58 列)。
+> **Status**: Done-pending-visual(2026-12-04,協調者全套 2901 綠;合入 `e5dc816`/`c60b00c`;畫面待午休目視)
+> (前一狀態,保留:**Status**: Ready(2026-12-04,待 011、012 完成)—— 「略過教學要不要看開場」已決:要播(`rulings-2026-12-03.md` 第 58 列)。)
 > (原狀態,保留:**Status**: Blocked(2026-12-04)—— ①依賴 story-011、story-012 完成;②🔴 **待管理者裁決**:玩家按「略過教學」時還要不要看開場(見 AC3)。「新遊戲」路徑本身不受該題影響,但兩條路徑同屬本單、同改一個檔,拆開會讓 `title_screen.gd` 被改兩次,故整張等裁決。)
 > **Type**: Integration
 > **Estimate**: S(0.5 天,`lead-programmer` 粗估,未驗證)

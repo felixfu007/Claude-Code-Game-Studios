@@ -1,7 +1,8 @@
 # Story 013:戰役完成後播結尾,再回標題(S-3)
 
 > **Epic**: `production/epics/game-shell/EPIC.md`
-> **Status**: Not Started(2026-12-04)—— 依賴 story-011、story-012 完成。**本單沒有待管理者裁決的設計項**(結尾文字的待定項全在資料檔,不擋接線)。兩張前置完成後即可轉 Ready。
+> **Status**: Done-pending-visual(2026-12-04,協調者全套 2901 綠;合入 `e5dc816`/`c60b00c`;畫面待午休目視)
+> (前一狀態,保留:**Status**: Not Started(2026-12-04)—— 依賴 story-011、story-012 完成。**本單沒有待管理者裁決的設計項**(結尾文字的待定項全在資料檔,不擋接線)。兩張前置完成後即可轉 Ready。)
 > **Type**: Integration
 > **Estimate**: S(0.5 天,`lead-programmer` 粗估,未驗證)
 > **建議擁有者**:`ui-programmer`

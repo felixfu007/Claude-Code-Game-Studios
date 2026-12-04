@@ -1,7 +1,8 @@
 # Story 012:開場/結尾頁面畫面 `StoryPagesScreen`(S-2)
 
 > **Epic**: `production/epics/game-shell/EPIC.md`
-> **Status**: Ready(2026-12-04)—— 純新增檔,不碰既有程式碼檔。開工前提:story-011 已完成。🔴 「略過要不要確認面板」**待管理者裁決**,本單先照技術評估建議值(不要確認面板)做,見 AC4。
+> **Status**: Done-pending-visual(2026-12-04,協調者全套 2901 綠;合入 `e5dc816`/`c60b00c`;畫面待午休目視)
+> (前一狀態,保留:**Status**: Ready(2026-12-04)—— 純新增檔,不碰既有程式碼檔。開工前提:story-011 已完成。🔴 「略過要不要確認面板」**待管理者裁決**,本單先照技術評估建議值(不要確認面板)做,見 AC4。)
 > **Type**: UI + Integration
 > **Estimate**: S~M(0.5~1 天,`lead-programmer` 粗估,未驗證)
 > **建議擁有者**:`ui-programmer`(場景檔覆核歸 `godot-specialist`)

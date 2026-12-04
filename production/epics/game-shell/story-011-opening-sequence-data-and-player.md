@@ -1,7 +1,8 @@
 # Story 011:開場/結尾頁面順序表 —— 解析器 + 資料檔 + 字串(S-1)
 
 > **Epic**: `production/epics/game-shell/EPIC.md`
-> **Status**: Ready(2026-12-04)—— 純新增檔(`strings.csv` 除外,見 Affected Files),不碰任何既有程式碼檔。🔴 **字串內容為「待定」**(見下方「文字內容」節),但待定項全部是資料改動,不擋本單開工。
+> **Status**: Done-pending-visual(2026-12-04,協調者全套 2901 綠;合入 `e5dc816`/`c60b00c`;畫面待午休目視)
+> (前一狀態,保留:**Status**: Ready(2026-12-04)—— 純新增檔(`strings.csv` 除外,見 Affected Files),不碰任何既有程式碼檔。🔴 **字串內容為「待定」**(見下方「文字內容」節),但待定項全部是資料改動,不擋本單開工。)
 > **Type**: Logic
 > **Estimate**: S(0.5 天,`lead-programmer` 粗估,未驗證)
 > **建議擁有者**:`gameplay-programmer`(派工時由協調者確認)
