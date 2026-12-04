@@ -11,7 +11,7 @@ extends SceneTree
 ## Output: one `RESULT ...` line per game, then `DONE`.
 
 const SEQ := "res://assets/data/levels/campaign_sequence.txt"
-const Decision := preload("res://prototypes/protocol2-computer-measure-v5/p2_decision.gd")
+const Decision := preload("res://prototypes/protocol2-computer-measure-v6/p2_decision.gd")
 
 var _keep: Array = []
 var _g_events := 0
@@ -20,6 +20,12 @@ var _sigs := {}  # arm -> Array of signature strings
 var _args := {}
 var _cards_path := ""      # v5: card table res:// path; "" = no deck (v4 behaviour)
 var _heal_thr := 0         # v5: play HEAL when a legal recipient has hp*100 <= thr*hp_max; 0 = never
+var _atk_floor := 0        # v6: attack-card play on iff > 0; payer must keep hp*100 >= floor*hp_max after paying HP cost
+var _seeds := 1            # v6: deck-draw seed count (seed index 0 == v5's 1000+vi)
+var _perms := 1            # v6: player action-order permutation count (index 0 == v5's order)
+var _seeds_given := false
+var _perms_given := false
+var _deck_default := false
 
 func _init() -> void:
 	for a in OS.get_cmdline_user_args():
@@ -53,6 +59,12 @@ func _init() -> void:
 	if _args.has("cards"):
 		_cards_path = String(_args["cards"])
 	_heal_thr = int(_args.get("heal-thr", "0"))
+	_atk_floor = int(_args.get("atk-floor", "0"))
+	_seeds_given = _args.has("seeds")
+	_perms_given = _args.has("perms")
+	_seeds = maxi(1, int(_args.get("seeds", "1")))
+	_perms = maxi(1, int(_args.get("perms", "1")))
+	_deck_default = _args.get("deck", "") == "default" and level >= 2
 	var arms: PackedStringArray = String(_args.get("arms", "ignore,use")).split(",")
 	var variants: PackedStringArray = String(_args.get("variants", "0,1,2,3,4,5,6,7")).split(",")
 	var max_rounds: int = int(_args.get("max-rounds", "12"))
@@ -60,12 +72,14 @@ func _init() -> void:
 	var out: Array = []
 	OS.execute("git", ["rev-parse", "HEAD"], out)
 	var v := Engine.get_version_info()
-	print("HEADER tool=protocol2-computer-measure-v5 build_commit=%s engine=%s level=%s terrain=%s roster=%s affinity=%s max_rounds=%d cards=%s heal_thr=%d" % [
+	print("HEADER tool=protocol2-computer-measure-v6 build_commit=%s engine=%s level=%s terrain=%s roster=%s affinity=%s max_rounds=%d cards=%s heal_thr=%d atk_floor=%d seeds=%d perms=%d deck_default=%s" % [
 		String(out[0]).strip_edges() if out.size() > 0 else "unknown", v.get("string", "?"),
-		_args.get("level", "2"), terrain, roster, affinity, max_rounds, _cards_path, _heal_thr])
-	for vi in variants:
-		for arm in arms:
-			_run(arm, int(vi), terrain, roster, affinity, max_rounds)
+		_args.get("level", "2"), terrain, roster, affinity, max_rounds, _cards_path, _heal_thr, _atk_floor, _seeds, _perms, _deck_default])
+	for si in range(_seeds):
+		for pm in range(_perms):
+			for vi in variants:
+				for arm in arms:
+					_run(arm, int(vi), terrain, roster, affinity, max_rounds, si, pm)
 	for arm in arms:
 		var seen := {}
 		for sg in _sigs.get(arm, []):
@@ -80,7 +94,22 @@ func _init() -> void:
 	print("DONE")
 	quit()
 
-func _run(arm: String, vi: int, terrain_path: String, roster_path: String, affinity_path: String, max_rounds: int) -> void:
+## v6: nth lexicographic permutation (Lehmer code) of `base`. n == 0 returns base unchanged. Pure ordering knob.
+static func _nth_perm(base: Array[int], n: int) -> Array[int]:
+	var pool: Array[int] = base.duplicate()
+	var out: Array[int] = []
+	var m := n
+	for i in range(pool.size() - 1, -1, -1):
+		var fact := 1
+		for j in range(2, i + 1):
+			fact *= j
+		var idx: int = (m / fact) % (i + 1) if fact > 0 else 0
+		m = m % fact if fact > 0 else 0
+		out.append(pool[idx])
+		pool.remove_at(idx)
+	return out
+
+func _run(arm: String, vi: int, terrain_path: String, roster_path: String, affinity_path: String, max_rounds: int, si: int = 0, pm: int = 0) -> void:
 	var use_aff: bool = arm == "use"
 	var k1: int = (vi >> 2) & 1
 	var k2: int = (vi >> 1) & 1  # pids order: 0 ascending, 1 descending
@@ -94,6 +123,8 @@ func _run(arm: String, vi: int, terrain_path: String, roster_path: String, affin
 	eids.sort()
 	if k2 == 1:
 		pids.reverse()
+	if pm > 0:
+		pids = _nth_perm(pids, pm)  # v6: extra player action-order permutation (index 0 = v5 order)
 	var order := TurnOrder.new(pids, eids)
 
 	# Affinity pool seeded from the level's links (same seeding as autoplay_v2 / BattleScreen).
@@ -169,11 +200,29 @@ func _run(arm: String, vi: int, terrain_path: String, roster_path: String, affin
 			quit(5)
 			return
 		var rng := RandomNumberGenerator.new()
-		rng.seed = 1000 + vi  # same seed for both arms (draw order identical per variant)
+		rng.seed = 1000 + vi + 100 * si  # same seed for both arms; si == 0 is exactly v5's seed
+		if _deck_default:
+			# REAL classes (same as heal-ab-check heal_runner.gd): default_deck.txt + CampaignCardResolver, catalog vs02.
+			var cdeck: CampaignDeck = CampaignDeck.from_text(FileAccess.get_file_as_string("res://assets/data/campfire/default_deck.txt"))
+			var resolved: Variant = null
+			if cdeck != null:
+				resolved = CampaignCardResolver.new().cards_for_battle(2, cdeck)
+			if resolved == null:
+				push_error("default deck resolve failed")
+				quit(6)
+				return
+			cards_v = resolved
 		deck = CardDeck.new(cards_v, rng)
 		session = CardPlaySession.new(deck, state, prov.links(), NullAffinityWritePort.new(), Callable())
 		session.attach_affinity_pool(pool)
 		session.attach_cost_tuning(CardCostTuning.defaults())
+		if _atk_floor > 0:
+			# v6: a direct-damage kill must leave the action order inside the card's window (as BattleController does).
+			session.attach_kill_hook(func(uid: int) -> void:
+				order.remove_unit(uid))
+	var atk_plays := [0]
+	var atk_kills := [0]
+	var atk_dmg := [0]
 	var heal_round := [-1]
 	var heal_plays := [0]
 	var diag := [0, 0]
@@ -241,6 +290,100 @@ func _run(arm: String, vi: int, terrain_path: String, roster_path: String, affin
 			if not played:
 				return
 
+	var atk_try := func(s: BattleState) -> void:
+		# DECISION RULE (v6, only new one; same for both arms), once per round before the first PLAYER action, after heal_try.
+		# For each DIRECT_DAMAGE / COMBO_DAMAGE card in hand (each tried once per round, <=10 plays/round), in hand order:
+		#  1. skip unless session.is_card_playable(card) (range/LOS/cost/named unit all decided by CardPlaySession).
+		#  2. payer: if the card names none (card_13) pick the legal payer whose hp after the HP cost is highest;
+		#     the payer must keep hp*100 >= _atk_floor*hp_max AFTER paying the HP cost (PAIR/wear cost has no HP -> no floor).
+		#  3. enemy: kill first (min(effect_value[x2 for combo], hp) >= hp), else most damage, ties -> lower hp, lower id.
+		#  4. DIRECT: play only if kill OR damage >= HP cost paid (trade not worse than 1:1); COMBO: play if any legal enemy.
+		if session == null or _atk_floor <= 0:
+			return
+		var tried := {}
+		for _n in range(10):
+			var played := false
+			for card: Card in deck.hand():
+				if tried.has(card) or (card.category != Card.Category.DIRECT_DAMAGE and card.category != Card.Category.COMBO_DAMAGE):
+					continue
+				tried[card] = true
+				if not session.is_card_playable(card):
+					continue
+				if not session.open_hand():
+					return
+				if not session.select_card(card):
+					session.cancel()
+					continue
+				var is_combo: bool = card.category == Card.Category.COMBO_DAMAGE
+				if session.step() == CardPlaySession.Step.SELECTING_TARGET:
+					var bp := -1
+					var bhp := -1
+					for pid: int in session.legal_targets():
+						var pl: CardCostPlan = session.preview_cost(card, pid)
+						var hc: int = pl.amount if pl.kind == CardCostPlan.Kind.HP else 0
+						var pu: Unit = s.unit_by_id(pid)
+						var after: int = pu.hp - hc
+						if after > bhp and after * 100 >= _atk_floor * pu.hp_max and pl.is_payable():
+							bhp = after
+							bp = pid
+					if bp == -1 or not session.select_target(bp):
+						session.cancel()
+						continue
+				if session.step() != CardPlaySession.Step.SELECTING_ENEMY_TARGET:
+					session.cancel()
+					continue
+				var caster: int = session.selected_target_a()
+				var plan: CardCostPlan = session.preview_cost(card, caster)
+				var hp_cost: int = plan.amount if plan.kind == CardCostPlan.Kind.HP else 0
+				if hp_cost > 0:
+					var cu: Unit = s.unit_by_id(caster)
+					if (cu.hp - hp_cost) * 100 < _atk_floor * cu.hp_max or not plan.is_payable():
+						session.cancel()
+						continue
+				var best_e := -1
+				var best_kill := false
+				var best_d := -1
+				var best_hp := 0
+				for eid: int in session.legal_targets():
+					var eu: Unit = s.unit_by_id(eid)
+					var reach: int = card.effect_value * (2 if is_combo else 1)
+					var d: int = mini(reach, eu.hp)
+					var kill: bool = d >= eu.hp
+					var better := false
+					if best_e == -1:
+						better = true
+					elif kill != best_kill:
+						better = kill
+					elif d != best_d:
+						better = d > best_d
+					elif eu.hp != best_hp:
+						better = eu.hp < best_hp
+					else:
+						better = eid < best_e
+					if better:
+						best_e = eid
+						best_kill = kill
+						best_d = d
+						best_hp = eu.hp
+				if best_e == -1 or (not is_combo and not best_kill and best_d < hp_cost):
+					session.cancel()
+					continue
+				if not session.select_target(best_e):
+					session.cancel()
+					continue
+				var e_before: int = s.unit_by_id(best_e).hp
+				if session.confirm():
+					atk_plays[0] += 1
+					atk_dmg[0] += session.last_direct_damage_amount()
+					if session.last_direct_damage_killed():
+						atk_kills[0] += 1
+					print("ATKPLAY arm=%s v=%d round=%d card=%s caster=%d enemy=%d enemy_hp=%d->%d dmg=%d killed=%s cost_kind=%s cost_amount=%d" % [arm, vi, order.round_number(), card.id, caster, best_e, e_before, s.unit_by_id(best_e).hp, session.last_direct_damage_amount(), session.last_direct_damage_killed(), CardCostPlan.Kind.find_key(plan.kind), plan.amount])
+					played = true
+					break
+				session.cancel()
+			if not played:
+				return
+
 	var decide: Callable = func(s: BattleState, id: int, cm: bool, can: bool) -> Dictionary:
 		# Called before every unit action => state here = state after the previous attack resolved.
 		scan.call()
@@ -249,6 +392,7 @@ func _run(arm: String, vi: int, terrain_path: String, roster_path: String, affin
 			if heal_round[0] != order.round_number():
 				heal_round[0] = order.round_number()
 				heal_try.call(s)
+				atk_try.call(s)
 			if first_round[0] == -1:
 				first_round[0] = order.round_number()
 			var cm2: bool = cm and not (k3 == 1 and order.round_number() == 1)
@@ -267,6 +411,11 @@ func _run(arm: String, vi: int, terrain_path: String, roster_path: String, affin
 	# v5 discard policy (a rule of THIS tool, same for both arms; needed only so BattleLoop does not abort with
 	# forced_discard_unresolved): discard the first non-HEAL card in hand, else the first card.
 	var discard_policy: Callable = func(d: CardDeck) -> Card:
+		if _atk_floor > 0:
+			# v6 (attack on only): also keep DIRECT/COMBO cards; discard the first card that is none of HEAL/DIRECT/COMBO.
+			for c2: Card in d.hand():
+				if c2.category != Card.Category.HEAL and c2.category != Card.Category.DIRECT_DAMAGE and c2.category != Card.Category.COMBO_DAMAGE:
+					return c2
 		for c: Card in d.hand():
 			if c.category != Card.Category.HEAL:
 				return c
@@ -305,7 +454,9 @@ func _run(arm: String, vi: int, terrain_path: String, roster_path: String, affin
 		_sigs[arm] = []
 	_sigs[arm].append("%s|%d|%d|%s" % [outcome, rounds, nd, hp_str])
 	print("RESULT arm=%s v=%d outcome=%s rounds=%d neardeath=%d phi_avg=%.3f raw_outcome=%s aborted=%s reason=%s phi_samples=%d final_hp=%s first_round=%d guard_events=%d guard_nonzero=%d" % [
-		arm, vi, outcome, rounds, nd, phi_avg, oc, res["aborted"], res["abort_reason"], phi_samples[0], hp_str, first_round[0], g_events[0], g_nonzero[0]])
+		arm, vi, outcome, rounds, nd, phi_avg, oc, res["aborted"], res["abort_reason"], phi_samples[0], hp_str, first_round[0], g_events[0], g_nonzero[0]] + (" seed=%d perm=%d" % [si, pm] if (_seeds_given or _perms_given) else ""))
+	if _atk_floor > 0:
+		print("ATKSUM arm=%s v=%d seed=%d perm=%d plays=%d kills=%d dmg=%d" % [arm, vi, si, pm, atk_plays[0], atk_kills[0], atk_dmg[0]])
 
 func pids_sorted_for_sig(state: BattleState) -> Array[int]:
 	var r: Array[int] = []
